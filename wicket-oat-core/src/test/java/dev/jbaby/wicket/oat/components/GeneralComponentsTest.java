@@ -215,7 +215,8 @@ class GeneralComponentsTest {
         TagTester tag = tester.getTagByWicketId("group");
         assertThat(tag.getName()).isEqualTo("menu");
         assertThat(tag.getAttribute("class")).contains("buttons");
-        assertThat(tag.getAttribute("role")).isEqualTo("group");
+        // A list, as its <li>s need one (role="group" took that away)
+        assertThat(tag.getAttribute("role")).isNull();
         TagTester item = tester.getTagByWicketId("items");
         assertThat(item.getName()).isEqualTo("li");
         tester.assertLabel("group:items:0:button", "Left");

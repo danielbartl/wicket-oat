@@ -5,8 +5,8 @@ import org.apache.wicket.behavior.Behavior;
 import org.apache.wicket.markup.ComponentTag;
 
 /**
- * Behavior that applies Oat's Button Group styling.
- * It adds class="buttons" and role="group".
+ * Behavior that applies Oat's Button Group styling: class="buttons", on a {@code <menu>}
+ * with an {@code <li>} around each button. The menu stays a list, as its items need one.
  */
 public class ButtonGroupBehavior extends Behavior {
 
@@ -15,6 +15,5 @@ public class ButtonGroupBehavior extends Behavior {
         super.onComponentTag(component, tag);
 
         tag.append("class", "buttons", " ");
-        tag.put("role", "group");
     }
 }

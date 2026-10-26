@@ -30,6 +30,19 @@
   overlaps all but the last child of a group, and an `OatAvatar`'s picture is the last
   child of its own tag. Now every avatar overlaps the next but the one in the group's
   last item, at each size.
+- Fix: an `OatMasterDetail` in a narrow box on a wide screen, such as a card, squeezed
+  its details into a column a few letters wide, as the list kept at least 14rem. The
+  list gives up width down to 40% of the box now.
+- Fix: `OatUserMenu`'s button was named "Account: Ada Lovelace" by an `aria-label`,
+  while it showed "AL Ada Lovelace", so speech-input users saying what they saw didn't
+  reach it (WCAG 2.5.3). It is named by its content now: the initials are hidden from
+  screen readers, "Account:" is for screen readers only, and on a phone the name is
+  hidden visually rather than left out.
+- Fix: `OatButtonGroup` (`Oat.Behaviors.buttonGroup()`) and the paging navigators put
+  `role="group"` on their `<menu>`, which took away the list their `<li>`s need. They
+  keep the list now.
+- Fix: small buttons are at least 24 pixels wide and high, WCAG 2.2's minimum for a
+  target (2.5.8); a paging navigator's "‹" was 22 pixels wide.
 - Fix: a page in a dark theme printed its light text pale on white paper, as browsers
   leave out backgrounds when printing, and the cookie banner and skip link printed
   over the content of every sheet. The dark themes now print in Oat's light palette.

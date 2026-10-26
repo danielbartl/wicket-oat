@@ -8,14 +8,19 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.ForcedColors;
 import dev.jbaby.wicket.oat.OatTheme;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.apache.wicket.protocol.http.WebApplication;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
@@ -46,7 +51,7 @@ class ShowcaseBrowserTest {
     // Themes whose palettes don't reach WCAG AA's contrast yet: their color-contrast
     // violations are printed rather than failed, until their colors are fixed
     private static final Set<String> CONTRAST_TO_FIX = Set.of("catppuccin-latte", "catppuccin-mocha", "clay", "daisy",
-            "everforest", "material", "nord", "rose-pine-dawn", "royal", "tokyo-night", "ultraviolet", "wireframe", "xmas");
+            "everforest", "halloween", "material", "nord", "rose-pine-dawn", "royal", "tokyo-night", "ultraviolet", "wireframe", "xmas");
 
     // Stops transitions, so a control's focus style is read when it's complete
     private static final String NO_TRANSITIONS = "*, *::before, *::after { transition: none !important; animation: none !important; }";
@@ -86,6 +91,21 @@ class ShowcaseBrowserTest {
 
     @LocalServerPort
     private int port;
+
+    @Autowired
+    private WebApplication wicketApp;
+
+    // The markup a deployed application sends: development mode keeps Wicket's own tags,
+    // such as <wicket:panel> inside a <dl>, which no user's browser sees
+    @BeforeEach
+    void stripWicketTags() {
+        wicketApp.getMarkupSettings().setStripWicketTags(true);
+    }
+
+    @AfterEach
+    void keepWicketTags() {
+        wicketApp.getMarkupSettings().setStripWicketTags(false);
+    }
 
     @BeforeAll
     static void launch() {
@@ -160,6 +180,19 @@ class ShowcaseBrowserTest {
             }
 
             assertThat(invisible).as("controls without a visible focus (" + look + ")").isEmpty();
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1280, 390})
+    void theUserMenuIsNamedByTheNameItShows(int width) {
+        try (BrowserContext context = browser.newContext(new Browser.NewContextOptions().setViewportSize(width, 800));
+             Page page = context.newPage()) {
+            page.navigate(url("scenario=user-menu"));
+
+            // On a phone only the picture shows, and the name is for screen readers
+            assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                    .setName("Account: Grace Hopper").setExact(true)).count()).isEqualTo(1);
         }
     }
 

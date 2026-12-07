@@ -804,9 +804,12 @@ add(new OatIcon("remove", "trash-2").setLabel("Delete"));  // role="img" aria-la
 ```
 
 A button showing only an icon needs a name for screen readers: an `aria-label`, or a
-labelled icon as above. In development mode, and so in `WicketTester` tests, a button
-without any name fails to render with a message saying so;
-`OatSettings.setAccessibilityChecks(false)` turns the check off.
+labelled icon as above. A tooltip (`Oat.Behaviors.tooltip(...)`) names only a button
+without any text: on one with text Oat makes it the description, read after the text,
+and text hidden from screen readers counts, such as an icon font's ligature. In
+development mode, and so in `WicketTester` tests, a button without any name fails to
+render with a message saying so; `OatSettings.setAccessibilityChecks(false)` turns the
+check off.
 
 `OatCookieConsent` asks for consent to optional cookies, remembers the answer for a
 year, and hides itself once the user has answered. Check the answer with

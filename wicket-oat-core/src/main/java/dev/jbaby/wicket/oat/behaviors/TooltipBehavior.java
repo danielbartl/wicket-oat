@@ -11,6 +11,15 @@ import java.io.Serializable;
 /**
  * A behavior that applies Oat's Tooltip styling by setting the 'title' attribute.
  * Oat UI automatically styles elements with a 'title' attribute.
+ * <p>
+ * When the tooltip first shows, on hover or focus, Oat moves the title to an ARIA
+ * attribute. On an element with text, such as {@code <button>Save</button>}, the text
+ * stays its accessible name and the tooltip becomes its description
+ * ({@code aria-description}). Only on an element without any text, such as a button
+ * showing just an {@link dev.jbaby.wicket.oat.components.OatIcon}, does the tooltip
+ * become its name ({@code aria-label}). Text hidden from screen readers counts as text
+ * here: a button showing an icon font's ligature or a "×" in {@code aria-hidden} needs an
+ * {@code aria-label} of its own.
  */
 public class TooltipBehavior extends Behavior {
 

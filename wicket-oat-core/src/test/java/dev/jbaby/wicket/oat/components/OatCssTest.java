@@ -86,22 +86,6 @@ class OatCssTest {
         assertThat(layerNames(firstLayer)).isEqualTo(layerNames(oatsOrder));
     }
 
-    /**
-     * wicket-oat.css opens dropdowns without Oat 1.0's zoom, because Oat places a menu while it is zoomed out
-     * (https://github.com/knadh/oat/issues/189). Updating Oat fails this test as a reminder: if the issue is fixed in
-     * the new version, drop that block from wicket-oat.css; either way, update the version here.
-     */
-    @Test
-    void givenTheDropdownZoomWorkaround_whenTheVendoredOatIsRead_thenItIsTheVersionTheWorkaroundWasCheckedAgainst() throws IOException {
-        // given: the workaround in wicket-oat.css, checked against Oat 1.0.0
-
-        // when
-        String oat = read("oat.min.css");
-
-        // then
-        assertThat(oat).startsWith("/* Oat UI v1.0.0 ");
-    }
-
     private static Map<String, String> oatsDefaults() throws IOException {
         String oat = read("oat.min.css");
         int background = oat.indexOf("--background:");

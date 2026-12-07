@@ -17,7 +17,7 @@ Use `Oat.Behaviors` for the "Power Path" to style existing Wicket components via
 - `row()`, `col(span)`, `col(span, offset)`, `container()`: Oat's 12-column grid (`row`, `col-1`...`col-12`, `offset-1`...`offset-6`, `container`); it drops to one column on narrow screens. On an Oat form field they apply to the field's own tag.
 - `hstack()` / `vstack()`: A wrapping row or a column with Oat's standard gap.
 - `oatSwitch()`: Turns a `CheckBox` into a visual toggle switch.
-- `tooltip(text)`: Adds a styled tooltip.
+- `tooltip(text)`: Adds a styled tooltip (the `title` attribute). On an element with text it is the accessible description, read after the text; only on one without any text (an icon-only button) is it the accessible name. Text in `aria-hidden` counts as text, so an icon-font or "×" button still needs its own `aria-label`.
 - `spinner(size?)`: Adds a spinner overlay/logic.
 - `skeleton(shape?)`: Adds a skeleton loading effect.
 - `theme()`: Allows programmatic theme application to a component.

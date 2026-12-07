@@ -7,9 +7,34 @@
 - In development mode, and so in `WicketTester` tests, a button without an accessible
   name fails to render. Give an icon-only button an `aria-label`, or its `OatIcon` a
   label. `OatSettings.setAccessibilityChecks(false)` turns the check off.
+- A tooltip on an element with text is read as its description now, after the text, not
+  as its name (Oat UI 1.1.0). A button named only by a tooltip loses its name if it has
+  any text, even text hidden from screen readers such as an icon font's ligature or a
+  "×" in `aria-hidden`: give it an `aria-label`. The check above catches it.
 
 ### Changes
 
+- Oat UI 1.1.0 (was 1.0.0). Its CSS is unchanged; its script fixes the dropdown and
+  changes how tooltips are read:
+  - Every dropdown (`OatDropdown`, `OatSplitButton`, `OatPopover`, `OatUserMenu`,
+    `OatBreadcrumb`'s "…" menu) opens with Oat's slight zoom again. Oat now places a
+    menu at its full size (knadh/oat#189), so a menu aligned to the end of its button
+    lines up with it, and one that only just fits stays inside the window, such as a
+    popover at the window's right edge. Wicket Oat's workaround is gone.
+  - Clicking outside an open dropdown, e.g. into a field, leaves the focus where you
+    clicked; Oat 1.0 moved it back to the dropdown's button. Escape, and closing the
+    menu from an Ajax handler (`close(target)`, as choosing an item does), still put the
+    focus back on the button: the browser does that now.
+  - A tooltip (`Oat.Behaviors.tooltip(...)`, or any `title`) on an element with text
+    becomes its description (`aria-description`) when it first shows, so a screen reader
+    reads the element's text and then the tooltip. On an element without any text, such
+    as a button showing only an `OatIcon`, it is still the name (`aria-label`).
+  - Oat's tag input takes keys on the whole element, ignores Enter and commas while an
+    input method (e.g. for Japanese) is composing, and gets `.add(value)` for your own
+    suggestion lists. `OatTagInput` submits its tags as before.
+- The development-mode check of button names counts a `title` as a name only on a
+  button without any text, as Oat 1.1 does, so it fails a button that shows only an
+  icon font's ligature or a "×" in `aria-hidden` and is named by its tooltip alone.
 - New: in development mode, a button styled by Oat (`OatButton`, `OatSubmitButton`,
   `Oat.Behaviors.button()`) without an accessible name fails to render, with a message
   saying how to name it. That is a button with no text, no `aria-label` and no labelled

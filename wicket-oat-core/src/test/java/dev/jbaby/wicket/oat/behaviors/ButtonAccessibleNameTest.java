@@ -186,6 +186,10 @@ class ButtonAccessibleNameTest {
             <button aria-label="Delete"><svg></svg></button>                         | true
             <button aria-labelledby="delete-label"><svg></svg></button>              | true
             <button title="Delete"><svg></svg></button>                              | true
+            <button title="Delete"><svg aria-hidden="true"></svg></button>           | true
+            <button title="Save changes">Save</button>                               | true
+            <button title="Delete"><span aria-hidden="true">×</span><svg role="img" aria-label="Trash"></svg></button> | true
+            <img title="Delete" src="trash.png">                                     | true
             <button><svg role="img" aria-label="Delete"></svg></button>              | true
             <button><span class="sr-only">Delete</span><svg></svg></button>          | true
             <button><img src="trash.png" alt="Delete"></button>                      | true
@@ -201,6 +205,9 @@ class ButtonAccessibleNameTest {
             <button><svg aria-hidden="true"></svg></button>                          | false
             <button><svg aria-hidden="true"><title>Delete</title></svg></button>     | false
             <button><span aria-hidden="true">×</span></button>                       | false
+            <button title="Delete"><span aria-hidden="true">×</span></button>        | false
+            <button title="Delete"><span hidden>Delete row</span></button>           | false
+            <a title="Delete"><span aria-hidden="true">delete</span></a> Next        | false
             <button><span hidden>Delete</span></button>                              | false
             <button><img src="trash.png" alt=""></button>                            | false
             <a href="#"><span aria-hidden="true"><b>Delete</b></span></a> Next       | false

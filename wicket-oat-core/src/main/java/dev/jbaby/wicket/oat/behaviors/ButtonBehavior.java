@@ -19,7 +19,8 @@ import java.io.Serializable;
  * With {@link OatSettings#setAccessibilityChecks accessibility checks} on, as they are in
  * development mode, a button without an accessible name fails to render: one with no
  * text, no {@code aria-label} and no labelled icon, which a screen reader announces only
- * as "button".
+ * as "button". A {@code title} ({@link TooltipBehavior}) names only a button without any
+ * text, not even text hidden from screen readers.
  */
 public class ButtonBehavior extends Behavior {
 
@@ -140,7 +141,9 @@ public class ButtonBehavior extends Behavior {
         return "The button \"" + component.getPageRelativePath() + "\" (" + type.getSimpleName() + " on "
                 + component.getPage().getClass().getSimpleName() + ") has no accessible name, so a screen reader announces it only as \"button\". Give it a"
                 + " label, an aria-label (add(AttributeModifier.replace(\"aria-label\", ...))) or a labelled"
-                + " icon (new OatIcon(\"icon\", \"trash-2\").setLabel(...)). Wicket Oat checks this in"
+                + " icon (new OatIcon(\"icon\", \"trash-2\").setLabel(...)). A title (a tooltip) names only a button"
+                + " without any text: Oat makes it the description of one with text, even text hidden from screen"
+                + " readers, such as an icon font's. Wicket Oat checks this in"
                 + " development mode; OatSettings.setAccessibilityChecks(false) turns the check off.";
     }
 

@@ -24,10 +24,15 @@ final class AccessibleNames {
     }
 
     /**
-     * Whether the element {@code html} starts with has a name: an {@code aria-label},
-     * {@code aria-labelledby} or {@code title} of its own, or inside it text, a labelled
-     * element or an image with alt text, outside anything hidden from screen readers. An
-     * {@code <input>} always has one (its value, or the browser's "Submit").
+     * Whether the element {@code html} starts with has a name: an {@code aria-label} or
+     * {@code aria-labelledby} of its own, or inside it text, a labelled element or an image
+     * with alt text, outside anything hidden from screen readers. An {@code <input>} always
+     * has one (its value, or the browser's "Submit").
+     * <p>
+     * A {@code title} of its own names it only if it has no text at all, not even text
+     * hidden from screen readers, such as an icon font's ligature or a "×" in
+     * {@code aria-hidden}: Oat turns a title into a tooltip, its {@code aria-label} on an
+     * element without text, but on one with text its {@code aria-description}.
      */
     static boolean hasName(CharSequence html) {
         XmlPullParser parser = new XmlPullParser();
@@ -37,10 +42,16 @@ final class AccessibleNames {
             int depth = 0;
             String hidden = null;
             int hiddenDepth = 0;
+            // A title of its own, which names it while it has no text, hidden text included
+            boolean titled = false;
+            boolean hiddenText = false;
             for (HttpTagType type = next(parser); type != HttpTagType.NOT_INITIALIZED; type = next(parser)) {
                 if (type == HttpTagType.BODY) {
-                    if (root != null && hidden == null && hasText(parser.getString())) {
-                        return true;
+                    if (root != null && hasText(parser.getString())) {
+                        if (hidden == null) {
+                            return true;
+                        }
+                        hiddenText = true;
                     }
                     continue;
                 }
@@ -53,20 +64,21 @@ final class AccessibleNames {
                     if (tag.isClose()) {
                         continue;
                     }
-                    if (named(tag) || name.equals("input")) {
+                    if (labelled(tag) || name.equals("input")) {
                         return true;
                     }
                     if (tag.isOpenClose() || VOID.contains(name)) {
-                        return false;
+                        return hasText(tag.getAttribute("title"));
                     }
                     root = name;
                     depth = 1;
+                    titled = hasText(tag.getAttribute("title"));
                     continue;
                 }
                 if (name.equals(root)) {
                     depth += nesting(tag);
                     if (depth == 0) {
-                        return false;
+                        return titled && !hiddenText;
                     }
                 }
                 if (hidden != null) {
@@ -88,7 +100,7 @@ final class AccessibleNames {
                 }
             }
             // Nothing rendered: nothing to name
-            return root == null;
+            return root == null || titled && !hiddenText;
         } catch (IOException | ParseException e) {
             // Markup we can't read isn't ours to judge
             return true;
@@ -112,8 +124,11 @@ final class AccessibleNames {
     }
 
     private static boolean named(XmlTag tag) {
-        return hasText(tag.getAttribute("aria-label")) || hasText(tag.getAttribute("aria-labelledby"))
-                || hasText(tag.getAttribute("title"));
+        return labelled(tag) || hasText(tag.getAttribute("title"));
+    }
+
+    private static boolean labelled(XmlTag tag) {
+        return hasText(tag.getAttribute("aria-label")) || hasText(tag.getAttribute("aria-labelledby"));
     }
 
     private static boolean isHidden(XmlTag tag) {

@@ -1,6 +1,5 @@
 package dev.jbaby.wicket.oat.components;
 
-import org.apache.wicket.Component;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
@@ -14,86 +13,169 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * OatSteps: the steps of a process as a named list, those before the current one done and those after it to come.
+ * With an action, the steps done can be selected.
+ */
 class OatStepsTest {
 
     private static final List<String> ORDER = List.of("Ordered", "Paid", "Shipped", "Delivered");
 
-    private WicketTester tester;
+    private final WicketTester tester = new WicketTester();
 
     @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
+    void inEnglish() {
         tester.getSession().setLocale(Locale.ENGLISH);
     }
 
-    private List<TagTester> steps() {
-        return TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "items", false);
-    }
-
     @Test
-    void stepsBeforeTheCurrentOneAreDoneAndTheOnesAfterItToCome() {
-        tester.startComponentInPage(new OatSteps("steps", ORDER, Model.of(2)));
+    void givenFourSteps_whenRendered_thenTheyAreAnOrderedListNamedStepsWithTheirTitles() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(2));
 
+        // when
+        tester.startComponentInPage(order);
+
+        // then
         TagTester list = tester.getTagByWicketId("list");
         assertThat(list.getName()).isEqualTo("ol");
         assertThat(list.getAttribute("class")).isEqualTo("unstyled oat-steps");
         assertThat(list.getAttribute("aria-label")).isEqualTo("Steps");
-        assertThat(steps()).extracting(step -> step.getAttribute("data-state")).containsExactly("done", "done", "current", "upcoming");
-        assertThat(steps()).extracting(step -> step.getAttribute("aria-current")).containsExactly(null, null, "step", null);
-        assertThat(TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "title", false))
-                .extracting(TagTester::getValue).containsExactlyElementsOf(ORDER);
-        // Without an action, no step is a link
-        assertThat(TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "link", false))
-                .allMatch(link -> link.getAttribute("href") == null);
+        assertThat(tags("title")).extracting(TagTester::getValue).containsExactlyElementsOf(ORDER);
     }
 
     @Test
-    void pastTheLastStepAllAreDoneAndWithoutOneNone() {
-        tester.startComponentInPage(new OatSteps("steps", ORDER, Model.of(4)));
-        assertThat(steps()).extracting(step -> step.getAttribute("data-state")).containsOnly("done");
+    void givenTheThirdStepCurrent_whenRendered_thenTheOnesBeforeAreDoneAndTheOnesAfterToCome() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(2));
 
-        tester.startComponentInPage(new OatSteps("steps", ORDER, Model.of()));
-        assertThat(steps()).extracting(step -> step.getAttribute("data-state")).containsOnly("upcoming");
+        // when
+        tester.startComponentInPage(order);
+
+        // then
+        assertThat(states()).containsExactly("done", "done", "current", "upcoming");
+        assertThat(tags("items")).extracting(step -> step.getAttribute("aria-current")).containsExactly(null, null, "step", null);
     }
 
     @Test
-    void stepsDoneCanBeSelected() {
+    void givenNoAction_whenRendered_thenNoStepIsALink() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(2));
+
+        // when
+        tester.startComponentInPage(order);
+
+        // then
+        assertThat(tags("link")).allMatch(link -> link.getAttribute("href") == null);
+    }
+
+    @Test
+    void givenACurrentStepPastTheLast_whenRendered_thenAllAreDone() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(4));
+
+        // when
+        tester.startComponentInPage(order);
+
+        // then
+        assertThat(states()).containsOnly("done");
+    }
+
+    @Test
+    void givenNoCurrentStep_whenRendered_thenAllAreToCome() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of());
+
+        // when
+        tester.startComponentInPage(order);
+
+        // then
+        assertThat(states()).containsOnly("upcoming");
+    }
+
+    @Test
+    void givenAnAction_whenRendered_thenOnlyTheStepsDoneAreLinks() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(2)).setOnSelect((target, index) -> { });
+
+        // when
+        tester.startComponentInPage(order);
+
+        // then
+        assertThat(tags("link")).extracting(link -> link.getAttribute("href") != null).containsExactly(true, true, false, false);
+    }
+
+    @Test
+    void givenAnAction_whenAStepDoneIsClicked_thenTheActionGetsItsIndex() {
+        // given
         List<Integer> selected = new ArrayList<>();
-        OatSteps steps = new OatSteps("steps", ORDER, Model.of(2)).setOnSelect((target, index) -> selected.add(index));
-        tester.startComponentInPage(steps);
+        tester.startComponentInPage(new OatSteps("steps", ORDER, Model.of(2)).setOnSelect((target, index) -> selected.add(index)));
 
-        List<Component> links = new ArrayList<>();
-        steps.visitChildren(org.apache.wicket.ajax.markup.html.AjaxLink.class, (link, visit) -> links.add(link));
-        assertThat(links).extracting(Component::isEnabledInHierarchy).containsExactly(true, true, false, false);
+        // when
+        tester.clickLink("steps:list:items:1:link");
 
-        tester.clickLink(links.get(1));
+        // then
         assertThat(selected).containsExactly(1);
     }
 
     @Test
-    void theTitlesAreReadOncePerRequest() {
-        AtomicInteger reads = new AtomicInteger();
-        tester.startComponentInPage(new OatSteps("steps", () -> {
-            reads.incrementAndGet();
+    void givenTitlesThatCountTheirLoads_whenRendered_thenTheyAreLoadedOnce() {
+        // given
+        AtomicInteger loads = new AtomicInteger();
+        OatSteps order = new OatSteps("steps", () -> {
+            loads.incrementAndGet();
             return ORDER;
-        }, Model.of(1)));
+        }, Model.of(1));
 
-        assertThat(steps()).hasSize(4);
-        assertThat(reads).hasValue(1);
+        // when
+        tester.startComponentInPage(order);
+
+        // then
+        assertThat(tags("items")).hasSize(4);
+        assertThat(loads).hasValue(1);
+    }
+
+    @Test
+    void givenSteps_whenRendered_thenTheyHaveAnIdSoAnAjaxRequestCanUpdateThem() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(1));
+
+        // when
+        tester.startComponentInPage(order);
+
+        // then
         assertThat(tester.getTagByWicketId("steps").getAttribute("id")).isNotBlank();
     }
 
     @Test
-    void missingTitlesAreNoSteps() {
-        tester.startComponentInPage(new OatSteps("steps", () -> null, Model.of(0)));
+    void givenNoTitles_whenRendered_thenThereAreNoSteps() {
+        // given
+        OatSteps none = new OatSteps("steps", () -> null, Model.of(0));
 
-        assertThat(steps()).isEmpty();
+        // when
+        tester.startComponentInPage(none);
+
+        // then
+        assertThat(tags("items")).isEmpty();
     }
 
     @Test
-    void theListCanBeNamed() {
-        tester.startComponentInPage(new OatSteps("steps", ORDER, Model.of(0)).setLabel(Model.of("Order status")));
+    void givenAName_whenRendered_thenTheListHasIt() {
+        // given
+        OatSteps order = new OatSteps("steps", ORDER, Model.of(0)).setLabel(Model.of("Order status"));
 
+        // when
+        tester.startComponentInPage(order);
+
+        // then
         assertThat(tester.getTagByWicketId("list").getAttribute("aria-label")).isEqualTo("Order status");
+    }
+
+    private List<TagTester> tags(String wicketId) {
+        return TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", wicketId, false);
+    }
+
+    private List<String> states() {
+        return tags("items").stream().map(step -> step.getAttribute("data-state")).toList();
     }
 }

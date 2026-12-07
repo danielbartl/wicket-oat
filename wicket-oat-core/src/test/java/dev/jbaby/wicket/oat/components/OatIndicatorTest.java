@@ -7,25 +7,33 @@ import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
+/**
+ * OatStatus and OatIndicator: a status as a colored dot, and a badge or a status dot on a corner of what it marks,
+ * such as an unread count on an Inbox link or a presence dot on an avatar.
+ */
 class OatIndicatorTest {
 
-    private WicketTester tester;
+    private static final String INBOX = "<span wicket:id='inbox'><a wicket:id='link'></a></span>";
+    private static final String PRESENCE = "<span wicket:id='presence'><div wicket:id='avatar'></div></span>";
 
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
-    }
+    private final WicketTester tester = new WicketTester();
+
+    // --- Status ---
 
     @Test
-    void aStatusIsADotNamedForScreenReaders() {
-        tester.startComponentInPage(new OatStatus("status", OatVariant.SUCCESS, "Online"), Markup.of("<span wicket:id='status'/>"));
+    void givenAStatusWithALabel_whenRendered_thenItIsAnEmptyDotNamedForScreenReaders() {
+        // given
+        OatStatus online = new OatStatus("status", OatVariant.SUCCESS, "Online");
 
+        // when
+        tester.startComponentInPage(online, Markup.of("<span wicket:id='status'/>"));
+
+        // then
         TagTester dot = tester.getTagByWicketId("status");
         assertThat(dot.getAttribute("class")).isEqualTo("oat-status");
         assertThat(dot.getAttribute("data-variant")).isEqualTo("success");
@@ -35,9 +43,14 @@ class OatIndicatorTest {
     }
 
     @Test
-    void aStatusWithoutALabelIsLeftToTheTextBesideIt() {
-        tester.startComponentInPage(new OatStatus("status", Model.of(OatVariant.DEFAULT), null), Markup.of("<span wicket:id='status'></span>"));
+    void givenAStatusWithoutALabel_whenRendered_thenItIsHiddenFromScreenReadersLeavingItToTheTextBesideIt() {
+        // given
+        OatStatus status = new OatStatus("status", Model.of(OatVariant.DEFAULT), null);
 
+        // when
+        tester.startComponentInPage(status, Markup.of("<span wicket:id='status'></span>"));
+
+        // then
         TagTester dot = tester.getTagByWicketId("status");
         assertThat(dot.getAttribute("data-variant")).isNull();
         assertThat(dot.getAttribute("role")).isNull();
@@ -45,79 +58,140 @@ class OatIndicatorTest {
     }
 
     @Test
-    void aStatusCanBeOnAnyTag() {
-        // E.g. in OatList's parts, which are <div>s
-        tester.startComponentInPage(new OatStatus("status", OatVariant.SUCCESS, "Online"), Markup.of("<div wicket:id='status'></div>"));
+    void givenAStatusOnADiv_whenRendered_thenItIsAStatusDotAsOnASpan() {
+        // given: as in OatList's parts, which are divs
+        OatStatus online = new OatStatus("status", OatVariant.SUCCESS, "Online");
 
+        // when
+        tester.startComponentInPage(online, Markup.of("<div wicket:id='status'></div>"));
+
+        // then
         assertThat(tester.getTagByWicketId("status").getAttribute("class")).isEqualTo("oat-status");
     }
 
-    @Test
-    void aStatusDotTakesItsColorFromItsOwnVariant() {
-        OatIndicator presence = OatIndicator.status("presence", Model.of(OatVariant.SUCCESS), Model.of("Online"));
-
-        assertThatIllegalStateException().isThrownBy(() -> presence.setVariant(OatVariant.DANGER));
-    }
+    // --- Indicator ---
 
     @Test
-    void theBadgeHasAMarkupIdToDescribeALink() {
-        OatIndicator inbox = new OatIndicator("inbox", Model.of(3));
-        inbox.add(new Label("link", "Inbox").add(AttributeModifier.replace("aria-describedby", () -> inbox.getItem().getMarkupId())));
-        tester.startComponentInPage(inbox, Markup.of("<span wicket:id='inbox'><a wicket:id='link'></a></span>"));
+    void givenAnUnreadCountInDanger_whenRendered_thenItIsABadgeOnTheTopEndCornerOfTheLink() {
+        // given
+        OatIndicator inbox = inbox(Model.of(3)).setVariant(OatVariant.DANGER);
 
-        String id = tester.getTagByWicketId("item").getAttribute("id");
-        assertThat(id).isNotBlank();
-        assertThat(tester.getTagByWicketId("link").getAttribute("aria-describedby")).isEqualTo(id);
-    }
+        // when
+        tester.startComponentInPage(inbox, Markup.of(INBOX));
 
-    @Test
-    void aCountIsABadgeOnTheTopEndCornerOfWhatItMarks() {
-        Model<Integer> unread = Model.of(3);
-        OatIndicator inbox = new OatIndicator("inbox", unread).setVariant(OatVariant.DANGER);
-        inbox.add(new Label("link", "Inbox"));
-        tester.startComponentInPage(inbox, Markup.of("<span wicket:id='inbox'><a wicket:id='link'></a></span>"));
-
-        TagTester tag = tester.getTagByWicketId("inbox");
-        assertThat(tag.getAttribute("class")).isEqualTo("oat-indicator");
-        assertThat(tag.getAttribute("id")).isNotBlank();
+        // then: the corner is on the badge, as in development mode Wicket's tags stand between it and the wrapper
+        TagTester wrapper = tester.getTagByWicketId("inbox");
+        assertThat(wrapper.getAttribute("class")).isEqualTo("oat-indicator");
+        assertThat(wrapper.getAttribute("id")).isNotBlank();
         TagTester badge = tester.getTagByWicketId("item");
         assertThat(badge.getAttribute("class")).isEqualTo("badge oat-indicator-item");
-        // On the badge itself: in development mode Wicket's tags stand between it and the wrapper
         assertThat(badge.getAttribute("data-corner")).isEqualTo("top-end");
         assertThat(badge.getAttribute("data-variant")).isEqualTo("danger");
         assertThat(badge.getValue()).isEqualTo("3");
-        // What it marks comes first, so screen readers read "Inbox 3"
-        assertThat(tester.getLastResponseAsString().indexOf(">Inbox<")).isLessThan(tester.getLastResponseAsString().indexOf(">3<"));
+    }
 
-        unread.setObject(0);
-        tester.startComponentInPage(inbox, Markup.of("<span wicket:id='inbox'><a wicket:id='link'></a></span>"));
+    @Test
+    void givenAnUnreadCount_whenRendered_thenTheLinkComesFirstSoScreenReadersReadInboxThree() {
+        // given
+        OatIndicator inbox = inbox(Model.of(3));
+
+        // when
+        tester.startComponentInPage(inbox, Markup.of(INBOX));
+
+        // then
+        String html = tester.getLastResponseAsString();
+        assertThat(html.indexOf(">Inbox<")).isLessThan(html.indexOf(">3<"));
+    }
+
+    @Test
+    void givenNothingUnread_whenRendered_thenThereIsNoBadge() {
+        // given
+        OatIndicator inbox = inbox(Model.of(0));
+
+        // when
+        tester.startComponentInPage(inbox, Markup.of(INBOX));
+
+        // then
         assertThat(tester.getTagByWicketId("item")).isNull();
     }
 
     @Test
-    void aStatusSitsOnTheBottomEndCornerAndCornersCanBeChosen() {
-        OatIndicator presence = OatIndicator.status("presence", Model.of(OatVariant.SECONDARY), Model.of("Away"));
-        presence.add(new OatAvatar("avatar", "AL"));
-        tester.startComponentInPage(presence, Markup.of("<span wicket:id='presence'><div wicket:id='avatar'></div></span>"));
+    void givenALinkDescribedByTheBadge_whenRendered_thenItPointsToTheBadgesId() {
+        // given
+        OatIndicator inbox = new OatIndicator("inbox", Model.of(3));
+        inbox.add(new Label("link", "Inbox").add(AttributeModifier.replace("aria-describedby", () -> inbox.getItem().getMarkupId())));
 
+        // when
+        tester.startComponentInPage(inbox, Markup.of(INBOX));
+
+        // then
+        String badgeId = tester.getTagByWicketId("item").getAttribute("id");
+        assertThat(badgeId).isNotBlank();
+        assertThat(tester.getTagByWicketId("link").getAttribute("aria-describedby")).isEqualTo(badgeId);
+    }
+
+    @Test
+    void givenAWord_whenRendered_thenTheBadgeShowsItWithoutAVariant() {
+        // given
+        OatIndicator reports = new OatIndicator("feature", Model.of("New"));
+        reports.add(new Label("link", "Reports"));
+
+        // when
+        tester.startComponentInPage(reports, Markup.of("<span wicket:id='feature'><a wicket:id='link'></a></span>"));
+
+        // then
+        assertThat(tester.getTagByWicketId("item").getValue()).isEqualTo("New");
+        assertThat(tester.getTagByWicketId("item").getAttribute("data-variant")).isNull();
+    }
+
+    @Test
+    void givenAPresenceOnAnAvatar_whenRendered_thenItIsANamedStatusDotOnTheBottomEndCorner() {
+        // given
+        OatIndicator presence = presence();
+
+        // when
+        tester.startComponentInPage(presence, Markup.of(PRESENCE));
+
+        // then
         TagTester dot = tester.getTagByWicketId("item");
-        assertThat(dot.getAttribute("data-corner")).isEqualTo("bottom-end");
         assertThat(dot.getAttribute("class")).isEqualTo("oat-status oat-indicator-item");
+        assertThat(dot.getAttribute("data-corner")).isEqualTo("bottom-end");
         assertThat(dot.getAttribute("aria-label")).isEqualTo("Away");
-        assertThat(presence.getItem()).isInstanceOf(OatStatus.class);
+    }
 
-        presence.setCorner(OatIndicator.Corner.TOP_START);
-        tester.startComponentInPage(presence, Markup.of("<span wicket:id='presence'><div wicket:id='avatar'></div></span>"));
+    @Test
+    void givenAPresenceOnTheTopStartCorner_whenRendered_thenTheDotIsThere() {
+        // given
+        OatIndicator presence = presence().setCorner(OatIndicator.Corner.TOP_START);
+
+        // when
+        tester.startComponentInPage(presence, Markup.of(PRESENCE));
+
+        // then
         assertThat(tester.getTagByWicketId("item").getAttribute("data-corner")).isEqualTo("top-start");
     }
 
     @Test
-    void aBadgeCanBeAWord() {
-        OatIndicator indicator = new OatIndicator("feature", Model.of("New"));
-        indicator.add(new Label("link", "Reports"));
-        tester.startComponentInPage(indicator, Markup.of("<span wicket:id='feature'><a wicket:id='link'></a></span>"));
+    void givenAStatusIndicator_whenGivenAVariantOfItsOwn_thenItIsRejectedAsTheDotsVariantIsTheColor() {
+        // given
+        OatIndicator presence = OatIndicator.status("presence", Model.of(OatVariant.SUCCESS), Model.of("Online"));
 
-        assertThat(tester.getTagByWicketId("item").getValue()).isEqualTo("New");
-        assertThat(tester.getTagByWicketId("item").getAttribute("data-variant")).isNull();
+        // when
+        Throwable thrown = catchThrowable(() -> presence.setVariant(OatVariant.DANGER));
+
+        // then
+        assertThat(thrown).isInstanceOf(IllegalStateException.class);
+    }
+
+    private static OatIndicator inbox(Model<Integer> unread) {
+        OatIndicator inbox = new OatIndicator("inbox", unread);
+        inbox.add(new Label("link", "Inbox"));
+        return inbox;
+    }
+
+    private static OatIndicator presence() {
+        OatIndicator presence = OatIndicator.status("presence", Model.of(OatVariant.SECONDARY), Model.of("Away"));
+        presence.add(new OatAvatar("avatar", "AL"));
+        return presence;
     }
 }

@@ -4,7 +4,7 @@
   "description": "A themeable UI component library for Apache Wicket 10 (Java 17+), built on the Oat CSS library: buttons, forms, data tables, dialogs, charts, an app shell and 19 themes, as plain Wicket components rendered on the server.",
   "excludeFolders": ["wicket-oat-core/src", "wicket-oat-examples", "docs"],
   "excludeFiles": ["CONTRIBUTING.md"],
-  "previousVersions": ["v0.6.0"],
+  "previousVersions": ["v0.7.0", "v0.6.0"],
   "rules": [
     "Wicket Oat components are Apache Wicket components: Java objects bound to models, each attached to a tag in the page's HTML by wicket:id and rendered on the server. Do not write React, Thymeleaf or JSP.",
     "Call WicketOats.install(this) in WebApplication.init(). Pages extend OatAppLayout (sidebar and top bar) or OatMobileLayout, or put new OatHtml(\"html\") on <html wicket:id=\"html\">.",

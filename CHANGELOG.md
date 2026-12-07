@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.7.0 (unreleased)
+## 0.7.0 (2026-12-07)
+
+A release about accessibility, checked in a real browser now. Every built-in theme meets
+WCAG AA's contrast, development mode fails a button without an accessible name, and
+several fields, menus and buttons got fixes found by the new checks. Printed pages show
+the page alone, without the app shell. And Oat UI 1.1.0 opens dropdowns with their
+zoom again and makes a tooltip the description of a button with text, rather than its
+name. Nothing is removed; the notes below say what an app may notice.
 
 ### Upgrading from 0.6.x
 
@@ -11,6 +18,11 @@
   as its name (Oat UI 1.1.0). A button named only by a tooltip loses its name if it has
   any text, even text hidden from screen readers such as an icon font's ligature or a
   "×" in `aria-hidden`: give it an `aria-label`. The check above catches it.
+- Fourteen built-in themes changed colors to reach WCAG AA's contrast, most visibly the
+  primary color of Daisy, Royal, Ultraviolet and Xmas; see the list below. A theme of
+  your own is unchanged, and can set the new `--oat-status-tint`.
+- Clicking outside an open dropdown leaves the focus where the user clicked, instead of
+  moving it back to the dropdown's button (Oat UI 1.1.0).
 
 ### Changes
 

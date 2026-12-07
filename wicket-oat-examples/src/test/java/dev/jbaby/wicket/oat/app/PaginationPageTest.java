@@ -8,9 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The pagination demo: a custom pagination on page 3 of 5.
+ */
 @SpringBootTest
 class PaginationPageTest {
 
@@ -20,20 +22,24 @@ class PaginationPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testPaginationPageRenders() {
+    void givenTheCustomPagination_whenOpened_thenItIsANamedNavOfButtonsWithPageThreeCurrent() {
+        // given: the page
+
+        // when
         tester.startPage(PaginationPage.class);
-        tester.assertRenderedPage(PaginationPage.class);
 
-        TagTester nav = tester.getTagByWicketId("pagination");
-        assertEquals("Pagination", nav.getAttribute("aria-label"));
-
+        // then
+        assertThat(tester.getTagByWicketId("pagination").getAttribute("aria-label")).isEqualTo("Pagination");
         TagTester menu = tester.getTagByWicketId("menu");
-        assertEquals("menu", menu.getName());
-        assertTrue(menu.getAttribute("class").contains("buttons"));
+        assertThat(menu.getName()).isEqualTo("menu");
+        assertThat(menu.getAttribute("class")).isEqualTo("buttons");
+        assertThat(TagTester.createTagsByAttribute(menu.getMarkup(), "wicket:id", "link", false)).extracting(link -> link.getAttribute("aria-current"))
+                .containsExactly(null, null, "page", null, null);
     }
+
 }

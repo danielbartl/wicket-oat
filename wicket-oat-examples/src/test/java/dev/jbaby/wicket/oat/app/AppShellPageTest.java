@@ -10,9 +10,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The app shell demo: a sidebar of groups whose App Shell link counts the open tasks, and a task list whose
+ * Delete asks first.
+ */
 @SpringBootTest
 class AppShellPageTest {
 
@@ -22,37 +25,64 @@ class AppShellPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
+    }
+
+    @Test
+    void givenTheAppShell_whenOpened_thenTheSidebarHasThreeGroupsWithDemosOpenAsItHoldsThisPage() {
+        // given: the page, one of the demos
+
+        // when
+        tester.startPage(AppShellPage.class);
+
+        // then
+        List<TagTester> groups = tags("menuGroup");
+        assertThat(groups).extracting(group -> group.getChild("wicket:id", "label").getValue())
+                .containsExactly("Demos", "Components", "Forms &amp; Data");
+        assertThat(groups).extracting(group -> group.getAttribute("open")).containsExactly("open", null, null);
+    }
+
+    @Test
+    void givenFourOpenTasks_whenTheAppShellIsOpened_thenItsSidebarLinkCountsFour() {
+        // given: the demo's four tasks
+
+        // when
+        tester.startPage(AppShellPage.class);
+
+        // then
+        assertThat(tags("menuBadge")).extracting(TagTester::getValue).containsExactly("4");
+    }
+
+    @Test
+    void givenTheTaskList_whenTheFirstTaskIsDeleted_thenADialogAsksFirst() {
+        // given
+        tester.startPage(AppShellPage.class);
+
+        // when
+        tester.executeAjaxEvent("tasks:task:0:delete", "click");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("Delete “Send the Q3 invoices”?");
+    }
+
+    @Test
+    void givenTheDialogAskingToDeleteTheFirstTask_whenConfirmed_thenTheTaskIsGoneAndTheSidebarCountsThree() {
+        // given
+        tester.startPage(AppShellPage.class);
+        tester.executeAjaxEvent("tasks:task:0:delete", "click");
+
+        // when
+        tester.executeAjaxEvent("confirm:dialog:form:confirm", "click");
+
+        // then
+        assertThat(tester.getLastResponseAsString())
+                .contains("Renew the TLS certificate")
+                .doesNotContain(">Send the Q3 invoices<");
+        assertThat(tags("menuBadge")).extracting(TagTester::getValue).containsExactly("3");
     }
 
     private List<TagTester> tags(String wicketId) {
         return TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", wicketId, false);
-    }
-
-    @Test
-    void sidebarShowsGroupsWithTheCurrentOneOpen() {
-        tester.startPage(AppShellPage.class);
-        tester.assertRenderedPage(AppShellPage.class);
-
-        List<TagTester> groups = tags("menuGroup");
-        assertEquals(3, groups.size());
-        assertEquals("open", groups.get(0).getAttribute("open")); // Demos, containing this page
-        assertEquals(null, groups.get(1).getAttribute("open"));
-        assertEquals(List.of("4"), tags("menuBadge").stream().map(TagTester::getValue).toList());
-    }
-
-    @Test
-    void deletingATaskAsksFirstAndUpdatesTheBadge() {
-        tester.startPage(AppShellPage.class);
-        tester.executeAjaxEvent("tasks:task:0:delete", "click");
-        assertTrue(tester.getLastResponseAsString().contains("Delete “Send the Q3 invoices”?"));
-
-        tester.executeAjaxEvent("confirm:dialog:form:confirm", "click");
-        String response = tester.getLastResponseAsString();
-        assertTrue(response.contains("Renew the TLS certificate"));
-        assertTrue(!response.contains(">Send the Q3 invoices<"));
-        // The sidebar was re-rendered with the new count
-        assertEquals(List.of("3"), tags("menuBadge").stream().map(TagTester::getValue).toList());
     }
 }

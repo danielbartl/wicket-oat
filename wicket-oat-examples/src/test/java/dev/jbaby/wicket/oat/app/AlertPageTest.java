@@ -1,15 +1,20 @@
 package dev.jbaby.wicket.oat.app;
 
 import org.apache.wicket.protocol.http.WebApplication;
-import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.util.stream.Stream;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
+
+/**
+ * The alert demo: a success and an error alert, and a label made an alert by AlertBehavior.
+ */
 @SpringBootTest
 class AlertPageTest {
 
@@ -19,28 +24,21 @@ class AlertPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testAlertPageRenders() {
+    void givenTheAlertDemo_whenOpened_thenItsAlertsAreAlertsInTheirVariants() {
+        // given: the page
+
+        // when
         tester.startPage(AlertPage.class);
-        tester.assertRenderedPage(AlertPage.class);
 
-        // Check success alert
-        TagTester successAlert = tester.getTagByWicketId("successAlert");
-        assertEquals("alert", successAlert.getAttribute("role"));
-        assertEquals("success", successAlert.getAttribute("data-variant"));
-
-        // Check error alert
-        TagTester errorAlert = tester.getTagByWicketId("errorAlert");
-        assertEquals("alert", errorAlert.getAttribute("role"));
-        assertEquals("danger", errorAlert.getAttribute("data-variant"));
-        
-        // Check custom behavior alert
-        TagTester customAlert = tester.getTagByWicketId("customBehaviorAlert");
-        assertEquals("alert", customAlert.getAttribute("role"));
-        assertEquals("success", customAlert.getAttribute("data-variant"));
+        // then
+        assertThat(Stream.of("successAlert", "errorAlert", "customBehaviorAlert").map(tester::getTagByWicketId))
+                .extracting(alert -> alert.getAttribute("role"), alert -> alert.getAttribute("data-variant"))
+                .containsExactly(tuple("alert", "success"), tuple("alert", "danger"), tuple("alert", "success"));
     }
+
 }

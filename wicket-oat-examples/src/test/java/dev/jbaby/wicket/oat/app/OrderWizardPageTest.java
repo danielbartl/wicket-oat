@@ -10,8 +10,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.Locale;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/** The order wizard, in US English: the customer and delivery, then the items, then a review to place the order. */
 @SpringBootTest
 class OrderWizardPageTest {
 
@@ -21,33 +22,66 @@ class OrderWizardPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void theWizardInUsEnglish() {
         tester = new WicketTester(wicketApp);
         tester.getSession().setLocale(Locale.US);
         tester.startPage(OrderWizardPage.class);
     }
 
     @Test
-    void placesAnOrderInThreeSteps() {
+    void givenACustomerAndADeliveryWeek_whenNext_thenTheItemsStepAsksForTheQuantity() {
+        // given
+        customerAndDelivery();
+
+        // when
+        tester.executeAjaxEvent("wizard:form:next", "click");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("name=\"body:quantity:input\"");
+    }
+
+    @Test
+    void givenThreeItemsAtTwelveFifty_whenNext_thenTheReviewShowsTheCustomersCityTheDeliveryWeekAndTheTotal() {
+        // given
+        customerAndDelivery();
+        tester.executeAjaxEvent("wizard:form:next", "click");
+        threeItemsAtTwelveFifty();
+
+        // when
+        tester.executeAjaxEvent("wizard:form:next", "click");
+
+        // then
+        assertThat(tester.getLastResponseAsString())
+                .contains("Globex, Berlin")
+                .contains("Nov 2, 2026 – Nov 6, 2026")
+                .contains("€37.50");
+    }
+
+    @Test
+    void givenTheReview_whenFinished_thenTheOrderIsPlacedForTheCustomer() {
+        // given
+        customerAndDelivery();
+        tester.executeAjaxEvent("wizard:form:next", "click");
+        threeItemsAtTwelveFifty();
+        tester.executeAjaxEvent("wizard:form:next", "click");
+
+        // when
+        tester.executeAjaxEvent("wizard:form:finish", "click");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("Order placed for Globex.");
+    }
+
+    private void customerAndDelivery() {
         FormTester form = tester.newFormTester("wizard:form");
         form.setValue("body:customer:input", "Globex");
         form.setValue("body:delivery:input:from", "2026-11-02");
         form.setValue("body:delivery:input:to", "2026-11-06");
-        tester.executeAjaxEvent("wizard:form:next", "click");
-        tester.assertNoErrorMessage();
+    }
 
-        form = tester.newFormTester("wizard:form");
+    private void threeItemsAtTwelveFifty() {
+        FormTester form = tester.newFormTester("wizard:form");
         form.setValue("body:quantity:input", "3");
         form.setValue("body:unitPrice:input", "12.50");
-        tester.executeAjaxEvent("wizard:form:next", "click");
-        tester.assertNoErrorMessage();
-
-        String review = tester.getLastResponseAsString();
-        assertTrue(review.contains("Globex, Berlin"));
-        assertTrue(review.contains("Nov 2, 2026 – Nov 6, 2026"));
-        assertTrue(review.contains("€37.50"));
-
-        tester.executeAjaxEvent("wizard:form:finish", "click");
-        assertTrue(tester.getLastResponseAsString().contains("Order placed for Globex."));
     }
 }

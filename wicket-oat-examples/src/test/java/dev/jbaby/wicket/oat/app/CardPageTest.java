@@ -1,16 +1,17 @@
 package dev.jbaby.wicket.oat.app;
 
 import org.apache.wicket.protocol.http.WebApplication;
-import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The card demo: Project Alpha with a Save button.
+ */
 @SpringBootTest
 class CardPageTest {
 
@@ -20,24 +21,22 @@ class CardPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testCardPageRenders() {
+    void givenTheCardDemo_whenOpened_thenItShowsACardWithTitleDescriptionAndASaveButton() {
+        // given: the page
+
+        // when
         tester.startPage(CardPage.class);
-        tester.assertRenderedPage(CardPage.class);
 
-        // Check card container
-        TagTester card = tester.getTagByWicketId("simpleCard");
-        assertTrue(card.getAttribute("class").contains("card"));
-
-        // Check components inside card
-        tester.assertLabel("simpleCard:title", "Project Alpha");
-        tester.assertLabel("simpleCard:description", "A groundbreaking initiative to redefine UI development.");
-        
-        TagTester saveBtn = tester.getTagByWicketId("save");
-        assertTrue(saveBtn.getAttribute("class").contains("button"));
+        // then
+        assertThat(tester.getTagByWicketId("simpleCard").getAttribute("class")).isEqualTo("card");
+        assertThat(tester.getTagByWicketId("title").getValue()).isEqualTo("Project Alpha");
+        assertThat(tester.getTagByWicketId("description").getValue()).isEqualTo("A groundbreaking initiative to redefine UI development.");
+        assertThat(tester.getTagByWicketId("save").getAttribute("class")).isEqualTo("button");
     }
+
 }

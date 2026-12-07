@@ -8,10 +8,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The button group demo: Left, Center and Right as one group.
+ */
 @SpringBootTest
 class ButtonGroupPageTest {
 
@@ -21,31 +22,25 @@ class ButtonGroupPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testButtonGroupPageRenders() {
+    void givenTheButtonGroupDemo_whenOpened_thenItIsAMenuOfButtonsWithEachInAListItemAsOatsCssNeeds() {
+        // given: the page
+
+        // when
         tester.startPage(ButtonGroupPage.class);
-        tester.assertRenderedPage(ButtonGroupPage.class);
 
-        // Check group container - must be a <menu class="buttons">, a list for its <li>s
+        // then
         TagTester group = tester.getTagByWicketId("group");
-        assertEquals("menu", group.getName());
-        assertTrue(group.getAttribute("class").contains("buttons"));
-        assertNull(group.getAttribute("role"));
-
-        // Check each button is wrapped in an <li>, which Oat's CSS requires for
-        // the connected/grouped button styling to apply
-        tester.assertVisible("group:items:0:button");
-        tester.assertVisible("group:items:1:button");
-        tester.assertVisible("group:items:2:button");
-
-        TagTester firstItem = tester.getTagByWicketId("items");
-        assertEquals("li", firstItem.getName());
-
-        TagTester firstButton = tester.getTagByWicketId("button");
-        assertTrue(firstButton.getAttribute("class").contains("outline"));
+        assertThat(group.getName()).isEqualTo("menu");
+        assertThat(group.getAttribute("class")).isEqualTo("buttons");
+        assertThat(group.getAttribute("role")).isNull();
+        assertThat(TagTester.createTagsByAttribute(group.getMarkup(), "wicket:id", "items", false)).extracting(TagTester::getName).containsExactly("li", "li", "li");
+        assertThat(TagTester.createTagsByAttribute(group.getMarkup(), "wicket:id", "button", false)).extracting(button -> button.getAttribute("class")).containsExactly("outline", "outline", "outline");
+        assertThat(TagTester.createTagsByAttribute(group.getMarkup(), "wicket:id", "label", false)).extracting(TagTester::getValue).containsExactly("Left", "Center", "Right");
     }
+
 }

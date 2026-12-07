@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/** The dropdown demo: an Options menu, and the user menu of Grace Hopper, whose sign-out only says what it would do. */
 @SpringBootTest
 class DropdownPageTest {
 
@@ -20,31 +20,45 @@ class DropdownPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testDropdownPageRenders() {
+    void givenTheOptionsDropdownFirstOnThePage_whenOpened_thenItsButtonOpensItsMenuStartingWithProfile() {
+        // given: the page
+
+        // when
         tester.startPage(DropdownPage.class);
-        tester.assertRenderedPage(DropdownPage.class);
 
+        // then
         TagTester menu = tester.getTagByWicketId("menu");
-        TagTester trigger = tester.getTagByWicketId("trigger");
-        assertEquals(menu.getAttribute("id"), trigger.getAttribute("popovertarget"));
-
-        tester.assertLabel("dropdown:menu:items:0:label", "Profile");
+        assertThat(tester.getTagByWicketId("trigger").getAttribute("popovertarget")).isEqualTo(menu.getAttribute("id"));
+        assertThat(menu.getChild("wicket:id", "label").getValue()).isEqualTo("Profile");
     }
 
     @Test
-    void theUserMenuDemoSaysWhatSignOutWouldDo() {
-        tester.startPage(DropdownPage.class);
-        tester.assertLabel("userMenu:dropdown:trigger:name", "Grace Hopper");
-        tester.assertLabel("userMenu:dropdown:menu:links:0:link:label", "Inbox");
+    void givenTheUserMenu_whenOpened_thenItShowsGraceHopperWithTheInboxAsItsFirstLink() {
+        // given: the page
 
+        // when
+        tester.startPage(DropdownPage.class);
+
+        // then
+        TagTester userMenu = tester.getTagByWicketId("userMenu");
+        assertThat(userMenu.getChild("wicket:id", "name").getValue()).isEqualTo("Grace Hopper");
+        assertThat(userMenu.getChild("wicket:id", "link").getAttribute("href")).isEqualTo("./inbox");
+    }
+
+    @Test
+    void givenTheUserMenu_whenGraceSignsOut_thenThePageSaysSheWouldBeSignedOutNow() {
+        // given
+        tester.startPage(DropdownPage.class);
+
+        // when
         tester.submitForm("userMenu:dropdown:menu:signOut");
 
-        tester.assertRenderedPage(DropdownPage.class);
-        assertTrue(tester.getLastResponseAsString().contains("Grace would be signed out now."));
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("Grace would be signed out now.");
     }
 }

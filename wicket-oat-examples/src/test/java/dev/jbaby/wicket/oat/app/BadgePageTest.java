@@ -1,16 +1,20 @@
 package dev.jbaby.wicket.oat.app;
 
 import org.apache.wicket.protocol.http.WebApplication;
-import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import java.util.stream.Stream;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
+
+/**
+ * The badge demo: variants, outline, and a label made a badge by BadgeBehavior.
+ */
 @SpringBootTest
 class BadgePageTest {
 
@@ -20,33 +24,21 @@ class BadgePageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testBadgePageRenders() {
+    void givenTheBadgeDemo_whenOpened_thenItsBadgesAreBadgesInTheirVariants() {
+        // given: the page
+
+        // when
         tester.startPage(BadgePage.class);
-        tester.assertRenderedPage(BadgePage.class);
 
-        // Check success badge
-        TagTester successBadge = tester.getTagByWicketId("successBadge");
-        assertTrue(successBadge.getAttribute("class").contains("badge"), "Should have 'badge' class");
-        assertEquals("success", successBadge.getAttribute("data-variant"));
-
-        // Check danger badge
-        TagTester dangerBadge = tester.getTagByWicketId("dangerBadge");
-        assertTrue(dangerBadge.getAttribute("class").contains("badge"), "Should have 'badge' class");
-        assertEquals("danger", dangerBadge.getAttribute("data-variant"));
-
-        // Check outline badge (secondary color + outline style modifier)
-        TagTester outlineBadge = tester.getTagByWicketId("outlineBadge");
-        assertTrue(outlineBadge.getAttribute("class").contains("outline"), "Should have 'outline' class");
-        assertEquals("secondary", outlineBadge.getAttribute("data-variant"));
-
-        // Check custom behavior badge
-        TagTester customBadge = tester.getTagByWicketId("customBehaviorBadge");
-        assertTrue(customBadge.getAttribute("class").contains("badge"), "Should have 'badge' class");
-        assertEquals("success", customBadge.getAttribute("data-variant"));
+        // then
+        assertThat(Stream.of("successBadge", "dangerBadge", "outlineBadge", "customBehaviorBadge").map(tester::getTagByWicketId))
+                .extracting(badge -> badge.getAttribute("class"), badge -> badge.getAttribute("data-variant"))
+                .containsExactly(tuple("badge", "success"), tuple("badge", "danger"), tuple("badge outline", "secondary"), tuple("badge", "success"));
     }
+
 }

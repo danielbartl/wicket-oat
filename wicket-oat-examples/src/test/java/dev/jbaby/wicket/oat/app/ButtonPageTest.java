@@ -1,16 +1,17 @@
 package dev.jbaby.wicket.oat.app;
 
 import org.apache.wicket.protocol.http.WebApplication;
-import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The button demo: variants, outline and small.
+ */
 @SpringBootTest
 class ButtonPageTest {
 
@@ -20,30 +21,23 @@ class ButtonPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testButtonPageRenders() {
+    void givenTheButtonDemo_whenOpened_thenItsLinksAreButtonsInTheirVariantsAndSizes() {
+        // given: the page
+
+        // when
         tester.startPage(ButtonPage.class);
-        tester.assertRenderedPage(ButtonPage.class);
 
-        // Check secondary button
-        TagTester secondaryBtn = tester.getTagByWicketId("secondaryButton");
-        assertEquals("secondary", secondaryBtn.getAttribute("data-variant"));
-        assertTrue(secondaryBtn.getAttribute("class").contains("button"));
-
-        // Check danger button
-        TagTester dangerBtn = tester.getTagByWicketId("dangerButton");
-        assertEquals("danger", dangerBtn.getAttribute("data-variant"));
-
-        // Check outline button
-        TagTester outlineBtn = tester.getTagByWicketId("outlineButton");
-        assertTrue(outlineBtn.getAttribute("class").contains("outline"));
-
-        // Check small button
-        TagTester smallBtn = tester.getTagByWicketId("smallButton");
-        assertTrue(smallBtn.getAttribute("class").contains("small"));
+        // then
+        assertThat(tester.getTagByWicketId("secondaryButton").getAttribute("class")).isEqualTo("button");
+        assertThat(tester.getTagByWicketId("secondaryButton").getAttribute("data-variant")).isEqualTo("secondary");
+        assertThat(tester.getTagByWicketId("dangerButton").getAttribute("data-variant")).isEqualTo("danger");
+        assertThat(tester.getTagByWicketId("outlineButton").getAttribute("class")).isEqualTo("button outline");
+        assertThat(tester.getTagByWicketId("smallButton").getAttribute("class")).isEqualTo("button small");
     }
+
 }

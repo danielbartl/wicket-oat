@@ -3,6 +3,7 @@ package dev.jbaby.wicket.oat.app;
 import org.apache.wicket.protocol.http.WebApplication;
 import org.apache.wicket.util.file.File;
 import org.apache.wicket.util.tester.FormTester;
+import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,8 +15,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/** The upload demo: a plain file input and a drag-and-drop zone; files up to 5 MB are received. */
 @SpringBootTest
 class UploadPageTest {
 
@@ -25,37 +27,53 @@ class UploadPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
     @Test
-    void testUploadPageRenders() {
-        tester.startPage(UploadPage.class);
-        tester.assertRenderedPage(UploadPage.class);
+    void givenTheUploadDemo_whenOpened_thenItHasAFileInputAndADropzoneForSeveralFiles() {
+        // given: the page
 
-        tester.assertComponent("form:plainUpload", dev.jbaby.wicket.oat.components.form.OatFileUpload.class);
-        tester.assertComponent("form:dropzoneUpload", dev.jbaby.wicket.oat.components.form.OatFileDropzone.class);
+        // when
+        tester.startPage(UploadPage.class);
+
+        // then
+        TagTester plain = tester.getTagByWicketId("plainUpload").getChild("wicket:id", "input");
+        TagTester dropzone = tester.getTagByWicketId("dropzoneUpload").getChild("wicket:id", "input");
+        assertThat(plain.getAttribute("type")).isEqualTo("file");
+        assertThat(dropzone.getAttribute("type")).isEqualTo("file");
+        assertThat(dropzone.getAttribute("multiple")).isEqualTo("multiple");
     }
 
     @Test
-    void reportsTheUploadedFile(@TempDir Path dir) throws IOException {
+    void givenAOneKilobyteFileChosen_whenUploaded_thenThePageSaysItReceivedIt(@TempDir Path dir) throws IOException {
+        // given
         tester.startPage(UploadPage.class);
-        FormTester form = tester.newFormTester("form");
-        form.setFile("plainUpload:input", new File(Files.write(dir.resolve("notes.txt"), new byte[1024]).toFile()), "text/plain");
+        choose(Files.write(dir.resolve("notes.txt"), new byte[1024]), "text/plain");
+
+        // when
         tester.executeAjaxEvent("form:upload", "click");
 
-        String message = tester.getFeedbackMessages(null).get(0).getMessage().toString();
-        assertTrue(message.startsWith("Received notes.txt"), message);
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("Received notes.txt");
     }
 
     @Test
-    void rejectsFilesOverTheUploadLimit(@TempDir Path dir) throws IOException {
+    void givenASixMegabyteFileChosen_whenUploaded_thenItIsRejectedAsOverTheLimit(@TempDir Path dir) throws IOException {
+        // given
         tester.startPage(UploadPage.class);
-        FormTester form = tester.newFormTester("form");
-        form.setFile("plainUpload:input", new File(Files.write(dir.resolve("big.bin"), new byte[6 * 1024 * 1024]).toFile()), "application/octet-stream");
+        choose(Files.write(dir.resolve("big.bin"), new byte[6 * 1024 * 1024]), "application/octet-stream");
+
+        // when
         tester.executeAjaxEvent("form:upload", "click");
 
-        tester.assertErrorMessages("File must be less than 5MB.");
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("File must be less than 5MB.").doesNotContain("Received big.bin");
+    }
+
+    private void choose(Path file, String contentType) {
+        FormTester form = tester.newFormTester("form");
+        form.setFile("plainUpload:input", new File(file.toFile()), contentType);
     }
 }

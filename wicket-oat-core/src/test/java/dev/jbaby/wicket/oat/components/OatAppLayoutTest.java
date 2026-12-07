@@ -1,5 +1,6 @@
 package dev.jbaby.wicket.oat.components;
 
+import dev.jbaby.wicket.oat.LayoutTestPage;
 import org.apache.wicket.authorization.IAuthorizationStrategy;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -83,6 +85,35 @@ class OatAppLayoutTest {
 
         // then
         assertThat(tester.getLastResponseAsString()).contains("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>");
+    }
+
+    @Test
+    void givenAnAustrianUser_whenALayoutPageRenders_thenThePagesLanguageIsAustrianGerman() {
+        // given
+        tester.getSession().setLocale(Locale.forLanguageTag("de-AT"));
+
+        // when
+        tester.startPage(LayoutTestPage.class);
+
+        // then
+        assertThat(TagTester.createTagByName(tester.getLastResponseAsString(), "html").getAttribute("lang")).isEqualTo("de-AT");
+    }
+
+    @Test
+    void givenAGermanUser_whenALayoutPageRenders_thenItsFirstLinkSkipsToTheMainContentInGerman() {
+        // given
+        tester.getSession().setLocale(Locale.GERMANY);
+
+        // when
+        tester.startPage(LayoutTestPage.class);
+
+        // then: before the navigation, so it is the first stop for Tab
+        String html = tester.getLastResponseAsString();
+        TagTester skip = TagTester.createTagByAttribute(html, "class", "oat-skip-link");
+        assertThat(skip.getAttribute("href")).isEqualTo("#oat-main");
+        assertThat(skip.getValue().replaceAll("<[^>]+>", "")).isEqualTo("Zum Inhalt springen");
+        assertThat(TagTester.createTagByName(html, "main").getAttribute("id")).isEqualTo("oat-main");
+        assertThat(html.indexOf("oat-skip-link")).isLessThan(html.indexOf("data-topnav"));
     }
 
     @Test

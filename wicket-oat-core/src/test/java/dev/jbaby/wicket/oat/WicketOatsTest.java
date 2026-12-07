@@ -4,40 +4,38 @@ import org.apache.wicket.mock.MockApplication;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.resource.UrlResourceReference;
 import org.apache.wicket.settings.RequestCycleSettings;
-import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * WicketOats.install: Wicket Oat in an application, its stylesheets and scripts on every page, within Wicket's
+ * strict Content Security Policy. The application here keeps that policy on, as WebApplication does by default.
+ */
 class WicketOatsTest {
 
-    private WicketTester tester;
-
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester(new MockApplication() {
-            @Override
-            protected void init() {
-                super.init();
-                // MockApplication disables CSP for tests; restore WebApplication's real default
-                getCspSettings().blocking().strict();
-                WicketOats.install(this);
-                // Render in one pass so the CSP header is on the page response, not a redirect
-                getRequestCycleSettings().setRenderStrategy(RequestCycleSettings.RenderStrategy.ONE_PASS_RENDER);
-            }
-        });
-    }
+    private final WicketTester tester = new WicketTester(new MockApplication() {
+        @Override
+        protected void init() {
+            super.init();
+            // MockApplication turns the policy off for tests; this restores WebApplication's default
+            getCspSettings().blocking().strict();
+            WicketOats.install(this);
+            // One pass, so the policy's header is on the page's response rather than on a redirect
+            getRequestCycleSettings().setRenderStrategy(RequestCycleSettings.RenderStrategy.ONE_PASS_RENDER);
+        }
+    });
 
     @Test
-    void installKeepsWicketsStrictCspAndOnlyAddsDataImages() {
-        tester.startPage(LayoutTestPage.class);
-        String csp = tester.getLastResponse().getHeader("Content-Security-Policy");
+    void givenWicketsStrictPolicy_whenAPageRenders_thenThePolicyStaysStrictAndOnlyAllowsDataImagesToo() {
+        // given: the application above
 
-        assertThat(csp)
+        // when
+        tester.startPage(LayoutTestPage.class);
+
+        // then
+        assertThat(tester.getLastResponse().getHeader("Content-Security-Policy"))
                 .contains("script-src 'strict-dynamic' 'nonce-")
                 .contains("style-src 'nonce-")
                 .contains("img-src 'self' data:")
@@ -46,78 +44,74 @@ class WicketOatsTest {
     }
 
     @Test
-    void installLeavesAPolicyTheApplicationTurnedOffOff() {
-        WicketTester withoutCsp = new WicketTester(new MockApplication() {
+    void givenAnApplicationThatTurnedThePolicyOff_whenAPageRenders_thenThereIsNoPolicyNotEvenOneForDataImages() {
+        // given: a policy of img-src data: alone would block every other image
+        WicketTester withoutPolicy = new WicketTester(new MockApplication() {
             @Override
             protected void init() {
-                super.init(); // turns the policy off, as an application can
+                super.init();
                 WicketOats.install(this);
                 getRequestCycleSettings().setRenderStrategy(RequestCycleSettings.RenderStrategy.ONE_PASS_RENDER);
             }
         });
-        withoutCsp.startPage(LayoutTestPage.class);
 
-        // Not img-src data: alone, which would block every other image
-        assertThat(withoutCsp.getLastResponse().getHeader("Content-Security-Policy")).isNull();
-        withoutCsp.destroy();
+        // when
+        withoutPolicy.startPage(LayoutTestPage.class);
+
+        // then
+        assertThat(withoutPolicy.getLastResponse().getHeader("Content-Security-Policy")).isNull();
+        withoutPolicy.destroy();
     }
 
     @Test
-    void layoutBreadcrumbAndThemeSwitcherRenderNoInlineStyles() {
-        tester.startPage(LayoutTestPage.class);
-        String html = tester.getLastResponseAsString();
+    void givenTheStrictPolicy_whenTheLayoutBreadcrumbAndThemeSwitcherRender_thenNothingHasAnInlineStyleThePolicyWouldBlock() {
+        // given: the policy allows only styles with a nonce, which a style attribute can't have
 
-        assertThat(html).contains("oat-app-main").contains("oat-breadcrumb").contains("title=\"Midnight\"");
-        // Inline style attributes are blocked by the strict CSP's nonce-only style-src
-        assertThat(html).doesNotContain("style=");
+        // when
+        tester.startPage(LayoutTestPage.class);
+
+        // then
+        assertThat(tester.getLastResponseAsString())
+                .contains("oat-app-main").contains("oat-breadcrumb").contains("title=\"Midnight\"")
+                .doesNotContain("style=");
     }
 
     @Test
-    void theLayoutSetsThePageLanguage() {
-        tester.getSession().setLocale(Locale.forLanguageTag("de-AT"));
+    void givenWicketOatInstalled_whenAPageRenders_thenItHasTheLibrarysStylesheet() {
+        // given: the application above
+
+        // when
         tester.startPage(LayoutTestPage.class);
 
-        assertThat(TagTester.createTagByName(tester.getLastResponseAsString(), "html").getAttribute("lang")).isEqualTo("de-AT");
-    }
-
-    @Test
-    void theLayoutHasASkipLinkToTheMainContent() {
-        tester.getSession().setLocale(Locale.GERMANY);
-        tester.startPage(LayoutTestPage.class);
-        String html = tester.getLastResponseAsString();
-
-        TagTester skip = TagTester.createTagByAttribute(html, "class", "oat-skip-link");
-        assertThat(skip.getAttribute("href")).isEqualTo("#oat-main");
-        assertThat(skip.getValue().replaceAll("<[^>]+>", "")).isEqualTo("Zum Inhalt springen");   // without dev mode's wicket: tags
-        assertThat(TagTester.createTagByName(html, "main").getAttribute("id")).isEqualTo("oat-main");
-        // It comes before the navigation, so it is the first stop for Tab
-        assertThat(html.indexOf("oat-skip-link")).isLessThan(html.indexOf("data-topnav"));
-    }
-
-    @Test
-    void installRegistersTheLibraryStylesheet() {
-        tester.startPage(LayoutTestPage.class);
-
+        // then
         assertThat(tester.getLastResponseAsString()).contains("wicket-oat.css");
     }
 
     @Test
-    void oatsResourcesCanBeReplacedForExampleWithACdn() {
+    void givenOatsScriptReplacedByACdns_whenAPageRenders_thenItLoadsTheCdnsScriptAndStillThePackagedCss() {
+        // given
         tester.getApplication().addResourceReplacement(WicketOats.OAT_JS,
                 new UrlResourceReference(Url.parse("https://cdn.example.com/oat.min.js")));
+
+        // when
         tester.startPage(LayoutTestPage.class);
 
+        // then
         assertThat(tester.getLastResponseAsString())
                 .contains("https://cdn.example.com/oat.min.js")
-                .doesNotContainPattern("OatAppLayout/oat\\.min[^\"]*\\.js")   // the packaged script is gone
-                .containsPattern("OatAppLayout/oat\\.min[^\"]*\\.css");      // the packaged CSS stays
+                .doesNotContainPattern("OatAppLayout/oat\\.min[^\"]*\\.js")
+                .containsPattern("OatAppLayout/oat\\.min[^\"]*\\.css");
     }
 
     @Test
-    void addingOatsResourcesToEveryPageCanBeTurnedOff() {
+    void givenAddingOatsResourcesTurnedOff_whenAPageRenders_thenItHasNeitherOatsCssNorItsScript() {
+        // given
         OatSettings.get(tester.getApplication()).setAddResources(false);
+
+        // when
         tester.startPage(LayoutTestPage.class);
 
+        // then
         assertThat(tester.getLastResponseAsString()).doesNotContain("oat.min.css").doesNotContain("oat.min.js");
     }
 }

@@ -1,0 +1,161 @@
+package dev.jbaby.wicket.oat.components.form;
+
+import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteBehavior;
+import org.apache.wicket.markup.Markup;
+import org.apache.wicket.markup.html.form.Form;
+import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.Model;
+import org.apache.wicket.util.tester.FormTester;
+import org.apache.wicket.util.tester.TagTester;
+import org.apache.wicket.util.tester.WicketTester;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.Serializable;
+import java.util.List;
+import java.util.Locale;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+
+/**
+ * OatAutoCompleteField: a text field that suggests matches from the server as the user types, and stores the
+ * object chosen. Text that is no suggestion is rejected, unless the field accepts free text.
+ */
+class OatAutoCompleteFieldTest {
+
+    private static final Customer ACME_GMBH = new Customer(1, "ACME GmbH");
+    private static final Customer ACME_LTD = new Customer(2, "Acme Ltd");
+    private static final Customer GLOBEX = new Customer(3, "Globex");
+
+    private final WicketTester tester = new WicketTester();
+
+    @BeforeEach
+    void inEnglish() {
+        tester.getSession().setLocale(Locale.US);
+    }
+
+    @Test
+    void givenAField_whenRendered_thenItsInputIsACollapsedComboboxWithoutTheBrowsersOwnSuggestions() {
+        // given
+        OatAutoCompleteField<Customer> customer = customerField(new Model<>());
+
+        // when
+        startInAForm(customer);
+
+        // then: role and aria-expanded are Wicket's own ARIA support
+        TagTester input = tester.getTagByWicketId("input");
+        assertThat(input.getAttribute("autocomplete")).isEqualTo("off");
+        assertThat(input.getAttribute("role")).isEqualTo("combobox");
+        assertThat(input.getAttribute("aria-expanded")).isEqualTo("false");
+    }
+
+    @Test
+    void givenAtMostOneSuggestion_whenTheUserTypesAcme_thenTheServerSuggestsTheFirstMatchOnly() {
+        // given
+        OatAutoCompleteField<Customer> customer = customerField(new Model<>()).setMaxChoices(1);
+        startInAForm(customer);
+
+        // when
+        type(customer, "acme");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("<li textvalue=\"ACME GmbH\"").doesNotContain("Acme Ltd");
+    }
+
+    @Test
+    void givenTheTextOfASuggestionInAnotherCase_whenSubmitted_thenTheModelIsThatObject() {
+        // given
+        IModel<Customer> model = new Model<>();
+        FormTester form = startInAForm(customerField(model));
+        form.setValue("customer:input", "acme ltd");
+
+        // when
+        form.submit();
+
+        // then
+        assertThat(model.getObject()).isEqualTo(ACME_LTD);
+    }
+
+    @Test
+    void givenAChosenObject_whenRendered_thenTheInputShowsItsDisplayText() {
+        // given
+        OatAutoCompleteField<Customer> customer = customerField(Model.of(ACME_LTD));
+
+        // when
+        startInAForm(customer);
+
+        // then
+        assertThat(tester.getTagByWicketId("input").getAttribute("value")).isEqualTo("Acme Ltd");
+    }
+
+    @Test
+    void givenTextThatIsNoSuggestion_whenSubmitted_thenItIsRejectedAndTheModelKeepsItsObject() {
+        // given
+        IModel<Customer> model = Model.of(GLOBEX);
+        FormTester form = startInAForm(customerField(model));
+        form.setValue("customer:input", "Initech");
+
+        // when
+        form.submit();
+
+        // then
+        assertThat(model.getObject()).isEqualTo(GLOBEX);
+        assertThat(tester.getTagByWicketId("feedback").getValue()).isEqualTo("Choose &#039;Customer&#039; from the suggestions.");
+    }
+
+    @Test
+    void givenAFieldThatAcceptsFreeText_whenTextThatIsNoSuggestionIsSubmitted_thenTheModelIsThatText() {
+        // given
+        IModel<String> model = new Model<>();
+        OatAutoCompleteField<String> city = new OatAutoCompleteField<>("city", "City", model)
+                .setChoices(text -> List.of("Vienna", "Villach")).setFreeText(text -> text);
+        FormTester form = startInAForm(city);
+        form.setValue("city:input", "Graz");
+
+        // when
+        form.submit();
+
+        // then
+        assertThat(model.getObject()).isEqualTo("Graz");
+    }
+
+    @Test
+    void givenAField_whenAtMostNoSuggestionsAreAskedFor_thenItIsRejected() {
+        // given
+        OatAutoCompleteField<Customer> customer = customerField(new Model<>());
+
+        // when
+        Throwable thrown = catchThrowable(() -> customer.setMaxChoices(0));
+
+        // then
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    private static OatAutoCompleteField<Customer> customerField(IModel<Customer> model) {
+        return new OatAutoCompleteField<Customer>("customer", "Customer", model)
+                .setChoices(OatAutoCompleteFieldTest::search).setDisplay(Customer::name);
+    }
+
+    private static List<Customer> search(String text) {
+        return List.of(ACME_GMBH, ACME_LTD, GLOBEX).stream()
+                .filter(customer -> customer.name().toLowerCase(Locale.ROOT).contains(text.toLowerCase(Locale.ROOT)))
+                .toList();
+    }
+
+    /** What Wicket's script asks the server as the user types. */
+    private void type(OatAutoCompleteField<?> field, String text) {
+        tester.getRequest().getPostParameters().setParameterValue("q", text);
+        tester.executeBehavior(field.getInput().getBehaviors(AutoCompleteBehavior.class).get(0));
+    }
+
+    private FormTester startInAForm(OatAutoCompleteField<?> field) {
+        Form<Void> form = new Form<>("form");
+        form.add(field);
+        tester.startComponentInPage(form, Markup.of("<form wicket:id='form'><div wicket:id='" + field.getId() + "'></div></form>"));
+        return tester.newFormTester("form");
+    }
+
+    record Customer(long id, String name) implements Serializable {
+    }
+}

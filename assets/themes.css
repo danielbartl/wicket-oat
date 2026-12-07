@@ -17,7 +17,7 @@
 /**
  * A component pinned to Light or Dark (Oat.Behaviors.theme(...)) inside a page using
  * another theme would otherwise inherit that theme's variables, since Oat defines its
- * own palette only on :root. Re-declare Oat 1.0.0's defaults (keep them in sync with
+ * own palette only on :root. Re-declare Oat's defaults (keep them in sync with
  * oat.min.css when updating Oat), including the shape tokens the Business themes change.
  **/
 [data-theme="light"],

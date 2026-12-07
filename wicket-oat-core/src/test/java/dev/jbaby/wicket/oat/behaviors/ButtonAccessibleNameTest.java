@@ -15,136 +15,171 @@ import org.apache.wicket.mock.MockApplication;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
+/**
+ * The accessibility check of buttons: in development, a button or anything styled as one fails to render without
+ * an accessible name, such as an icon-only button without an aria-label; in deployment it is not checked.
+ * WicketTester's application runs in development.
+ */
 class ButtonAccessibleNameTest {
 
-    private static final Markup ICON_BUTTON = Markup.of("<button wicket:id=\"button\"><svg wicket:id=\"icon\"></svg></button>");
+    private static final String ICON_BUTTON = "<button wicket:id=\"button\"><svg wicket:id=\"icon\"></svg></button>";
+    private static final String LINK_BUTTON = "<a wicket:id=\"button\"></a>";
 
-    private WicketTester tester;
+    private final WicketTester tester = new WicketTester();
 
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
-    }
+    // --- Rendering buttons ---
 
-    private static OatButton button(IModel<String> label) {
-        return new OatButton("button", label) {
-            @Override
-            public void onClick(AjaxRequestTarget target) {
-                target.add(this);
-            }
-        };
+    @Test
+    void givenAnIconOnlyButtonWithoutAName_whenRendered_thenItFailsSayingWhichButtonAndHowToNameItOrTurnTheCheckOff() {
+        // given
+        OatButton delete = button(null).setIcon(true);
+        delete.add(new OatIcon("icon", "trash-2"));
+
+        // when
+        Throwable thrown = catchThrowable(() -> tester.startComponentInPage(delete, Markup.of(ICON_BUTTON)));
+
+        // then
+        assertThat(thrown).isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("The button \"button\" (OatButton on ")
+                .hasMessageContaining("has no accessible name")
+                .hasMessageContaining("aria-label")
+                .hasMessageContaining("OatSettings.setAccessibilityChecks(false)");
     }
 
     @Test
-    void anIconOnlyButtonWithoutAnAccessibleNameFailsToRender() {
-        OatButton button = button(null).setIcon(true);
-        button.add(new OatIcon("icon", "trash-2"));
+    void givenAnIconOnlyButtonWithAnAriaLabelAddedAfterwards_whenRendered_thenItIsNamedByIt() {
+        // given
+        OatButton delete = button(null).setIcon(true);
+        delete.add(new OatIcon("icon", "trash-2"));
+        delete.add(AttributeModifier.replace("aria-label", "Delete"));
 
-        assertThatIllegalStateException()
-                .isThrownBy(() -> tester.startComponentInPage(button, ICON_BUTTON))
-                .withMessageContaining("The button \"button\" (OatButton on ")
-                .withMessageContaining("has no accessible name")
-                .withMessageContaining("aria-label")
-                .withMessageContaining("OatSettings.setAccessibilityChecks(false)");
-    }
+        // when
+        tester.startComponentInPage(delete, Markup.of(ICON_BUTTON));
 
-    @Test
-    void anAriaLabelAddedAfterTheButtonNamesIt() {
-        OatButton button = button(null).setIcon(true);
-        button.add(new OatIcon("icon", "trash-2"));
-        button.add(AttributeModifier.replace("aria-label", "Delete"));
-
-        tester.startComponentInPage(button, ICON_BUTTON);
-
+        // then
         assertThat(tester.getTagByWicketId("button").getAttribute("aria-label")).isEqualTo("Delete");
     }
 
     @Test
-    void aLabelledIconNamesTheButton() {
-        OatButton button = button(null).setIcon(true);
-        button.add(new OatIcon("icon", "trash-2").setLabel(Model.of("Delete")));
+    void givenAnIconOnlyButtonWithALabelledIcon_whenRendered_thenTheIconNamesIt() {
+        // given
+        OatButton delete = button(null).setIcon(true);
+        delete.add(new OatIcon("icon", "trash-2").setLabel(Model.of("Delete")));
 
-        tester.startComponentInPage(button, ICON_BUTTON);
+        // when
+        tester.startComponentInPage(delete, Markup.of(ICON_BUTTON));
 
+        // then
         assertThat(tester.getTagByWicketId("icon").getAttribute("aria-label")).isEqualTo("Delete");
     }
 
     @Test
-    void theButtonIsRenderedOnceAndUnchanged() {
-        tester.startComponentInPage(button(Model.of("Save")), Markup.of("<a wicket:id=\"button\"></a>"));
+    void givenANamedButton_whenRendered_thenItIsRenderedOnceAndUnchangedByTheCheck() {
+        // given
+        OatButton save = button(Model.of("Save"));
 
+        // when
+        tester.startComponentInPage(save, Markup.of(LINK_BUTTON));
+
+        // then
         assertThat(tester.getLastResponseAsString()).containsOnlyOnce("wicket:id=\"button\"");
         assertThat(tester.getTagByWicketId("button").getValue()).isEqualTo("Save");
     }
 
     @Test
-    void anAjaxUpdateIsCheckedToo() {
-        IModel<String> label = Model.of("Save");
-        OatButton button = button(label);
-        button.setOutputMarkupId(true);
-        tester.startComponentInPage(button, Markup.of("<a wicket:id=\"button\"></a>"));
+    void givenANamedButton_whenItIsUpdatedOverAjax_thenItIsRenderedOnce() {
+        // given
+        tester.startComponentInPage(button(Model.of("Save")), Markup.of(LINK_BUTTON));
 
+        // when
         tester.clickLink("button");
-        assertThat(tester.getLastResponseAsString()).containsOnlyOnce("Save</a>");
 
-        label.setObject("");
-        assertThatIllegalStateException().isThrownBy(() -> tester.clickLink("button"))
-                .withMessageContaining("has no accessible name");
+        // then
+        assertThat(tester.getLastResponseAsString()).containsOnlyOnce("Save</a>");
     }
 
     @Test
-    void anyComponentStyledAsAButtonIsChecked() {
+    void givenAButtonWhoseLabelBecameEmpty_whenItIsUpdatedOverAjax_thenTheUpdateIsCheckedAndFails() {
+        // given
+        IModel<String> label = Model.of("Save");
+        tester.startComponentInPage(button(label), Markup.of(LINK_BUTTON));
+        label.setObject("");
+
+        // when
+        Throwable thrown = catchThrowable(() -> tester.clickLink("button"));
+
+        // then
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("has no accessible name");
+    }
+
+    @Test
+    void givenALinkStyledAsAButtonWithoutAName_whenRendered_thenItFailsToo() {
+        // given
         WebMarkupContainer link = new WebMarkupContainer("link");
         link.add(Oat.Behaviors.button());
 
-        assertThatIllegalStateException()
-                .isThrownBy(() -> tester.startComponentInPage(link, Markup.of("<a wicket:id=\"link\" href=\"#\"><svg></svg></a>")))
-                .withMessageContaining("The button \"link\" (WebMarkupContainer on ");
+        // when
+        Throwable thrown = catchThrowable(() -> tester.startComponentInPage(link, Markup.of("<a wicket:id=\"link\" href=\"#\"><svg></svg></a>")));
+
+        // then
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("The button \"link\" (WebMarkupContainer on ");
     }
 
     @Test
-    void aSubmitInputIsNamedByItsValueOrTheBrowser() {
+    void givenASubmitInputWithoutAValue_whenRendered_thenItRendersAsTheBrowserNamesIt() {
+        // given
         Form<Void> form = new Form<>("form");
         form.add(new OatSubmitButton("save"));
 
+        // when
         tester.startComponentInPage(form, Markup.of("<form wicket:id=\"form\"><input type=\"submit\" wicket:id=\"save\"></form>"));
 
-        tester.assertComponent("form:save", OatSubmitButton.class);
+        // then
+        assertThat(tester.getTagByWicketId("save").getAttribute("type")).isEqualTo("submit");
     }
 
+    // --- Turning the check off ---
+
     @Test
-    void theChecksCanBeTurnedOff() {
+    void givenTheCheckTurnedOff_whenAButtonWithoutANameRenders_thenItRenders() {
+        // given
         OatSettings.get(tester.getApplication()).setAccessibilityChecks(false);
 
-        tester.startComponentInPage(button(null), Markup.of("<a wicket:id=\"button\"></a>"));
+        // when
+        tester.startComponentInPage(button(null), Markup.of(LINK_BUTTON));
 
-        tester.assertComponent("button", OatButton.class);
+        // then
+        assertThat(tester.getTagByWicketId("button")).isNotNull();
     }
 
     @Test
-    void theChecksAreOnInDevelopmentAndOffInDeployment() {
-        assertThat(OatSettings.get(tester.getApplication()).isAccessibilityChecks()).isTrue();
-
+    void givenAnApplicationInDeployment_whenAButtonWithoutANameRenders_thenItRendersAsTheCheckIsOff() {
+        // given
         WicketTester deployment = new WicketTester(new MockApplication() {
             @Override
             public RuntimeConfigurationType getConfigurationType() {
                 return RuntimeConfigurationType.DEPLOYMENT;
             }
         });
-        assertThat(OatSettings.get(deployment.getApplication()).isAccessibilityChecks()).isFalse();
-        deployment.startComponentInPage(button(null), Markup.of("<a wicket:id=\"button\"></a>"));
+
+        // when
+        deployment.startComponentInPage(button(null), Markup.of(LINK_BUTTON));
+
+        // then
+        assertThat(deployment.getLastResponseAsString()).contains("<a");
         deployment.destroy();
     }
 
-    @ParameterizedTest
+    // --- What names a button ---
+
+    @ParameterizedTest(name = "{0} -> named: {1}")
     @CsvSource(delimiter = '|', textBlock = """
             <button>Save</button>                                                    | true
             <button><wicket:message key="save">Save</wicket:message></button>        | true
@@ -170,7 +205,22 @@ class ButtonAccessibleNameTest {
             <button><img src="trash.png" alt=""></button>                            | false
             <a href="#"><span aria-hidden="true"><b>Delete</b></span></a> Next       | false
             """)
-    void accessibleNames(String html, boolean named) {
-        assertThat(AccessibleNames.hasName(html == null ? "" : html)).isEqualTo(named);
+    void givenAButtonsMarkup_whenItsAccessibleNameIsLookedFor_thenItHasOneOrNot(String html, boolean named) {
+        // given: the markup and whether it is named, from the table above; '' is no markup at all
+
+        // when
+        boolean hasName = AccessibleNames.hasName(html == null ? "" : html);
+
+        // then
+        assertThat(hasName).isEqualTo(named);
+    }
+
+    private static OatButton button(IModel<String> label) {
+        return new OatButton("button", label) {
+            @Override
+            public void onClick(AjaxRequestTarget target) {
+                target.add(this);
+            }
+        };
     }
 }

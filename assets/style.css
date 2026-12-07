@@ -401,20 +401,21 @@ a.unstyled, .site-nav a {
     margin-inline: auto;
 }
 
-.showcase-preview .demo-autocomplete {
-    position: static;
-    margin-block-start: var(--space-1);
+/* A page header, a split layout and a tree in a card */
+.showcase-preview .oat-page-header {
+    margin: 0;
 }
 
-/* ---------- Coming in 0.3.0 ---------- */
-
-/* The next release's announcement, right under the current one's */
-.hero .announce + .announce {
-    margin-block-start: var(--space-2);
+.showcase-preview .oat-page-header h1 {
+    font-size: var(--text-2);
 }
 
-/* Bottom-nav showcase: a phone's screen with the bar at its foot, in the flow rather than fixed */
-.demo-phone {
+.showcase-preview .oat-split {
+    min-height: 10rem;
+}
+
+/* OatBottomNav: a phone's screen with the bar at its foot, in the flow rather than fixed */
+.showcase-phone {
     display: flex;
     flex-direction: column;
     max-width: 22rem;
@@ -425,17 +426,17 @@ a.unstyled, .site-nav a {
     background-color: var(--background);
 }
 
-.demo-phone-screen {
+.showcase-phone-screen {
     padding: var(--space-4);
 }
 
-.demo-phone .oat-bottom-nav {
+.showcase-phone .oat-bottom-nav {
     position: static;
     padding-block-end: var(--space-3);
 }
 
-/* Master-detail showcase: the list of customers as plain links */
-.demo-master a {
+/* OatMasterDetail: the list of customers as plain links */
+.showcase-master a {
     display: block;
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-small);
@@ -443,14 +444,26 @@ a.unstyled, .site-nav a {
     font-size: var(--text-7);
 }
 
-.demo-master a[aria-current],
-.demo-master a:hover {
+.showcase-master a[aria-current],
+.showcase-master a:hover {
     background-color: var(--accent);
+    color: var(--accent-foreground, var(--foreground));
 }
 
-.demo-master small {
+.showcase-master small {
     display: block;
     color: var(--muted-foreground);
+}
+
+.showcase-master a[aria-current] small {
+    color: inherit;
+}
+
+/* ---------- Coming in 0.3.0 ---------- */
+
+/* The next release's announcement, right under the current one's */
+.hero .announce + .announce {
+    margin-block-start: var(--space-2);
 }
 
 /* ---------- User guide ---------- */

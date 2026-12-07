@@ -1,10 +1,15 @@
 package dev.jbaby.wicket.oat.components.form;
 
+import org.apache.wicket.ajax.AjaxRequestTarget;
+import org.apache.wicket.ajax.form.AjaxFormChoiceComponentUpdatingBehavior;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static dev.jbaby.wicket.oat.components.form.ChoiceFields.SIZES;
 import static dev.jbaby.wicket.oat.components.form.ChoiceFields.inAForm;
@@ -71,6 +76,28 @@ class OatRadioChoiceTest {
 
         // then
         assertThat(tester.getTagByWicketId("input").getAttribute("class")).isEqualTo("hstack");
+    }
+
+    @Test
+    void givenAnAjaxChoiceBehaviorAddedToTheChoice_whenMIsChosen_thenItRunsWithM() {
+        // given
+        List<String> updates = new ArrayList<>();
+        Model<String> size = Model.of("S");
+        OatRadioChoice<String> choice = new OatRadioChoice<>("choice", "Size", size, Model.ofList(List.of("S", "M")));
+        choice.add(new AjaxFormChoiceComponentUpdatingBehavior() {
+            @Override
+            protected void onUpdate(AjaxRequestTarget target) {
+                updates.add(size.getObject());
+            }
+        });
+        inAForm(tester, choice);
+        tester.getRequest().getPostParameters().setParameterValue("choice:input", "1");
+
+        // when
+        tester.executeAjaxEvent("form:choice:input", "change");
+
+        // then
+        assertThat(updates).containsExactly("M");
     }
 
     @Test

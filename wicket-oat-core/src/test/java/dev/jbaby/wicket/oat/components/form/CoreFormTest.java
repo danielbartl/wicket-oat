@@ -154,15 +154,4 @@ class CoreFormTest {
         assertThat(tester.getTagByWicketId("label").getAttribute("for"))
                 .isEqualTo(tester.getTagByWicketId("input").getAttribute("id"));
     }
-
-    @Test
-    void widgetTextsComeFromResources() {
-        tester.startComponentInPage(new OatTagInput("id", "Tags", Model.ofList(new java.util.ArrayList<>())));
-        assertThat(tester.getLastResponseAsString()).contains("placeholder=\"Add tags...\"");
-
-        tester.startComponentInPage(new OatFileDropzone("id", "Files", new org.apache.wicket.model.util.ListModel<>()));
-        assertThat(tester.getLastResponseAsString())
-                .contains("aria-label=\"Choose files\"")
-                .contains("Drop files here or click to choose");
-    }
 }

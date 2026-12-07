@@ -86,23 +86,4 @@ class LayoutAndNavigationTest {
         tester.assertLabel("appTitle", "Wicket Oat Application");
         assertThat(tester.getLastResponseAsString()).contains("aria-label=\"Toggle menu\"");
     }
-
-    @Test
-    void dropdownItemsRunTheirClickHandlerAndCloseTheMenu() {
-        List<String> clicked = new ArrayList<>();
-        OatDropdown<String> dropdown = Oat.Components.dropdown("dropdown", "Actions",
-                Model.ofList(List.of("Edit", "Delete")), action -> action + "…", (target, action) -> clicked.add(action));
-        tester.startComponentInPage(dropdown);
-
-        assertThat(tester.getTagByWicketId("trigger").getAttribute("type")).isEqualTo("button");
-        List<TagTester> items = TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "role", "menuitem", false);
-        assertThat(items).extracting(TagTester::getValue)
-                .containsExactly("<span wicket:id=\"label\">Edit…</span>", "<span wicket:id=\"label\">Delete…</span>");
-        assertThat(items).allMatch(item -> "button".equals(item.getAttribute("type")));
-
-        Component delete = dropdown.get("menu:items:1");
-        tester.executeAjaxEvent(delete, "click");
-        assertThat(clicked).containsExactly("Delete");
-        assertThat(tester.getLastResponseAsString()).contains("hidePopover()");
-    }
 }

@@ -17,35 +17,630 @@ import org.apache.wicket.util.resource.StringResourceStream;
 import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
+import org.danekja.java.util.function.serializable.SerializableConsumer;
 import org.junit.jupiter.api.Test;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import java.util.ArrayList;
+import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+
+/**
+ * OatDialog: a modal dialog with a form, opened from a trigger button or by the server. Confirm submits the form
+ * over Ajax and closes the dialog when the input is valid; Cancel, Escape or a click on the backdrop close it.
+ */
 class OatDialogTest {
 
-    private WicketTester tester;
+    private final WicketTester tester = new WicketTester();
 
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
+    // --- How it renders ---
+
+    @Test
+    void givenATriggerLabelAndATitle_whenRendered_thenTheTriggerOpensTheDialogWhichTheUserCanCloseAnyWay() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", Model.of("Open dialog"), Model.of("Title"));
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        TagTester dialogTag = dialogTag();
+        assertThat(dialogTag.getAttribute("closedby")).isEqualTo("any");
+        assertThat(tester.getTagByWicketId("trigger").getAttribute("commandfor")).isEqualTo(dialogTag.getAttribute("id"));
+        tester.assertLabel("dialog:dialog:form:header", "Title");
     }
 
-    /** An edit dialog with a required field, opened from the server, optionally inside an outer form. */
-    public static class DialogPage extends WebPage implements IMarkupResourceStreamProvider {
+    @Test
+    void givenADialog_whenRendered_thenCancelClosesItInTheBrowserAndConfirmSubmitsItsFormToTheServer() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", Model.of("Open dialog"), Model.of("Title"));
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        TagTester cancel = tester.getTagByWicketId("cancel");
+        assertThat(cancel.getAttribute("commandfor")).isEqualTo(dialogTag().getAttribute("id"));
+        assertThat(cancel.getAttribute("command")).isEqualTo("close");
+        TagTester confirm = tester.getTagByWicketId("confirm");
+        assertThat(confirm.getAttribute("type")).isEqualTo("submit");
+        assertThat(confirm.getAttribute("command")).isNull();
+    }
+
+    @Test
+    void givenATriggerLabelAndATitleAsText_whenRendered_thenTheTriggerAndTheHeaderShowThem() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Open dialog", "Title");
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        tester.assertLabel("dialog:trigger:triggerLabel", "Open dialog");
+        tester.assertLabel("dialog:dialog:form:header", "Title");
+    }
+
+    @Test
+    void givenATriggerLabelAndATitleAsModels_whenRendered_thenTheTriggerAndTheHeaderShowThem() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", Model.of("Open dialog"), Model.of("Title"));
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        tester.assertLabel("dialog:trigger:triggerLabel", "Open dialog");
+        tester.assertLabel("dialog:dialog:form:header", "Title");
+    }
+
+    @Test
+    void givenADialogWithoutATriggerLabel_whenRendered_thenItsFormIsADirectChildOfTheDialogAndThereIsNoTrigger() {
+        // given
+        EditDialogPage page = new EditDialogPage(false);
+
+        // when
+        tester.startPage(page);
+
+        // then
+        TagTester form = dialogTag().getChild("form");
+        assertThat(form).isNotNull();
+        assertThat(form.getAttribute("class")).isEqualTo("oat-dialog-form");
+        assertThat(tester.getLastResponseAsString()).doesNotContain("command=\"show-modal\"");
+    }
+
+    @Test
+    void givenADialog_whenRendered_thenThePanelRendersADivWithAnIdSoAnAjaxRequestCanUpdateIt() {
+        // given
+        EditDialogPage page = new EditDialogPage(false);
+
+        // when
+        tester.startPage(page);
+
+        // then
+        TagTester panel = tester.getTagByWicketId("dialog");
+        assertThat(panel.getName()).isEqualTo("div");
+        assertThat(panel.getAttribute("class")).isEqualTo("oat-dialog");
+        assertThat(panel.getAttribute("id")).isNotBlank();
+    }
+
+    @Test
+    void givenNoButtonLabels_whenRendered_thenCancelAndConfirmAreLabelledFromTheResources() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Delete item");
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        tester.assertLabel("dialog:dialog:form:cancel:cancelLabel", "Cancel");
+        tester.assertLabel("dialog:dialog:form:confirm:confirmLabel", "Confirm");
+    }
+
+    @Test
+    void givenButtonLabelsAndAConfirmVariant_whenRendered_thenTheButtonsShowThem() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Delete item")
+                .setCancelLabel(Model.of("Keep it"))
+                .setConfirmLabel(Model.of("Delete"))
+                .setConfirmVariant(OatVariant.DANGER);
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        tester.assertLabel("dialog:dialog:form:cancel:cancelLabel", "Keep it");
+        tester.assertLabel("dialog:dialog:form:confirm:confirmLabel", "Delete");
+        assertThat(tester.getTagByWicketId("confirm").getAttribute("data-variant")).isEqualTo("danger");
+    }
+
+    @Test
+    void givenContentWithAnotherIdThanContentId_whenSet_thenItIsRejectedPointingToContentId() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Title");
+
+        // when
+        Throwable thrown = catchThrowable(() -> dialog.setContent(new Label("body", "Hi")));
+
+        // then
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("OatDialog.CONTENT_ID");
+    }
+
+    @Test
+    void givenNoTriggerLabel_whenRendered_thenThereIsNoTrigger() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", (String) null, "Details");
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        assertThat(TagTester.createTagByAttribute(tester.getLastResponseAsString(), "wicket:id", "trigger")).isNull();
+    }
+
+    @Test
+    void givenADialog_whenRendered_thenItHasNoXInItsCorner() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Delete").setContent(new Label(OatDialog.CONTENT_ID, "Sure?"));
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        assertThat(TagTester.createTagByAttribute(tester.getLastResponseAsString(), "wicket:id", "close")).isNull();
+    }
+
+    @Test
+    void givenADialogAskedForAnX_whenRendered_thenItHasOneButIsNoDrawer() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Delete").setContent(new Label(OatDialog.CONTENT_ID, "Sure?"));
+        dialog.setCloseButton(true);
+
+        // when
+        tester.startComponentInPage(dialog);
+
+        // then
+        assertThat(tester.getTagByWicketId("close")).isNotNull();
+        assertThat(dialogTag().getAttribute("class")).isNull();
+    }
+
+    // --- Opening ---
+
+    @Test
+    void givenAClosedDialogWhoseModelChanged_whenTheServerOpensIt_thenItShowsWithItsContentRenderedAnew() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        page.name.setObject("Grace");
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(page.dialog.isOpen()).isTrue();
+        tester.assertComponentOnAjaxResponse("dialog");
+        assertThat(tester.getLastResponseAsString()).contains("value=\"Grace\"").contains("WicketOat.showDialog(");
+    }
+
+    @Test
+    void givenATriggerButton_whenClicked_thenTheServerKnowsTheDialogIsOpen() {
+        // given
+        OatDialog dialog = new OatDialog("dialog", "Open", "Title");
+        tester.startComponentInPage(dialog);
+
+        // when
+        tester.executeAjaxEvent("dialog:trigger", "click");
+
+        // then
+        assertThat(dialog.isOpen()).isTrue();
+    }
+
+    @Test
+    void givenAnOpenDialog_whenClosedAndOpenedAgainInOneRequest_thenItStaysOpen() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+
+        // when
+        tester.clickLink("closeAndOpen");
+
+        // then
+        assertThat(page.events).containsExactly("closed");
+        assertThat(page.dialog.isOpen()).isTrue();
+        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(").doesNotContain(".close()");
+    }
+
+    @Test
+    void givenAClosedDialog_whenAnAjaxRequestRendersItAgain_thenItStaysClosed() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+
+        // when
+        tester.clickLink("refresh");
+
+        // then
+        tester.assertComponentOnAjaxResponse("dialog");
+        assertThat(tester.getLastResponseAsString()).doesNotContain("WicketOat.showDialog(");
+    }
+
+    @Test
+    void givenAnOpenDialog_whenAnAjaxRequestRendersItAgain_thenItShowsAgain() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+
+        // when
+        tester.clickLink("refresh");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(");
+    }
+
+    @Test
+    void givenAClosedDialog_whenOpened_thenItSlidesInRatherThanShowingAtOnce() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(dialogTag().getAttribute("data-oat-instant")).isNull();
+    }
+
+    @Test
+    void givenAnOpenDialog_whenAnAjaxRequestRendersItAgain_thenItShowsAtOnceWithoutSlidingInAgain() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+
+        // when
+        tester.clickLink("refresh");
+
+        // then
+        assertThat(dialogTag().hasAttribute("data-oat-instant")).isTrue();
+    }
+
+    @Test
+    void givenAnOpenDialog_whenOpenedAgain_thenItShowsAtOnceWithoutSlidingInAgain() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+        tester.clickLink("refresh");
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(dialogTag().hasAttribute("data-oat-instant")).isTrue();
+    }
+
+    @Test
+    void givenADialogOnAWicketContainerInDeploymentMode_whenRendered_thenTheDialogElementHasItsOwnId() {
+        // given
+        tester.getApplication().getMarkupSettings().setStripWicketTags(true);
+
+        // when
+        tester.startPage(ContainerPage.class);
+
+        // then
+        assertThat(tester.getLastResponseAsString()).doesNotContain("wicket:container");
+        assertThat(dialogTag().getAttribute("id")).isNotBlank();
+    }
+
+    @Test
+    void givenADialogOnAWicketContainerInDeploymentMode_whenTheServerOpensIt_thenTheDialogElementIsUpdatedAndShown() {
+        // given
+        tester.getApplication().getMarkupSettings().setStripWicketTags(true);
+        tester.startPage(ContainerPage.class);
+        String dialogId = dialogTag().getAttribute("id");
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(tester.getLastResponseAsString())
+                .contains("<component id=\"" + dialogId + "\"")
+                .contains("WicketOat.showDialog(");
+    }
+
+    // --- Closing ---
+
+    @Test
+    void givenADialog_whenRendered_thenTheBrowserReportsACloseByTheUserButNotOneByTheServerOrByARerender() {
+        // given
+        EditDialogPage page = new EditDialogPage(false);
+
+        // when
+        tester.startPage(page);
+
+        // then: a close the server asked for is marked, and a replaced dialog element is checked by the element the event fired on
+        assertThat(tester.getLastResponseAsString())
+                .contains("data-oat-closing")
+                .contains("var d=attrs.event&&attrs.event.target;if(!d||!d.isConnected)");
+    }
+
+    @Test
+    void givenAnOpenDialog_whenTheUserClosesItInTheBrowser_thenTheServerKnowsItIsClosedAndOnCloseRuns() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+
+        // when: Cancel, Escape or a click on the backdrop
+        tester.executeAjaxEvent("dialog:dialog", "close");
+
+        // then
+        assertThat(page.dialog.isOpen()).isFalse();
+        assertThat(page.events).containsExactly("closed");
+    }
+
+    @Test
+    void givenADialog_whenRendered_thenTheBrowserTellsTheServerOnlyOnceTheDialogHasFadedOutAndNotIfItWasOpenedAgain() {
+        // given
+        EditDialogPage page = new EditDialogPage(false);
+
+        // when
+        tester.startPage(page);
+
+        // then: after Oat's 0.3 second transition
+        assertThat(tester.getLastResponseAsString()).contains("\"tr\":{").contains("\"d\":300").contains("return !d.open;");
+    }
+
+    @Test
+    void givenAClosedDialog_whenTheServerClosesIt_thenOnCloseDoesNotRun() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+
+        // when
+        tester.clickLink("close");
+
+        // then
+        assertThat(page.events).isEmpty();
+    }
+
+    @Test
+    void givenAnOpenDialog_whenTheServerClosesItTwice_thenOnCloseRunsOnceAndTheBrowserClosesItWithoutReportingBack() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+        tester.clickLink("close");
+
+        // when
+        tester.clickLink("close");
+
+        // then
+        assertThat(page.events).containsExactly("closed");
+        assertThat(page.dialog.isOpen()).isFalse();
+        assertThat(tester.getLastResponseAsString()).contains("setAttribute('data-oat-closing','')").contains(".close()");
+    }
+
+    @Test
+    void givenADialogOpenedWithContentForThisOnce_whenTheUserClosesIt_thenItsFormIsRenderedAgainWithoutThatContent() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        tester.clickLink("openOnce");
+        tester.assertLabel("dialog:dialog:form:content", "Just this once");
+
+        // when
+        tester.executeAjaxEvent("dialog:dialog", "close");
+
+        // then
+        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
+        assertThat(tester.getLastResponseAsString()).doesNotContain("Just this once");
+    }
+
+    @Test
+    void givenADialogOpenedWithContentForThisOnce_whenTheServerClosesIt_thenTheContentStaysInSightAsItFadesOut() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        String formId = dialogTag().getChild("form").getAttribute("id");
+        tester.clickLink("openOnce");
+
+        // when
+        tester.clickLink("close");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).doesNotContain("<component id=\"" + formId + "\"");
+    }
+
+    @Test
+    void givenADialogOnceOpenedWithContentForThisOnceAndClosedByTheServer_whenOpenedAgain_thenThatContentIsGone() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        tester.clickLink("openOnce");
+        tester.clickLink("close");
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).doesNotContain("Just this once");
+    }
+
+    @Test
+    void givenAFailedConfirm_whenTheUserClosesTheDialog_thenItsFieldsShowTheirModelsAgainWithoutTheErrors() {
+        // given: as in production, where Wicket removes the messages it showed
+        tester.getApplication().getApplicationSettings().setFeedbackMessageCleanupFilter(new DefaultCleanupFeedbackMessageFilter());
+        tester.startPage(new EditDialogPage(false));
+        tester.clickLink("open");
+        tester.newFormTester("dialog:dialog:form").setValue("content:name:input", "");
+        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
+
+        // when
+        tester.executeAjaxEvent("dialog:dialog", "close");
+
+        // then
+        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
+        assertThat(tester.getLastResponseAsString()).contains("value=\"Ada\"").doesNotContain("is required");
+    }
+
+    // --- Confirming ---
+
+    @Test
+    void givenValidInput_whenConfirmed_thenOnConfirmRunsTheModelIsUpdatedAndTheDialogCloses() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        tester.newFormTester("dialog:dialog:form").setValue("content:name:input", "Grace");
+
+        // when
+        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
+
+        // then
+        assertThat(page.events).containsExactly("confirmed", "closed");
+        assertThat(page.dialog.isOpen()).isFalse();
+        assertThat(page.name.getObject()).isEqualTo("Grace");
+        assertThat(tester.getLastResponseAsString()).contains(".close()");
+    }
+
+    @Test
+    void givenOnConfirmOpensTheDialogAgain_whenConfirmed_thenItStaysOpen() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        page.reopenOnConfirm = true;
+        tester.clickLink("open");
+
+        // when
+        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
+
+        // then
+        assertThat(page.events).containsExactly("confirmed");
+        assertThat(page.dialog.isOpen()).isTrue();
+        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(").doesNotContain(".close()");
+    }
+
+    @Test
+    void givenInvalidInput_whenConfirmed_thenTheDialogStaysOpenShowingTheErrorsAndOnConfirmDoesNotRun() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        tester.newFormTester("dialog:dialog:form").setValue("content:name:input", "");
+
+        // when
+        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
+
+        // then
+        assertThat(page.events).isEmpty();
+        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
+        assertThat(tester.getLastResponseAsString())
+                .doesNotContain(".close()")
+                .contains("data-field=\"error\"")
+                .contains("&#039;Name&#039; is required.");
+    }
+
+    @Test
+    void givenOnConfirmReportsAnError_whenConfirmed_thenTheDialogStaysOpenShowingTheError() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(false));
+        page.rejectName = "Taken";
+        tester.newFormTester("dialog:dialog:form").setValue("content:name:input", "Taken");
+
+        // when
+        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).doesNotContain(".close()").contains("That name is taken.");
+    }
+
+    @Test
+    void givenInputLeftFromAFailedConfirm_whenTheDialogIsOpened_thenItShowsTheModelsWithoutTheErrors() {
+        // given
+        tester.startPage(new EditDialogPage(false));
+        tester.newFormTester("dialog:dialog:form").setValue("content:name:input", "");
+        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
+        tester.cleanupFeedbackMessages();
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("value=\"Ada\"").doesNotContain("is required");
+    }
+
+    @Test
+    void givenItsOwnForm_whenRendered_thenConfirmIsASubmitButton() {
+        // given
+        EditDialogPage page = new EditDialogPage(false);
+
+        // when
+        tester.startPage(page);
+
+        // then
+        assertThat(tester.getTagByWicketId("confirm").getAttribute("type")).isEqualTo("submit");
+    }
+
+    // --- Inside another form ---
+
+    @Test
+    void givenADialogInsideAPagesForm_whenRendered_thenItsFormIsANestedFormDiv() {
+        // given
+        EditDialogPage page = new EditDialogPage(true);
+
+        // when
+        tester.startPage(page);
+
+        // then
+        TagTester nested = tester.getTagByWicketId("form");
+        assertThat(nested.getName()).isEqualTo("div");
+        assertThat(nested.getAttribute("class")).isEqualTo("oat-dialog-form");
+    }
+
+    @Test
+    void givenADialogInsideAPagesForm_whenConfirmed_thenOnlyTheDialogsFormIsSubmitted() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(true));
+        tester.newFormTester("outer:dialog:dialog:form").setValue("content:name:input", "Grace");
+
+        // when
+        tester.executeAjaxEvent("outer:dialog:dialog:form:confirm", "click");
+
+        // then
+        assertThat(page.events).containsExactly("confirmed", "closed");
+        assertThat(page.name.getObject()).isEqualTo("Grace");
+    }
+
+    @Test
+    void givenADialogInsideAPagesForm_whenRendered_thenConfirmIsAPlainButtonSoEnterInThePagesFormCantClickIt() {
+        // given
+        EditDialogPage page = new EditDialogPage(true);
+
+        // when
+        tester.startPage(page);
+
+        // then
+        assertThat(tester.getTagByWicketId("confirm").getAttribute("type")).isEqualTo("button");
+    }
+
+    @Test
+    void givenAClosedDialogWithAnEmptyRequiredFieldInsideAPagesForm_whenThePagesFormIsSubmitted_thenTheDialogsFieldsAreLeftOut() {
+        // given
+        EditDialogPage page = tester.startPage(new EditDialogPage(true));
+        FormTester outer = tester.newFormTester("outer");
+        outer.setValue("dialog:dialog:form:content:name:input", "");
+
+        // when
+        outer.submit();
+
+        // then
+        tester.assertNoErrorMessage();
+        assertThat(page.outerSubmitted).isEqualTo(1);
+        assertThat(page.name.getObject()).isEqualTo("Ada");
+    }
+
+    private TagTester dialogTag() {
+        return TagTester.createTagByName(tester.getLastResponseAsString(), "dialog");
+    }
+
+    /** An edit dialog with a required name, opened from the server, optionally inside a page's form. */
+    public static class EditDialogPage extends WebPage implements IMarkupResourceStreamProvider {
 
         public final Model<String> name = Model.of("Ada");
         public final OatTextField<String> nameField;
         public final OatDialog dialog;
-        public int confirmed;
-        public int closed;
+        public final List<String> events = new ArrayList<>();
         public int outerSubmitted;
         public String rejectName;
         public boolean reopenOnConfirm;
         private final boolean nested;
 
-        public DialogPage(boolean nested) {
+        public EditDialogPage(boolean nested) {
             this.nested = nested;
             MarkupContainer parent = this;
             if (nested) {
@@ -66,7 +661,7 @@ class OatDialogTest {
                         nameField.getInput().error("That name is taken.");
                         return;
                     }
-                    confirmed++;
+                    events.add("confirmed");
                     if (reopenOnConfirm) {
                         open(target); // e.g. for the next record
                     }
@@ -74,7 +669,7 @@ class OatDialogTest {
 
                 @Override
                 protected void onClose(AjaxRequestTarget target) {
-                    closed++;
+                    events.add("closed");
                 }
             };
             nameField = new OatTextField<String>("name", "Name", name).setRequired(true);
@@ -83,37 +678,14 @@ class OatDialogTest {
             dialog.setContent(body);
             parent.add(dialog);
 
-            add(new AjaxLink<Void>("open") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    dialog.open(target);
-                }
-            });
-            add(new AjaxLink<Void>("openOnce") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    dialog.open(new Label(OatDialog.CONTENT_ID, "Just this once"), target);
-                }
-            });
-            add(new AjaxLink<Void>("refresh") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    target.add(dialog);
-                }
-            });
-            add(new AjaxLink<Void>("close") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    dialog.close(target);
-                }
-            });
-            add(new AjaxLink<Void>("closeAndOpen") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    dialog.close(target);
-                    dialog.open(target); // e.g. the next record
-                }
-            });
+            add(link("open", target -> dialog.open(target)));
+            add(link("openOnce", target -> dialog.open(new Label(OatDialog.CONTENT_ID, "Just this once"), target)));
+            add(link("refresh", target -> target.add(dialog)));
+            add(link("close", target -> dialog.close(target)));
+            add(link("closeAndOpen", target -> {
+                dialog.close(target);
+                dialog.open(target); // e.g. the next record
+            }));
         }
 
         @Override
@@ -128,290 +700,14 @@ class OatDialogTest {
         }
     }
 
-    @Test
-    void theDialogsFormIsADirectChildOfTheDialogElement() {
-        tester.startPage(new DialogPage(false));
-
-        TagTester form = TagTester.createTagByName(tester.getLastResponseAsString(), "dialog").getChild("form");
-        assertThat(form).isNotNull();
-        assertThat(form.getAttribute("class")).isEqualTo("oat-dialog-form");
-        // Without a trigger label there is no trigger button
-        assertThat(tester.getLastResponseAsString()).doesNotContain("command=\"show-modal\"");
-    }
-
-    private TagTester dialogTag() {
-        return TagTester.createTagByName(tester.getLastResponseAsString(), "dialog");
-    }
-
-    @Test
-    void openReRendersTheContentAndShowsTheDialog() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        page.name.setObject("Grace");
-
-        tester.clickLink("open");
-
-        assertThat(page.dialog.isOpen()).isTrue();
-        tester.assertComponentOnAjaxResponse("dialog");
-        String response = tester.getLastResponseAsString();
-        assertThat(response).contains("value=\"Grace\"");
-        assertThat(response).contains("WicketOat.showDialog(");
-    }
-
-    @Test
-    void closedAndOpenedAgainInOneRequestItStaysOpen() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        tester.clickLink("open");
-
-        tester.clickLink("closeAndOpen");
-
-        assertThat(page.closed).isEqualTo(1);
-        assertThat(page.dialog.isOpen()).isTrue();
-        // The browser isn't told to close it after showing it again
-        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(").doesNotContain(".close()");
-    }
-
-    @Test
-    void thePanelRendersItsOwnTagSoItCanBeReRendered() {
-        tester.startPage(new DialogPage(false));
-
-        TagTester panel = tester.getTagByWicketId("dialog");
-        assertThat(panel.getName()).isEqualTo("div");
-        assertThat(panel.getAttribute("class")).isEqualTo("oat-dialog");
-        assertThat(panel.getAttribute("id")).isNotBlank();
-    }
-
-    @Test
-    void reRenderingAnOpenDialogKeepsItOpen() {
-        tester.startPage(new DialogPage(false));
-        tester.clickLink("refresh");
-        tester.assertComponentOnAjaxResponse("dialog");
-        assertThat(tester.getLastResponseAsString()).doesNotContain("WicketOat.showDialog(");
-
-        tester.clickLink("open");
-        tester.clickLink("refresh");
-        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(");
-    }
-
-    @Test
-    void closingInTheBrowserTellsTheServer() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        // Not for a close the server asked for, nor for a dialog replaced by a re-render,
-        // which is checked on the element the event fired on, not on the one with its id now
-        assertThat(tester.getLastResponseAsString()).contains("data-oat-closing")
-                .contains("var d=attrs.event&&attrs.event.target;if(!d||!d.isConnected)");
-        tester.clickLink("open");
-
-        // Cancel, Escape or a click on the backdrop
-        tester.executeAjaxEvent("dialog:dialog", "close");
-
-        assertThat(page.dialog.isOpen()).isFalse();
-        assertThat(page.closed).isEqualTo(1);
-    }
-
-    @Test
-    void closeRunsOnCloseOnceAndOnlyWhenOpen() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        tester.clickLink("close");
-        assertThat(page.closed).isZero();
-
-        tester.clickLink("open");
-        tester.clickLink("close");
-        tester.clickLink("close");
-
-        assertThat(page.closed).isEqualTo(1);
-        assertThat(page.dialog.isOpen()).isFalse();
-        // Marked, so the browser doesn't report this close back
-        assertThat(tester.getLastResponseAsString()).contains("setAttribute('data-oat-closing','')").contains(".close()");
-    }
-
-    @Test
-    void contentOpenedWithTheDialogIsRemovedWhenItCloses() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        tester.clickLink("openOnce");
-        tester.assertLabel("dialog:dialog:form:content", "Just this once");
-
-        tester.executeAjaxEvent("dialog:dialog", "close");
-
-        assertThat(page.dialog.getForm().get(OatDialog.CONTENT_ID)).isNotInstanceOf(Label.class);
-        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
-    }
-
-    @Test
-    void closedByTheServerTheDialogKeepsItsContentInSightUntilItOpensAgain() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        tester.clickLink("openOnce");
-
-        tester.clickLink("close");
-        assertThat(page.dialog.getForm().get(OatDialog.CONTENT_ID)).isNotInstanceOf(Label.class);
-        // Not rendered now, so the content slides or fades out with the dialog
-        assertThat(tester.getLastResponseAsString()).doesNotContain("<component id=\"" + page.dialog.getForm().getMarkupId() + "\"");
-
-        tester.clickLink("open");
-        assertThat(tester.getLastResponseAsString()).doesNotContain("Just this once");
-    }
-
-    @Test
-    void closingInTheBrowserShowsTheModelsAgain() {
-        // As in production, where Wicket removes the messages it showed
-        tester.getApplication().getApplicationSettings().setFeedbackMessageCleanupFilter(new DefaultCleanupFeedbackMessageFilter());
-        DialogPage page = tester.startPage(new DialogPage(false));
-        tester.clickLink("open");
-        tester.newFormTester("dialog:dialog:form").setValue("content:name:input", "");
-        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
-        assertThat(page.nameField.getInput().hasRawInput()).isTrue();
-
-        tester.executeAjaxEvent("dialog:dialog", "close");
-
-        // Without the input that wasn't confirmed, nor its error
-        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
-        assertThat(page.nameField.getInput().hasRawInput()).isFalse();
-        assertThat(tester.getLastResponseAsString()).contains("value=\"Ada\"").doesNotContain("is required");
-    }
-
-    @Test
-    void theBrowserTellsTheServerOnceTheDialogIsOutOfSight() {
-        tester.startPage(new DialogPage(false));
-
-        // After Oat's 0.3s transition, and not if it was opened again by then
-        assertThat(tester.getLastResponseAsString()).contains("\"tr\":{").contains("\"d\":300").contains("return !d.open;");
-    }
-
-    @Test
-    void anOpenDialogRenderedAgainShowsAtOnce() {
-        tester.startPage(new DialogPage(false));
-        tester.clickLink("open");
-        assertThat(dialogTag().getAttribute("data-oat-instant")).isNull();
-
-        tester.clickLink("refresh");
-        assertThat(dialogTag().hasAttribute("data-oat-instant")).isTrue();
-        tester.clickLink("open");
-        assertThat(dialogTag().hasAttribute("data-oat-instant")).isTrue();
-    }
-
-    @Test
-    void theTriggerTellsTheServerTheDialogIsOpen() {
-        OatDialog dialog = new OatDialog("dialog", "Open", "Title");
-        tester.startComponentInPage(dialog);
-        assertThat(dialog.isOpen()).isFalse();
-
-        tester.executeAjaxEvent("dialog:trigger", "click");
-
-        assertThat(dialog.isOpen()).isTrue();
-    }
-
-    @Test
-    void confirmWithValidInputRunsOnConfirmAndCloses() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-
-        FormTester formTester = tester.newFormTester("dialog:dialog:form");
-        formTester.setValue("content:name:input", "Grace");
-        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
-
-        assertThat(page.confirmed).isEqualTo(1);
-        assertThat(page.closed).isEqualTo(1);
-        assertThat(page.dialog.isOpen()).isFalse();
-        assertThat(page.name.getObject()).isEqualTo("Grace");
-        assertThat(tester.getLastResponseAsString()).contains(".close()");
-    }
-
-    @Test
-    void openingItAgainInOnConfirmKeepsItOpen() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        page.reopenOnConfirm = true;
-        tester.clickLink("open");
-
-        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
-
-        assertThat(page.confirmed).isEqualTo(1);
-        assertThat(page.closed).isZero();
-        assertThat(page.dialog.isOpen()).isTrue();
-        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(").doesNotContain(".close()");
-    }
-
-    @Test
-    void confirmWithInvalidInputStaysOpenAndShowsTheErrors() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-
-        FormTester formTester = tester.newFormTester("dialog:dialog:form");
-        formTester.setValue("content:name:input", "");
-        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
-
-        assertThat(page.confirmed).isZero();
-        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
-        String response = tester.getLastResponseAsString();
-        assertThat(response).doesNotContain(".close()");
-        assertThat(response).contains("data-field=\"error\"").contains("&#039;Name&#039; is required.");
-    }
-
-    @Test
-    void anErrorReportedInOnConfirmKeepsTheDialogOpen() {
-        DialogPage page = tester.startPage(new DialogPage(false));
-        page.rejectName = "Taken";
-
-        FormTester formTester = tester.newFormTester("dialog:dialog:form");
-        formTester.setValue("content:name:input", "Taken");
-        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
-
-        String response = tester.getLastResponseAsString();
-        assertThat(response).doesNotContain(".close()");
-        assertThat(response).contains("That name is taken.");
-    }
-
-    @Test
-    void openDiscardsInputLeftFromAFailedConfirm() {
-        tester.startPage(new DialogPage(false));
-        FormTester formTester = tester.newFormTester("dialog:dialog:form");
-        formTester.setValue("content:name:input", "");
-        tester.executeAjaxEvent("dialog:dialog:form:confirm", "click");
-        tester.cleanupFeedbackMessages();
-
-        tester.clickLink("open");
-
-        String response = tester.getLastResponseAsString();
-        assertThat(response).contains("value=\"Ada\"").doesNotContain("is required");
-    }
-
-    @Test
-    void insideAnotherFormTheDialogsFormRendersAsANestedFormDiv() {
-        DialogPage page = tester.startPage(new DialogPage(true));
-
-        TagTester nested = tester.getTagByWicketId("form");
-        assertThat(nested.getName()).isEqualTo("div");
-        assertThat(nested.getAttribute("class")).isEqualTo("oat-dialog-form");
-
-        // Confirming submits just the dialog's (nested) form
-        FormTester formTester = tester.newFormTester("outer:dialog:dialog:form");
-        formTester.setValue("content:name:input", "Grace");
-        tester.executeAjaxEvent("outer:dialog:dialog:form:confirm", "click");
-        assertThat(page.confirmed).isEqualTo(1);
-        assertThat(page.name.getObject()).isEqualTo("Grace");
-    }
-
-    @Test
-    void insideAnotherFormConfirmIsNoSubmitButtonOfThatForm() {
-        // Else Enter in a field of the page's form could click it, as its first submit button
-        tester.startPage(new DialogPage(true));
-        assertThat(tester.getTagByWicketId("confirm").getAttribute("type")).isEqualTo("button");
-    }
-
-    @Test
-    void inItsOwnFormConfirmIsASubmitButton() {
-        tester.startPage(new DialogPage(false));
-        assertThat(tester.getTagByWicketId("confirm").getAttribute("type")).isEqualTo("submit");
-    }
-
     /** A dialog on a tag that deployment mode leaves out, opened from the server. */
     public static class ContainerPage extends WebPage implements IMarkupResourceStreamProvider {
+
         public final OatDialog dialog = new OatDialog("dialog", "Title");
 
         public ContainerPage() {
             add(dialog);
-            add(new AjaxLink<Void>("open") {
-                @Override
-                public void onClick(AjaxRequestTarget target) {
-                    dialog.open(target);
-                }
-            });
+            add(link("open", target -> dialog.open(target)));
         }
 
         @Override
@@ -421,56 +717,12 @@ class OatDialogTest {
         }
     }
 
-    @Test
-    void onAWicketContainerItOpensAlsoInDeploymentMode() {
-        tester.getApplication().getMarkupSettings().setStripWicketTags(true);
-        ContainerPage page = tester.startPage(ContainerPage.class);
-        String dialogId = page.dialog.get("dialog").getMarkupId();
-        assertThat(tester.getLastResponseAsString()).doesNotContain("wicket:container").contains("id=\"" + dialogId + "\"");
-
-        tester.clickLink("open");
-
-        // The <dialog> inside, by an id the page has
-        tester.assertComponentOnAjaxResponse(page.dialog.get("dialog"));
-        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(");
-    }
-
-    @Test
-    void submittingTheOuterFormLeavesTheClosedDialogsFieldsOut() {
-        DialogPage page = tester.startPage(new DialogPage(true));
-
-        // The dialog's required field is empty, but the dialog isn't what's submitted
-        FormTester formTester = tester.newFormTester("outer");
-        formTester.setValue("dialog:dialog:form:content:name:input", "");
-        formTester.submit();
-
-        tester.assertNoErrorMessage();
-        assertThat(page.outerSubmitted).isEqualTo(1);
-        assertThat(page.name.getObject()).isEqualTo("Ada");
-    }
-
-    @Test
-    void buttonLabelsDefaultFromResourcesAndCanBeSet() {
-        OatDialog dialog = new OatDialog("dialog", "Delete item");
-        tester.startComponentInPage(dialog);
-        tester.assertLabel("dialog:dialog:form:cancel:cancelLabel", "Cancel");
-        tester.assertLabel("dialog:dialog:form:confirm:confirmLabel", "Confirm");
-
-        dialog = new OatDialog("dialog", "Delete item")
-                .setCancelLabel(Model.of("Keep it"))
-                .setConfirmLabel(Model.of("Delete"))
-                .setConfirmVariant(OatVariant.DANGER);
-        tester.startComponentInPage(dialog);
-        tester.assertLabel("dialog:dialog:form:cancel:cancelLabel", "Keep it");
-        tester.assertLabel("dialog:dialog:form:confirm:confirmLabel", "Delete");
-        assertThat(tester.getTagByWicketId("confirm").getAttribute("data-variant")).isEqualTo("danger");
-    }
-
-    @Test
-    void setContentRejectsTheWrongId() {
-        OatDialog dialog = new OatDialog("dialog", "Title");
-        assertThatIllegalArgumentException()
-                .isThrownBy(() -> dialog.setContent(new Label("body", "Hi")))
-                .withMessageContaining("OatDialog.CONTENT_ID");
+    private static AjaxLink<Void> link(String id, SerializableConsumer<AjaxRequestTarget> onClick) {
+        return new AjaxLink<>(id) {
+            @Override
+            public void onClick(AjaxRequestTarget target) {
+                onClick.accept(target);
+            }
+        };
     }
 }

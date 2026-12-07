@@ -11,34 +11,225 @@ import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.resource.StringResourceStream;
-import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** OatDrawer: a dialog that slides in from an edge of the screen, with an X in its corner. It opens and confirms as an OatDialog does. */
 class OatDrawerTest {
 
-    private WicketTester tester;
+    private final WicketTester tester = new WicketTester();
 
     @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
+    void inEnglish() {
         tester.getSession().setLocale(Locale.US);
     }
 
+    @Test
+    void givenADrawer_whenRendered_thenItIsADialogAtTheEndOfTheScreen() {
+        // given
+        FilterDrawerPage page = new FilterDrawerPage();
+
+        // when
+        tester.startPage(page);
+
+        // then
+        TagTester dialog = dialogTag();
+        assertThat(dialog.getAttribute("class")).isEqualTo("oat-drawer");
+        assertThat(dialog.getAttribute("data-side")).isEqualTo("end");
+    }
+
+    @Test
+    void givenADrawer_whenRendered_thenItsXIsANamedButtonThatClosesItInTheBrowser() {
+        // given
+        FilterDrawerPage page = new FilterDrawerPage();
+
+        // when
+        tester.startPage(page);
+
+        // then
+        TagTester close = tester.getTagByWicketId("close");
+        assertThat(close.getAttribute("type")).isEqualTo("button");
+        assertThat(close.getAttribute("command")).isEqualTo("close");
+        assertThat(close.getAttribute("commandfor")).isEqualTo(dialogTag().getAttribute("id"));
+        assertThat(close.getAttribute("aria-label")).isEqualTo("Close");
+        assertThat(close.getAttribute("class")).contains("icon");
+    }
+
+    @Test
+    void givenADrawer_whenRendered_thenTheXComesFirstAsItIsDrawnAtTheTopAndTheFocusScriptComesAlong() {
+        // given
+        FilterDrawerPage page = new FilterDrawerPage();
+
+        // when
+        tester.startPage(page);
+
+        // then
+        String response = tester.getLastResponseAsString();
+        assertThat(response.indexOf("oat-dialog-close")).isLessThan(response.indexOf("<header"));
+        assertThat(response).contains("wicket-oat");
+    }
+
+    @Test
+    void givenATriggerLabel_whenRendered_thenTheTriggerOpensTheDrawerInTheBrowser() {
+        // given
+        FilterDrawerPage page = new FilterDrawerPage();
+
+        // when
+        tester.startPage(page);
+
+        // then
+        assertThat(tester.getTagByWicketId("trigger").getAttribute("commandfor")).isEqualTo(dialogTag().getAttribute("id"));
+    }
+
+    @ParameterizedTest(name = "{0} -> data-side={1}")
+    @CsvSource({"START, start", "BOTTOM, bottom", "END, end"})
+    void givenASide_whenRendered_thenTheDrawerSlidesInFromIt(OatDrawer.Side side, String dataSide) {
+        // given
+        FilterDrawerPage page = new FilterDrawerPage();
+        page.drawer.setSide(side);
+
+        // when
+        tester.startPage(page);
+
+        // then
+        assertThat(dialogTag().getAttribute("data-side")).isEqualTo(dataSide);
+    }
+
+    @Test
+    void givenAClosedDrawer_whenTheServerOpensIt_thenItShows() {
+        // given
+        FilterDrawerPage page = tester.startPage(new FilterDrawerPage());
+
+        // when
+        tester.clickLink("open");
+
+        // then
+        assertThat(page.drawer.isOpen()).isTrue();
+        assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(");
+    }
+
+    @Test
+    void givenAnOpenDrawerWithAnEmptyRequiredField_whenConfirmed_thenItStaysOpenAndOnConfirmDoesNotRun() {
+        // given
+        FilterDrawerPage page = tester.startPage(new FilterDrawerPage());
+        tester.clickLink("open");
+        tester.newFormTester("drawer:dialog:form").setValue("content:customer:input", "");
+
+        // when
+        tester.executeAjaxEvent("drawer:dialog:form:confirm", "click");
+
+        // then
+        assertThat(page.applied).isZero();
+        assertThat(page.drawer.isOpen()).isTrue();
+    }
+
+    @Test
+    void givenAnOpenDrawerWithValidInput_whenConfirmed_thenOnConfirmRunsTheModelIsUpdatedAndItCloses() {
+        // given
+        FilterDrawerPage page = tester.startPage(new FilterDrawerPage());
+        tester.clickLink("open");
+        tester.newFormTester("drawer:dialog:form").setValue("content:customer:input", "Initech");
+
+        // when
+        tester.executeAjaxEvent("drawer:dialog:form:confirm", "click");
+
+        // then
+        assertThat(page.applied).isEqualTo(1);
+        assertThat(page.customer.getObject()).isEqualTo("Initech");
+        assertThat(page.drawer.isOpen()).isFalse();
+    }
+
+    @Test
+    void givenAnOpenDrawer_whenTheUserClosesItInTheBrowser_thenTheServerKnowsItIsClosed() {
+        // given
+        FilterDrawerPage page = tester.startPage(new FilterDrawerPage());
+        tester.clickLink("open");
+
+        // when
+        tester.executeAjaxEvent("drawer:dialog", "close");
+
+        // then
+        assertThat(page.drawer.isOpen()).isFalse();
+    }
+
+    @Test
+    void givenADrawerThatOnlyShowsSomething_whenRendered_thenItHasNoFooterNorCancelNorConfirmButKeepsItsX() {
+        // given
+        FilterDrawerPage page = new FilterDrawerPage();
+        page.drawer.setFooterVisible(false);
+
+        // when
+        tester.startPage(page);
+
+        // then: no footer at all, which also tells wicket-oat.js that Enter in a field submits nothing
+        String response = tester.getLastResponseAsString();
+        assertThat(response).doesNotContain("<footer");
+        assertThat(TagTester.createTagByAttribute(response, "wicket:id", "cancel")).isNull();
+        assertThat(TagTester.createTagByAttribute(response, "wicket:id", "confirm")).isNull();
+        assertThat(tester.getTagByWicketId("close")).isNotNull();
+    }
+
+    @Test
+    void givenNoTriggerLabel_whenRendered_thenThereIsNoTrigger() {
+        // given
+        OatDrawer drawer = new OatDrawer("drawer", (String) null, "Details");
+
+        // when
+        tester.startComponentInPage(drawer);
+
+        // then
+        assertThat(TagTester.createTagByAttribute(tester.getLastResponseAsString(), "wicket:id", "trigger")).isNull();
+    }
+
+    @Test
+    void givenContentNoFooterAndASideSetInOneChain_whenRendered_thenTheDrawerHasThemAll() {
+        // given
+        OatDrawer drawer = new OatDrawer("drawer", "Details")
+                .setContent(new Label(OatDialog.CONTENT_ID, "ACME"))
+                .setFooterVisible(false)
+                .setSide(OatDrawer.Side.START);
+
+        // when
+        tester.startComponentInPage(drawer);
+
+        // then
+        assertThat(tester.getTagByWicketId("content").getValue()).isEqualTo("ACME");
+        assertThat(tester.getLastResponseAsString()).doesNotContain("<footer");
+        assertThat(dialogTag().getAttribute("data-side")).isEqualTo("start");
+    }
+
+    @Test
+    void givenAGermanUser_whenRendered_thenTheXIsNamedInGerman() {
+        // given
+        tester.getSession().setLocale(Locale.GERMAN);
+
+        // when
+        tester.startPage(new FilterDrawerPage());
+
+        // then
+        assertThat(tester.getTagByWicketId("close").getAttribute("aria-label")).isEqualTo("Schließen");
+    }
+
+    private TagTester dialogTag() {
+        return TagTester.createTagByName(tester.getLastResponseAsString(), "dialog");
+    }
+
     /** A filter drawer with a required field and a trigger button, and a link opening it from the server. */
-    public static class DrawerPage extends WebPage implements IMarkupResourceStreamProvider {
+    public static class FilterDrawerPage extends WebPage implements IMarkupResourceStreamProvider {
 
         public final Model<String> customer = Model.of("ACME");
         public final OatDrawer drawer;
         public int applied;
 
-        public DrawerPage() {
+        public FilterDrawerPage() {
             drawer = new OatDrawer("drawer", "Filters", "Filter orders") {
                 @Override
                 protected void onConfirm(AjaxRequestTarget target) {
@@ -62,126 +253,5 @@ class OatDrawerTest {
             return new StringResourceStream("<html><body><div wicket:id='drawer'></div><a wicket:id='open'>Filters</a>"
                     + "<wicket:fragment wicket:id='fields'><div wicket:id='customer'></div></wicket:fragment></body></html>");
         }
-    }
-
-    private TagTester dialogTag() {
-        return TagTester.createTagByName(tester.getLastResponseAsString(), "dialog");
-    }
-
-    @Test
-    void itIsADialogAtTheEndOfTheScreenWithAnXInItsCorner() {
-        tester.startPage(new DrawerPage());
-
-        TagTester dialog = dialogTag();
-        assertThat(dialog.getAttribute("class")).isEqualTo("oat-drawer");
-        assertThat(dialog.getAttribute("data-side")).isEqualTo("end");
-        TagTester close = tester.getTagByWicketId("close");
-        assertThat(close.getAttribute("type")).isEqualTo("button");
-        assertThat(close.getAttribute("command")).isEqualTo("close");
-        assertThat(close.getAttribute("commandfor")).isEqualTo(dialog.getAttribute("id"));
-        assertThat(close.getAttribute("aria-label")).isEqualTo("Close");
-        assertThat(close.getAttribute("class")).contains("icon");
-        // First in the markup, as it is drawn at the top; the script that focuses the first field comes along
-        String response = tester.getLastResponseAsString();
-        assertThat(response.indexOf("oat-dialog-close")).isLessThan(response.indexOf("<header"));
-        assertThat(response).contains("wicket-oat");
-        // The trigger opens it in the browser
-        assertThat(tester.getTagByWicketId("trigger").getAttribute("commandfor")).isEqualTo(dialog.getAttribute("id"));
-    }
-
-    @Test
-    void itCanSlideInFromTheStartOrTheBottom() {
-        DrawerPage page = new DrawerPage();
-        page.drawer.setSide(OatDrawer.Side.START);
-        tester.startPage(page);
-        assertThat(dialogTag().getAttribute("data-side")).isEqualTo("start");
-
-        page.drawer.setSide(OatDrawer.Side.BOTTOM);
-        tester.startPage(page);
-        assertThat(dialogTag().getAttribute("data-side")).isEqualTo("bottom");
-    }
-
-    @Test
-    void itOpensAndConfirmsAsADialogDoes() {
-        DrawerPage page = tester.startPage(new DrawerPage());
-        tester.clickLink("open");
-        assertThat(page.drawer.isOpen()).isTrue();
-
-        FormTester form = tester.newFormTester("drawer:dialog:form");
-        form.setValue("content:customer:input", "");
-        tester.executeAjaxEvent("drawer:dialog:form:confirm", "click");
-        assertThat(page.applied).isZero();
-        assertThat(page.drawer.isOpen()).isTrue();
-
-        form = tester.newFormTester("drawer:dialog:form");
-        form.setValue("content:customer:input", "Initech");
-        tester.executeAjaxEvent("drawer:dialog:form:confirm", "click");
-        assertThat(page.applied).isEqualTo(1);
-        assertThat(page.customer.getObject()).isEqualTo("Initech");
-        assertThat(page.drawer.isOpen()).isFalse();
-    }
-
-    @Test
-    void closingItInTheBrowserTellsTheServer() {
-        DrawerPage page = tester.startPage(new DrawerPage());
-        tester.clickLink("open");
-
-        tester.executeAjaxEvent("drawer:dialog", "close");
-
-        assertThat(page.drawer.isOpen()).isFalse();
-    }
-
-    @Test
-    void aDrawerThatOnlyShowsSomethingLeavesOutCancelAndConfirm() {
-        DrawerPage page = new DrawerPage();
-        page.drawer.setFooterVisible(false);
-        tester.startPage(page);
-
-        tester.assertInvisible("drawer:dialog:form:footer");
-        tester.assertInvisible("drawer:dialog:form:cancel");
-        tester.assertInvisible("drawer:dialog:form:confirm");
-        tester.assertVisible("drawer:dialog:form:close");
-        // No footer at all, which also tells wicket-oat.js that Enter in a field submits nothing
-        assertThat(tester.getLastResponseAsString()).doesNotContain("<footer");
-    }
-
-    @Test
-    void withoutATriggerLabelThereIsNoTrigger() {
-        tester.startComponentInPage(new OatDrawer("drawer", (String) null, "Details"));
-        tester.assertInvisible("drawer:trigger");
-
-        tester.startComponentInPage(new OatDialog("drawer", (String) null, "Details"));
-        tester.assertInvisible("drawer:trigger");
-    }
-
-    @Test
-    void itsSettersChainWithSetSide() {
-        OatDrawer drawer = new OatDrawer("drawer", "Details")
-                .setContent(new Label(OatDialog.CONTENT_ID, "ACME"))
-                .setFooterVisible(false)
-                .setSide(OatDrawer.Side.START);
-
-        assertThat(drawer.isOpen()).isFalse();
-    }
-
-    @Test
-    void aDialogHasNoXUnlessAskedFor() {
-        OatDialog dialog = new OatDialog("dialog", "Delete");
-        dialog.setContent(new Label(OatDialog.CONTENT_ID, "Sure?"));
-        tester.startComponentInPage(dialog);
-        tester.assertInvisible("dialog:dialog:form:close");
-
-        dialog.setCloseButton(true);
-        tester.startComponentInPage(dialog);
-        tester.assertVisible("dialog:dialog:form:close");
-        assertThat(dialogTag().getAttribute("class")).isNull();
-    }
-
-    @Test
-    void theXIsNamedInTheUsersLanguage() {
-        tester.getSession().setLocale(Locale.GERMAN);
-        tester.startPage(new DrawerPage());
-
-        assertThat(tester.getTagByWicketId("close").getAttribute("aria-label")).isEqualTo("Schließen");
     }
 }

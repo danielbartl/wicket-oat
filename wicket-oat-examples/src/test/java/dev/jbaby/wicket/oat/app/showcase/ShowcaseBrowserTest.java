@@ -60,13 +60,14 @@ class ShowcaseBrowserTest {
     // Stops transitions, so a control's focus style is read when it's complete
     private static final String NO_TRANSITIONS = "*, *::before, *::after { transition: none !important; animation: none !important; }";
 
-    // Each element's outline and box shadow, and its parent's, before anything has focus
+    // Each element's outline and box shadow, and its parent's, before anything has focus;
+    // also those of its ::before and ::after, which some controls draw their ring on
     private static final String RECORD_RESTING = """
             () => {
-                const look = el => {
-                    const style = getComputedStyle(el);
+                const look = el => [null, '::before', '::after'].map(pseudo => {
+                    const style = getComputedStyle(el, pseudo);
                     return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.boxShadow, style.borderColor].join(' ');
-                };
+                }).join(' | ');
                 window.oatResting = new Map([...document.querySelectorAll('*')].map(el => [el, look(el)]));
                 window.oatLook = look;
                 window.oatSeen = new Set();
@@ -207,7 +208,27 @@ class ShowcaseBrowserTest {
                 Arguments.of(theme, "dropdown", "Options", "[popover]:popover-open"),
                 Arguments.of(theme, "confirm-dialog", "Delete INV-1042", "dialog[open]"),
                 Arguments.of(theme, "popover", "Quick note", "[popover]:popover-open"),
-                Arguments.of(theme, "drawer", "Filters", "dialog[open]")));
+                Arguments.of(theme, "drawer", "Filters", "dialog[open]"),
+                Arguments.of(theme, "crud", "New", "dialog[open]"),
+                Arguments.of(theme, "row-details", "Columns", "[popover]:popover-open")));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"light", "dark"})
+    void aRowsDetailsAndItsEditorInPlacePassTheChecks(String theme) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            page.navigate(url("scenario=row-details&theme=" + theme));
+            Locator toggle = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Show details")).first();
+            toggle.click();
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Hide details")).first().waitFor();
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Stock: 12")).click();
+            Locator editor = page.getByRole(AriaRole.SPINBUTTON).or(page.getByRole(AriaRole.TEXTBOX)).first();
+            editor.waitFor();
+            assertThat(editor.evaluate("el => el === document.activeElement")).as("the editor has the focus").isEqualTo(true);
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with a row's details and editor open in " + theme).isEmpty();
+        }
     }
 
     @ParameterizedTest(name = "{1} in {0}")

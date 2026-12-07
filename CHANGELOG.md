@@ -55,6 +55,11 @@
 - Fix: the text of a field's prefix or suffix (`setPrefix("https://")`, an
   `OatMoneyField`'s currency) had 4.4:1 contrast in the light theme, under WCAG AA's
   4.5:1. It is pulled a quarter of the way towards the text color, as for tinted badges.
+- Fix: a success, warning or danger badge in a selected row of an `OatDataTable` had
+  4.0:1 to 4.4:1 contrast in the Dark, Midnight and Business Dark themes, as the row's
+  highlight lies under its tint. Its text is pulled further towards the text color there.
+- Fix: the Midnight theme drew white text on its light red and green, 2.4:1 and 2.1:1:
+  a danger button, for one. The text on them is dark now.
 - Fix: a page in a dark theme printed its light text pale on white paper, as browsers
   leave out backgrounds when printing, and the cookie banner and skip link printed
   over the content of every sheet. The dark themes now print in Oat's light palette.

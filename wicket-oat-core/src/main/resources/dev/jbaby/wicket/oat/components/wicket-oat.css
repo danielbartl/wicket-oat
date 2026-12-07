@@ -516,6 +516,15 @@ tbody tr:has(> td.oat-select input:checked) {
     background-color: var(--accent);
 }
 
+/*
+ * A tinted badge on a selected row: its tint lies over the row's --accent, which in a
+ * dark theme lowers its contrast under 4.5:1 (4.0 to 4.4 in Dark, Midnight and Business
+ * Dark). Its text is pulled further towards the foreground there.
+ */
+tbody tr:has(> td.oat-select input:checked) .badge:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
+    color: color-mix(in oklab, var(--_variant-color), var(--foreground) 40%);
+}
+
 /* OatBooleanColumn's read-only checkbox: disabled, but not faded like an unavailable control */
 input[type="checkbox"].oat-readonly:disabled {
     opacity: 1;

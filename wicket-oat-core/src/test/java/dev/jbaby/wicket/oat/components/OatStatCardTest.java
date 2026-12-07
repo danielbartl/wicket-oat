@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.util.List;
 import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -90,5 +91,29 @@ class OatStatCardTest {
         // then
         tester.assertInvisible("s:footer");
         assertThat(tester.getTagByWicketId("extra").getValue()).isEqualTo("Details");
+    }
+
+    @Test
+    void givenATrend_whenRendered_thenTheCardShowsItAsASparkline() {
+        // given
+        OatStatCard orders = new OatStatCard("orders", "Orders", Model.of(8)).setTrend(Model.ofList(List.of(3, 5, 4, 8)));
+
+        // when
+        tester.startComponentInPage(orders, Markup.of("<article wicket:id='orders'></article>"));
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("oat-sparkline");
+    }
+
+    @Test
+    void givenNoTrend_whenRendered_thenThereIsNoSparkline() {
+        // given
+        OatStatCard orders = new OatStatCard("orders", "Orders", Model.of(8));
+
+        // when
+        tester.startComponentInPage(orders, Markup.of("<article wicket:id='orders'></article>"));
+
+        // then
+        tester.assertInvisible("orders:trend");
     }
 }

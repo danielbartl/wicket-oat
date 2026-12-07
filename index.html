@@ -86,12 +86,12 @@
         <div class="badges">
             <span class="badge" data-variant="secondary">Wicket 10.11+</span>
             <span class="badge" data-variant="secondary">Java 17+</span>
-            <span class="badge" data-variant="secondary">Oat 1.0</span>
+            <span class="badge" data-variant="secondary">Oat 1.1</span>
             <span class="badge" data-variant="success">MIT Licensed</span>
         </div>
-        <p class="announce"><a href="#new"><span class="badge new-badge" data-variant="success">New in 0.6.0</span></a> Out now: fixes from a review of the
-            whole library, for multi-select fields, sign-out, date columns, lazy loading and
-            fields and menus in dialogs. See <a href="#new">what changed</a>.</p>
+        <p class="announce"><a href="#new"><span class="badge new-badge" data-variant="success">New in 0.7.0</span></a> Out now: every theme at WCAG AA
+            contrast, checked in a real browser, a development-mode check for buttons without a
+            name, pages that print without the app shell, and Oat UI 1.1. See <a href="#new">what changed</a>.</p>
         <div class="cta">
             <a class="button large" href="#quick-start">Get Started</a>
             <a class="button outline large" href="https://wicket-oat-production.up.railway.app/" target="_blank" rel="noopener">Try the Live Demo</a>
@@ -391,6 +391,14 @@
                     &ldquo;Account:&rdquo; and the user's name.</p>
             </article>
             <article class="card">
+                <h3>Checked in a real browser</h3>
+                <p><span class="badge new-badge" data-variant="success">New in 0.7.0</span> Every built-in theme meets WCAG AA's contrast, and every
+                    control shows its focus when tabbed to, light, dark and with forced colors.
+                    Browser checks with axe-core run on each component in each theme.</p>
+                <p class="mt-2">In development mode, a button without an
+                    accessible name fails to render, with a message saying how to name it.</p>
+            </article>
+            <article class="card">
                 <h3>Charts you can read without seeing them</h3>
                 <p>Every chart comes with its numbers as a data table, and its marks carry text
                     titles. Icons are hidden from screen readers unless you give them a label, and
@@ -431,7 +439,7 @@
                     <pre><code>&lt;dependency&gt;
     &lt;groupId&gt;dev.jbaby&lt;/groupId&gt;
     &lt;artifactId&gt;wicket-oat-core&lt;/artifactId&gt;
-    &lt;version&gt;0.6.0&lt;/version&gt;
+    &lt;version&gt;0.7.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
                 </div>
             </div>
@@ -476,12 +484,13 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
         <div class="section-header">
             <p class="eyebrow">Component Showcase</p>
             <h2>Everything below is real, live Oat markup</h2>
-            <p>Not screenshots &mdash; this page loads the same Oat 1.0 build the library
+            <p>Not screenshots &mdash; this page loads the same Oat 1.1 build the library
                 vendors, so what you see here is exactly what renders in your app.</p>
-            <p class="release-note" id="new"><span class="badge new-badge" data-variant="success">New in 0.6.0</span> 0.6.0, the current release, is a
-                release of fixes and adds no components. The
+            <p class="release-note" id="new"><span class="badge new-badge" data-variant="success">New in 0.7.0</span> 0.7.0, the current release, adds no
+                components: it brings every theme to WCAG AA contrast, fixes what the new browser checks
+                found and updates Oat UI to 1.1. The
                 <a href="https://github.com/danielbartl/wicket-oat/blob/master/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>
-                lists them, with notes on upgrading from 0.5.x.</p>
+                lists the changes, with notes on upgrading from 0.6.x.</p>
         </div>
 
         <div class="showcase-group">

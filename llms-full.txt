@@ -2,7 +2,7 @@
 
 > A themeable UI component library for Apache Wicket 10 (Java 17+), built on the Oat CSS library. Components are plain Wicket components: Java objects bound to models, each attached to a tag in the page's HTML by `wicket:id`, rendered on the server. Not React, not Thymeleaf, not Bootstrap.
 
-These docs describe Wicket Oat 0.6.0 (`dev.jbaby:wicket-oat-core:0.6.0`), for Apache Wicket 10. The links point at the files of that release's tag.
+These docs describe Wicket Oat 0.7.0 (`dev.jbaby:wicket-oat-core:0.7.0`), for Apache Wicket 10. The links point at the files of that release's tag.
 
 ## Rules agents most often get wrong
 
@@ -20,7 +20,7 @@ These docs describe Wicket Oat 0.6.0 (`dev.jbaby:wicket-oat-core:0.6.0`), for Ap
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.6.0/README.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/README.md
 
 # Wicket Oat
 
@@ -54,6 +54,7 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 - **Wicket 10+:** Fully compatible with Apache Wicket 10, on Java 17 or newer.
 - **Spring Boot Integration:** Seamless integration with Spring Boot applications.
 - **Comprehensive Component Set:** Includes everything from basic buttons to complex data tables.
+- **Accessibility Checks:** In development mode, a button without an accessible name (such as an icon-only button without an `aria-label`) fails to render, with a message saying how to fix it, so tests and local runs catch it before your users do.
 - **Accessible Forms by Default:** Every form field automatically wires `aria-describedby` (linking the field to its feedback/hint message) and toggles `aria-invalid` when validation fails — no extra markup or wiring required.
 - **Wicket-Style Forms:** Form fields work with `CompoundPropertyModel`, take their labels from `.properties` files, and re-render via Ajax like any Wicket component (see [Forms](#forms)).
 - **Translated:** The library's own texts (dialog buttons, menu toggle, upload hints, validation messages, ...) come in English, German, Spanish, French, Italian, Japanese, Dutch and Portuguese, following the component's locale like Wicket's own messages (see [Translations](#translations)).
@@ -68,7 +69,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>dev.jbaby</groupId>
     <artifactId>wicket-oat-core</artifactId>
-    <version>0.6.0</version>
+    <version>0.7.0</version>
 </dependency>
 ```
 
@@ -305,6 +306,26 @@ unless you override `getLocale()`), so screen readers pronounce the content in
 the right language. Its first element is a "Skip to content" link: hidden until
 it gets keyboard focus, it moves focus past the top navigation and sidebar to
 `<main id="oat-main">`.
+
+### Printing
+
+A printed page is the page alone. In print, Wicket Oat leaves out the app shell (the
+top bar, the sidebar, the skip link and `OatMobileLayout`'s tab bar) and what floats
+over the page (toasts, the cookie banner, a context menu). The main area and
+`OatSplitLayout`'s panes print in full, one pane below the other, and a chart or a
+table row isn't split across two sheets. Put what the paper needs, such as a title or
+a date, in the page itself rather than in the top bar.
+
+Paper is white, so the dark themes print in the light palette (see
+[Custom themes](#theming) for a dark theme of your own). Hide your own screen-only
+parts, such as a row of buttons above an invoice, with the `oat-screen-only` class:
+
+```html
+<div class="oat-screen-only"><a wicket:id="back">All invoices</a></div>
+```
+
+Set the paper's size and margins with `@page` in your own stylesheet, e.g.
+`@page { size: A4; margin: 12mm; }`.
 
 ### Busy buttons
 
@@ -806,6 +827,14 @@ add(new OatIcon("edit", "pencil"));                         // <svg wicket:id="e
 add(new OatIcon("remove", "trash-2").setLabel("Delete"));  // role="img" aria-label="Delete"
 ```
 
+A button showing only an icon needs a name for screen readers: an `aria-label`, or a
+labelled icon as above. A tooltip (`Oat.Behaviors.tooltip(...)`) names only a button
+without any text: on one with text Oat makes it the description, read after the text,
+and text hidden from screen readers counts, such as an icon font's ligature. In
+development mode, and so in `WicketTester` tests, a button without any name fails to
+render with a message saying so; `OatSettings.setAccessibilityChecks(false)` turns the
+check off.
+
 `OatCookieConsent` asks for consent to optional cookies, remembers the answer for a
 year, and hides itself once the user has answered. Check the answer with
 `OatCookieConsent.isAccepted()` before loading, for example, analytics:
@@ -1237,9 +1266,17 @@ card.add(Oat.Behaviors.theme(OatTheme.LIGHT));
 ```
 
 A custom theme is a `[data-theme="brand"] { --background: ...; --primary: ...; }`
-block overriding Oat's CSS variables. To keep the choice somewhere else - only in
+block overriding Oat's CSS variables. The built-in dark themes print in Oat's light
+palette, because paper is white; give a dark theme of your own the same treatment
+with an `@media print { [data-theme="brand"] { color-scheme: light; --background: #fff; --foreground: #262626; ... } }`
+rule (`themes.css` has the full palette to copy). To keep the choice somewhere else - only in
 the session, or in a user profile - pass an `OatThemeStore` to
 `setThemeStore(...)` (`SessionThemeStore` is built in).
+
+The built-in themes meet WCAG AA's 4.5:1 contrast. For a dark theme of your own whose cards
+aren't near-black, the success, warning and danger badges and alerts may need a lighter
+tint of their color behind their text: set it with `--oat-status-tint: 15%;` (Oat's default
+is 30% for badges and 20% for alerts).
 
 Without `OatAppLayout`, e.g. in a base page of your own, put an `OatHtml` on the
 `<html>` tag. It sets the theme, the density and the page's language, as the
@@ -1298,6 +1335,10 @@ The project includes an examples module `wicket-oat-examples`, which also runs a
    ```
 4. Access the demo at `http://localhost:8080/`.
 
+`http://localhost:8080/showcase` shows every component on one page, as the website does,
+and `?theme=nord` in any theme. The browser checks run over it (see
+[CONTRIBUTING.md](CONTRIBUTING.md#the-showcase-and-the-browser-checks)).
+
 ### Deploying the Examples
 
 The repository's `Dockerfile` builds the examples app into a container that runs Wicket in
@@ -1333,6 +1374,15 @@ Once installed, the AI agent will automatically understand instructions like:
 - "Turn this standard Wicket Label into an Oat success badge."
 - "Create a registration form using Oat components."
 
+### Other Agents
+For Codex, Cursor, Copilot, Gemini CLI and other agents, the website publishes
+[`llms.txt`](https://danielbartl.github.io/wicket-oat/llms.txt): the rules agents most
+often get wrong and links to the docs as Markdown, for the current release. The
+[Coding agents](https://danielbartl.github.io/wicket-oat/guide.html#ai-skill) section of
+the guide has the same rules to paste into your `AGENTS.md`, `CLAUDE.md` or
+`.github/copilot-instructions.md`. [`context7.json`](context7.json) describes the
+library to [Context7](https://context7.com).
+
 ## Requirements
 
 - Java 17 or higher
@@ -1348,7 +1398,7 @@ licensed - see [LICENSE-oat.txt](wicket-oat-core/src/main/resources/META-INF/LIC
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.6.0/wicket-oat/SKILL.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/SKILL.md
 
 ---
 name: wicket-oat
@@ -1432,7 +1482,7 @@ Oat.toast(target, "Message", OatVariant.SUCCESS, "Title");
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.6.0/wicket-oat/references/components.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/references/components.md
 
 # Wicket Oat Components
 
@@ -1444,7 +1494,7 @@ Colors are a single `dev.jbaby.wicket.oat.OatVariant` enum everywhere (alerts, b
 ## General
 - `new OatAlert(id, message?, variant?)`: Creates an `OatAlert`. `message`/`variant` can each be a plain value, an `IModel`, or omitted.
 - `new OatBadge(id, label, variant?)`: Creates an `OatBadge`. `label` can be a `String` or an `IModel<?>`.
-- `OatButton.onClick(id, label, onClick)`: Creates an `OatButton` with an Ajax click handler, on an `<a>` or `<button>`. The label is rendered as the tag's text, so the markup is just `<a wicket:id="save"></a>` (no inner `<span wicket:id="label">` - that now fails). `new OatButton(id) { onClick... }` without a label renders the markup body instead, e.g. an icon with `setIcon(true)`.
+- `OatButton.onClick(id, label, onClick)`: Creates an `OatButton` with an Ajax click handler, on an `<a>` or `<button>`. The label is rendered as the tag's text, so the markup is just `<a wicket:id="save"></a>` (no inner `<span wicket:id="label">` - that now fails). `new OatButton(id) { onClick... }` without a label renders the markup body instead, e.g. an icon with `setIcon(true)`. An icon-only button needs an `aria-label` or a labelled icon (`new OatIcon("icon", "trash-2").setLabel("Delete")`): in development mode (and `WicketTester`) any Oat button without an accessible name fails to render (`OatSettings.setAccessibilityChecks(false)` turns that off).
 - `new OatSplitButton(id, label, onClick)`: `OatSplitButton`, a button for the usual action joined to a "▾" button with a menu of related ones (Oat's `menu.buttons`). `addAction(label, target -> ...)` returns the entry for `.setVariant(OatVariant.DANGER)`; `setVariant`/`setStyle`/`setSize` apply to both buttons. The "▾" button is named by the `OatSplitButton.more` resource ("More actions").
 - `OatSubmitButton.onSubmit(id, label, onSubmit, onError?)`: Creates an `OatSubmitButton`, an Oat-styled `AjaxButton` that submits its form: `onSubmit` runs when the form is valid, `onError` when it isn't (e.g. `target -> form.error("Please fix the errors.")`); Oat fields show their own errors without it. Markup: `<button wicket:id="save"></button>`. Subclass `OatSubmitButton` directly to override `onSubmit`/`onError` instead.
 - For slow actions, `setBusyIndicator(true)` on either button (off by default) shows a spinner (`aria-busy`) while its Ajax request runs and ignores further clicks, so the action can't run twice. `OatDialog.setBusyIndicator(true)` does it for the dialog's confirm button, and `Oat.Behaviors.ajaxBusy()` for other Ajax links and buttons.
@@ -1477,7 +1527,7 @@ Colors are a single `dev.jbaby.wicket.oat.OatVariant` enum everywhere (alerts, b
 - `new OatSplitLayout(id, id -> first, id -> second)`: `OatSplitLayout`, two panes, each scrolling on its own. The first is resizable with the browser's own corner handle (CSS `resize`, no JS). `setSplit(20..80 in steps of 10)` sets its starting share; `setOrientation(VERTICAL)` stacks them (28rem high by default). Below 768px they are stacked and not resizable. The factories must use the ids they are given (`first`, `second`).
 - `new OatMasterDetail<>(id, selectionModel)`: `OatMasterDetail<T>`, a list beside the selected item's details. `setMaster(id -> component)` (any component; it calls `select(target, item)` and can use `isSelected(item)`), `setDetail((id, itemModel) -> component)`; an empty state (`OatMasterDetail.empty`) while none is selected. Below 768px one shows at a time, with a Back button (`OatMasterDetail.back`, `showList(target)`); switching keeps the list's scroll position.
 - `new OatConfirmDialog(id)`: `OatConfirmDialog`, an `OatDialog` that asks before an action runs. Add one per page and call `confirm.ask(target, header, message, t -> action)` from any Ajax handler (`String` or `IModel<String>` texts; `message` may be `null`); the action runs on Confirm, at most once, and Cancel/Escape closes without running it. One dialog serves any number of buttons. The confirm button is `DANGER` by default; `setConfirmLabel`, `setCancelLabel`, `setConfirmVariant`, `setHeader` and `setBusyIndicator` return `OatConfirmDialog`, so they chain with `ask`.
-- `OatAppLayout`: (Base Page) Provides sidebar and topnav, and applies the current theme. Subclasses pass `PageParameters` (or a model) to `super(...)`; override `sidebarMenuItemsModel()` to return `MenuItem`s - `MenuItem.of(label, PageClass)` or `MenuItem.of(label, PageClass, pageParameters)`, with a `String` or `IModel<String>` (e.g. `ResourceModel`) label. `MenuItem.group(label, items...)` makes a collapsible section of links (open while one of its pages is shown; groups can't be nested), and `item.withBadge(IModel<?> | String)` adds a badge after a link's label, read on every render and hidden while `null`, empty or zero (e.g. `withBadge(() -> orders.countOpen())`). The sidebar has a markup id, so `target.add(getSidebar())` re-renders it, e.g. to update badges. Items for pages the user isn't authorized to instantiate are left out (and a group left empty), and an item is active when the page class (and its parameters, if any) match. It sets `lang` on `<html>` from the page's locale and starts with a "Skip to content" link (`OatAppLayout.skipToContent`) to `<main id="oat-main">`, shown only while focused. The title, name and menu-button label default to the `OatAppLayout.title` / `OatAppLayout.name` / `OatAppLayout.toggleMenu` resources; override `appTitleModel()`/`appNameModel()`, `newTopNavExtra(id)`, `newSidebarFooter(id)` and `newMenuLink(id, item)` (e.g. an `AjaxLink` instead of the default `BookmarkablePageLink`) to customize.
+- `OatAppLayout`: (Base Page) Provides sidebar and topnav, and applies the current theme. Subclasses pass `PageParameters` (or a model) to `super(...)`; override `sidebarMenuItemsModel()` to return `MenuItem`s - `MenuItem.of(label, PageClass)` or `MenuItem.of(label, PageClass, pageParameters)`, with a `String` or `IModel<String>` (e.g. `ResourceModel`) label. `MenuItem.group(label, items...)` makes a collapsible section of links (open while one of its pages is shown; groups can't be nested), and `item.withBadge(IModel<?> | String)` adds a badge after a link's label, read on every render and hidden while `null`, empty or zero (e.g. `withBadge(() -> orders.countOpen())`). The sidebar has a markup id, so `target.add(getSidebar())` re-renders it, e.g. to update badges. Items for pages the user isn't authorized to instantiate are left out (and a group left empty), and an item is active when the page class (and its parameters, if any) match. It sets `lang` on `<html>` from the page's locale and starts with a "Skip to content" link (`OatAppLayout.skipToContent`) to `<main id="oat-main">`, shown only while focused. The title, name and menu-button label default to the `OatAppLayout.title` / `OatAppLayout.name` / `OatAppLayout.toggleMenu` resources; override `appTitleModel()`/`appNameModel()`, `newTopNavExtra(id)`, `newSidebarFooter(id)` and `newMenuLink(id, item)` (e.g. an `AjaxLink` instead of the default `BookmarkablePageLink`) to customize. In print only the page shows: the top bar, sidebar, skip link, toasts and cookie banner are left out, the main area prints in full, and the dark themes print light; mark your own screen-only parts with `class="oat-screen-only"`.
 - `new OatBottomNav(id, List<BottomNavItem>)` / `new OatBottomNav(id, IModel<List<BottomNavItem>>)`: a tab bar fixed to the bottom of a phone's screen, on a `<nav>` (named "Main" by `OatBottomNav.label`; `setLabel(...)` or an `aria-label` in the markup to change it). Three to five tabs, each an icon above a short label: `BottomNavItem.of(label, PageClass[, params])` with `withIcon(Icon.sprite("symbol-id") | Icon.svg("<svg>...</svg>") | Icon.named("calendar"))` - a symbol of the page's own SVG sprite (`<svg><use href="#id"/></svg>`), trusted inline SVG (not escaped: never user input), or an `OatIcon` name; draw sprites and SVGs with `currentColor`. `withBadge(() -> count)` shows a count on the icon, hidden while `null` or 0. `asPrimary()` makes one item the bar's main action, a round Oat `a.button` (`button oat-fab`) showing only its icon (the label becomes `aria-label`; it needs an icon) and never colored as the current tab. The current tab gets `aria-current="page"` (same page class, and parameters if the item has any); `withActive(page -> ...)` replaces that rule, e.g. `page -> page instanceof TeamPage || page instanceof MemberPage`. Tabs for pages the user isn't authorized to instantiate are left out. Hidden above 768px unless `setAlwaysVisible(true)`. Override `newLink(id, item)` to return another `AbstractLink` (e.g. an `AjaxLink`). Its rules are in `wicket-oat.css`; content under it needs `padding-block-end: calc(var(--oat-bottom-nav-height) + env(safe-area-inset-bottom, 0px))`, and the viewport meta tag needs `viewport-fit=cover` for the iPhone's safe area.
 - `new OatUserMenu(id, nameModel)`: `OatUserMenu`, the signed-in user's menu for `OatAppLayout#newTopNavExtra`: picture (`setPicture(urlModel)`) or initials and name on a button named "Account: <name>" (picture only on phones), opening their name, `setDetail(model)` (e.g. email), `addLink(label, PageClass[, params]).setIcon("settings")` links (the current page's marked `aria-current`) and "Sign out". The name model returns `null` while nobody is signed in; then it shows a "Sign in" link to `setSignInPage(PageClass)` (hidden on that page), or nothing. "Sign out" (a POST from a stateless form, which also works after the session expired; refused with 403 when the browser's `Sec-Fetch-Site` says another site's page sent it) calls `signOut()` (default: `getSession().invalidate()`, which takes effect at the end of the request) and `onSignedOut()` (default: home page; go to a page with `setResponsePage(PageClass)`); override them, e.g. for Spring Security. Override `isSignedIn()` for a signed-in user without a name. The models are read once per request. Keeps pages stateless; has a markup id for `target.add(userMenu)` after an Ajax sign-in. Texts: `OatUserMenu.account`/`signIn`/`signOut`.
 - `OatMobileLayout`: (Base Page) a phone-first page: the content in `<main class="oat-mobile-main">`, as wide as the bar's tabs (`--oat-bottom-nav-max-width`, 28rem) with room below, and an `OatBottomNav` after it. Override the abstract `bottomNavItemsModel()`; `newBottomNav(id, items)` to customize the bar (e.g. `setAlwaysVisible(true)`); the `bottomNav` field has a markup id for `target.add(getBottomNav())`. Applies the theme, density and `lang` like `OatAppLayout`, and its viewport meta tag has `viewport-fit=cover`.
@@ -1583,7 +1633,7 @@ add(OatButton.onClick("myBtn", "Save", target -> {
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.6.0/wicket-oat/references/behaviors.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/references/behaviors.md
 
 # Wicket Oat Behaviors
 
@@ -1594,7 +1644,7 @@ Use `Oat.Behaviors` for the "Power Path" to style existing Wicket components via
 - `ajaxBusy()`: While an Ajax link/button's request runs, sets `aria-busy="true"` (Oat's spinner) and drops further clicks, so it can't run twice. `OatButton`, `OatSubmitButton` and `OatDialog` (its confirm button) turn it on with `setBusyIndicator(true)`; it's off by default. Needs `WicketOats.install`.
 - `alert(variant?)`: Applies alert styling and `role="alert"`.
 - `badge(variant?)`: Applies badge styling.
-- `button()`: Styles any component (Link, Button, etc.) as an Oat button.
+- `button()`: Styles any component (Link, Button, etc.) as an Oat button. In development mode one without an accessible name (text, `aria-label` or a labelled icon) fails to render.
 - `buttonGroup()`: Styles a container as a button group.
 - `card()`: Styles a container as a card.
 - `contextMenu()`: `ContextMenuBehavior`, a menu of actions opened by right-click, Shift+F10 or the Menu key on the component. `addAction(label, target -> ...)`, `addAction(IModel label, OatVariant.DANGER, ...)`. It's keyboard navigable and returns focus to the component when it closes. Works inside an `OatDialog`, `OatDrawer` or `OatPopover`. Uses `wicket-oat.js` (CSP-safe).
@@ -1604,7 +1654,7 @@ Use `Oat.Behaviors` for the "Power Path" to style existing Wicket components via
 - `row()`, `col(span)`, `col(span, offset)`, `container()`: Oat's 12-column grid (`row`, `col-1`...`col-12`, `offset-1`...`offset-6`, `container`); it drops to one column on narrow screens. On an Oat form field they apply to the field's own tag.
 - `hstack()` / `vstack()`: A wrapping row or a column with Oat's standard gap.
 - `oatSwitch()`: Turns a `CheckBox` into a visual toggle switch.
-- `tooltip(text)`: Adds a styled tooltip.
+- `tooltip(text)`: Adds a styled tooltip (the `title` attribute). On an element with text it is the accessible description, read after the text; only on one without any text (an icon-only button) is it the accessible name. Text in `aria-hidden` counts as text, so an icon-font or "×" button still needs its own `aria-label`.
 - `spinner(size?)`: Adds a spinner overlay/logic.
 - `skeleton(shape?)`: Adds a skeleton loading effect.
 - `theme()`: Allows programmatic theme application to a component.
@@ -1623,7 +1673,7 @@ add(new AjaxLink<Void>("id") {
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.6.0/wicket-oat/references/theming.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/references/theming.md
 
 # Wicket Oat Theming
 
@@ -1673,5 +1723,7 @@ Define the CSS variables, then register the theme so it can be chosen:
     --border: #003366;
 }
 ```
+
+A dark custom theme (`color-scheme: dark`) should also get an `@media print { [data-theme="custom-blue"] { color-scheme: light; --background: #fff; --foreground: #262626; ... } }` rule: paper is white and browsers leave out backgrounds, so the built-in dark themes print in Oat's light palette (copy it from the print rule at the end of `themes.css`).
 
 Theme values must be lowercase letters, digits and dashes. Only registered themes are accepted from the cookie; an unknown value falls back to the default.

@@ -2,7 +2,7 @@
 
 > A themeable UI component library for Apache Wicket 10 (Java 17+), built on the Oat CSS library. Components are plain Wicket components: Java objects bound to models, each attached to a tag in the page's HTML by `wicket:id`, rendered on the server. Not React, not Thymeleaf, not Bootstrap.
 
-These docs describe Wicket Oat 0.6.0 (`dev.jbaby:wicket-oat-core:0.6.0`), for Apache Wicket 10. The links point at the files of that release's tag.
+These docs describe Wicket Oat 0.7.0 (`dev.jbaby:wicket-oat-core:0.7.0`), for Apache Wicket 10. The links point at the files of that release's tag.
 
 ## Rules agents most often get wrong
 
@@ -19,15 +19,15 @@ These docs describe Wicket Oat 0.6.0 (`dev.jbaby:wicket-oat-core:0.6.0`), for Ap
 
 ## Docs
 
-- [User guide (README)](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.6.0/README.md): Installing, the app shell, every component with examples, forms, data tables, CRUD, charts, theming, the Content Security Policy, translations and testing.
-- [Components reference](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.6.0/wicket-oat/references/components.md): Every component and form field, with its constructors and factories, its options and the markup it needs.
-- [Behaviors reference](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.6.0/wicket-oat/references/behaviors.md): `Oat.Behaviors`, Oat's styling for any Wicket component.
-- [Theming reference](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.6.0/wicket-oat/references/theming.md): The 19 built-in themes, switching themes, custom themes and density.
-- [Agent skill](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.6.0/wicket-oat/SKILL.md): The skill for Claude Code and other agents that load skills: setup, layout classes, forms and toasts.
-- [Changelog](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.6.0/CHANGELOG.md): What changed in each release, and how to upgrade.
+- [User guide (README)](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.7.0/README.md): Installing, the app shell, every component with examples, forms, data tables, CRUD, charts, theming, the Content Security Policy, translations and testing.
+- [Components reference](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.7.0/wicket-oat/references/components.md): Every component and form field, with its constructors and factories, its options and the markup it needs.
+- [Behaviors reference](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.7.0/wicket-oat/references/behaviors.md): `Oat.Behaviors`, Oat's styling for any Wicket component.
+- [Theming reference](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.7.0/wicket-oat/references/theming.md): The 19 built-in themes, switching themes, custom themes and density.
+- [Agent skill](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.7.0/wicket-oat/SKILL.md): The skill for Claude Code and other agents that load skills: setup, layout classes, forms and toasts.
+- [Changelog](https://raw.githubusercontent.com/danielbartl/wicket-oat/v0.7.0/CHANGELOG.md): What changed in each release, and how to upgrade.
 
 ## Optional
 
 - [All docs in one file](https://danielbartl.github.io/wicket-oat/llms-full.txt): The user guide, the skill and its three references, in this order.
-- [Javadoc](https://javadoc.io/doc/dev.jbaby/wicket-oat-core/0.6.0): The API of every class.
-- [Examples app source](https://github.com/danielbartl/wicket-oat/tree/v0.6.0/wicket-oat-examples): Whole pages built with Wicket Oat: a CRUD table, a customer page, reports, an inbox, a wizard and a phone app. It runs as the [live demo](https://wicket-oat-production.up.railway.app/).
+- [Javadoc](https://javadoc.io/doc/dev.jbaby/wicket-oat-core/0.7.0): The API of every class.
+- [Examples app source](https://github.com/danielbartl/wicket-oat/tree/v0.7.0/wicket-oat-examples): Whole pages built with Wicket Oat: a CRUD table, a customer page, reports, an inbox, a wizard and a phone app. It runs as the [live demo](https://wicket-oat-production.up.railway.app/).

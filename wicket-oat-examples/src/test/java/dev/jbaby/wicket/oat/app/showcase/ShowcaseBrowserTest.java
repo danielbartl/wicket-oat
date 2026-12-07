@@ -6,10 +6,12 @@ import com.deque.html.axecore.results.Rule;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.ForcedColors;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import dev.jbaby.wicket.oat.OatTheme;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -17,6 +19,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.apache.wicket.protocol.http.WebApplication;
@@ -193,6 +196,44 @@ class ShowcaseBrowserTest {
             // On a phone only the picture shows, and the name is for screen readers
             assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
                     .setName("Account: Grace Hopper").setExact(true)).count()).isEqualTo(1);
+        }
+    }
+
+    // Each overlay's trigger, and what shows once it opens
+    static Stream<Arguments> overlays() {
+        return Stream.of("light", "dark").flatMap(theme -> Stream.of(
+                Arguments.of(theme, "dialog", "Open dialog", "dialog[open]"),
+                Arguments.of(theme, "dropdown", "Options", "[popover]:popover-open"),
+                Arguments.of(theme, "confirm-dialog", "Delete INV-1042", "dialog[open]"),
+                Arguments.of(theme, "popover", "Quick note", "[popover]:popover-open"),
+                Arguments.of(theme, "drawer", "Filters", "dialog[open]")));
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @MethodSource("overlays")
+    void anOpenOverlayPassesTheChecksAndEscapeGivesTheFocusBack(String theme, String scenario, String trigger, String open) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            List<String> errors = new ArrayList<>();
+            page.onConsoleMessage(message -> {
+                if ("error".equals(message.type())) {
+                    errors.add(message.text());
+                }
+            });
+            page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+            Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true));
+            button.focus();
+            page.keyboard().press("Enter");
+            page.locator(open).first().waitFor();
+            // Let the opening animation finish, so contrast is read at full opacity
+            page.waitForTimeout(500);
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + " open in " + theme).isEmpty();
+
+            page.keyboard().press("Escape");
+            page.locator(open).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+            assertThat(page.evaluate("() => document.activeElement.textContent.trim()")).as("focus after Escape").isEqualTo(trigger);
+            assertThat(errors).as("console errors").isEmpty();
         }
     }
 

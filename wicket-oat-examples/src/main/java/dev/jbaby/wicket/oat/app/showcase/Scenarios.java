@@ -18,7 +18,8 @@ public final class Scenarios {
 
     public static final List<Group> ALL = List.of(
             new Group("General", GeneralScenarios.all()),
-            new Group("Navigation", NavigationScenarios.all()));
+            new Group("Navigation", NavigationScenarios.all()),
+            new Group("Overlays", OverlaysScenarios.all()));
 
     // For buttons and menu entries whose action doesn't matter here
     static final SerializableConsumer<AjaxRequestTarget> NOTHING = target -> {

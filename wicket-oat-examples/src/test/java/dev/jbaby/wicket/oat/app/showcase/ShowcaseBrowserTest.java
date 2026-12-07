@@ -237,6 +237,23 @@ class ShowcaseBrowserTest {
         }
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"light", "dark"})
+    void toastsPassTheChecks(String theme) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            page.navigate(url("scenario=toasts&theme=" + theme));
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Success toast")).click();
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Danger toast")).click();
+            page.getByText("Something went wrong.").waitFor();
+            // Expanded, so every toast of the stack is read, at full opacity
+            page.getByText("Something went wrong.").hover();
+            page.waitForTimeout(800);
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with toasts in " + theme).isEmpty();
+        }
+    }
+
     private String url(String query) {
         return "http://localhost:" + port + "/showcase?" + query;
     }

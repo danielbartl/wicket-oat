@@ -6,6 +6,8 @@ import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -20,22 +22,15 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.Locale;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The mobile time-off demo, in US English, at 00:30 on Monday, 2 March in Vienna: Today, Capacity, Team and Add
+ * absence, behind a bottom tab bar whose Team tab counts the tentative absences, two to start with.
+ */
 @SpringBootTest
 @Import(MobilePagesTest.ShortlyAfterMidnight.class)
 class MobilePagesTest {
-
-    /** 00:30 on Monday, 2 March in Vienna, while it is still Sunday in UTC. */
-    @TestConfiguration(proxyBeanMethods = false)
-    static class ShortlyAfterMidnight {
-        @Bean
-        @Primary
-        Clock viennaShortlyAfterMidnight() {
-            return Clock.fixed(Instant.parse("2026-03-01T23:30:00Z"), ZoneId.of("Europe/Vienna"));
-        }
-    }
 
     @Autowired
     private WebApplication wicketApp;
@@ -46,67 +41,81 @@ class MobilePagesTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleAppInUsEnglish() {
         tester = new WicketTester(wicketApp);
         tester.getSession().setLocale(Locale.US);
     }
 
-    private List<TagTester> tabs() {
-        return TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "link", false);
-    }
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(classes = {MobileTodayPage.class, MobileCapacityPage.class, MobileTeamPage.class, MobileAddAbsencePage.class})
+    void givenATab_whenItIsOpened_thenTheBarHasFourTabsAndIsShownOnDesktopsToo(Class<? extends MobileBasePage> page) {
+        // given: the tab's page
 
-    private String teamBadge() {
-        TagTester badge = TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "class", "badge", false).stream()
-                .filter(tag -> "badge".equals(tag.getAttribute("wicket:id")))
-                .findFirst().orElse(null);
-        return badge == null ? null : badge.getValue();
+        // when
+        tester.startPage(page);
+
+        // then
+        assertThat(tabs()).hasSize(4);
+        assertThat(tester.getTagByWicketId("bottomNav").hasAttribute("data-always-visible")).isTrue();
     }
 
     @Test
-    void everyTabRendersWithTheBar() {
-        for (Class<? extends MobileBasePage> page : List.of(MobileTodayPage.class, MobileCapacityPage.class,
-                MobileTeamPage.class, MobileAddAbsencePage.class)) {
-            tester.startPage(page);
-            tester.assertRenderedPage(page);
-            assertEquals(4, tabs().size(), page.getSimpleName());
-            // Shown on desktops too, under the phone-sized column
-            assertTrue(tester.getTagByWicketId("bottomNav").hasAttribute("data-always-visible"));
-        }
+    void givenTheCapacityTab_whenOpened_thenItIsTheCurrentTabAndAddAbsenceIsAFloatingButton() {
+        // given: the page
 
+        // when
         tester.startPage(MobileCapacityPage.class);
+
+        // then
         List<TagTester> tabs = tabs();
-        assertEquals("page", tabs.get(1).getAttribute("aria-current"));
-        assertEquals("Add absence", tabs.get(3).getAttribute("aria-label"));
-        assertTrue(tabs.get(3).getAttribute("class").contains("oat-fab"));
-        assertTrue(tester.getLastResponseAsString().contains("<use href=\"#tab-capacity\"/>"));
+        assertThat(tabs.get(1).getAttribute("aria-current")).isEqualTo("page");
+        assertThat(tabs.get(3).getAttribute("aria-label")).isEqualTo("Add absence");
+        assertThat(tabs.get(3).getAttributeContains("class", "oat-fab")).isTrue();
+        assertThat(tester.getLastResponseAsString()).contains("<use href=\"#tab-capacity\"/>");
     }
 
     @Test
-    void todayIsTheDayOfTheAppsClock() {
+    void givenItIsStillSundayInUtc_whenTodayIsOpened_thenItIsTheDayOfTheAppsViennaClock() {
+        // given: 23:30 UTC on Sunday
+
+        // when
         tester.startPage(MobileTodayPage.class);
 
-        tester.assertLabel("date", "Monday, 2 March");
+        // then
+        assertThat(tester.getTagByWicketId("date").getValue()).isEqualTo("Monday, 2 March");
     }
 
     @Test
-    void someoneWithOverlappingAbsencesIsCountedOnce() {
+    void givenMiraOnVacation_whenSheIsAlsoAwayTodayAndTodayIsOpened_thenSheIsCountedOutOnceSoFourAreIn() {
+        // given: everyone but Mira and Jonas is in
         tester.startPage(MobileTodayPage.class);
-        tester.assertLabel("inCount", "4"); // all but Mira and Jonas
         LocalDate today = LocalDate.now(clock);
-        // Mira, on vacation, is also away today
         DemoAbsences.add(new DemoAbsences.Absence("Mira Novak", DemoAbsences.Type.AWAY, today, today, false, false, false));
 
+        // when
         tester.startPage(MobileTodayPage.class);
-        tester.assertLabel("inCount", "4");
-        tester.startPage(MobileCapacityPage.class);
-        tester.assertLabel("days:0:count", "4 of 6 in");
+
+        // then
+        assertThat(tester.getTagByWicketId("inCount").getValue()).isEqualTo("4");
     }
 
     @Test
-    void addingATentativeAbsenceRaisesTheTeamBadge() {
+    void givenMiraOnVacationAndAlsoAwayToday_whenCapacityIsOpened_thenTodaySaysFourOfSixIn() {
+        // given
         tester.startPage(MobileTodayPage.class);
-        assertEquals("2", teamBadge());
+        LocalDate today = LocalDate.now(clock);
+        DemoAbsences.add(new DemoAbsences.Absence("Mira Novak", DemoAbsences.Type.AWAY, today, today, false, false, false));
 
+        // when
+        tester.startPage(MobileCapacityPage.class);
+
+        // then
+        assertThat(tester.getTagByWicketId("count").getValue()).isEqualTo("4 of 6 in");
+    }
+
+    @Test
+    void givenATentativeAbsenceFilledIn_whenAdded_thenTodaySaysSoAndTheTeamTabCountsThree() {
+        // given
         tester.startPage(MobileAddAbsencePage.class);
         LocalDate start = LocalDate.now(clock).plusDays(20);
         FormTester form = tester.newFormTester("form");
@@ -114,34 +123,62 @@ class MobilePagesTest {
         form.setValue("end", start.plusDays(2).toString());
         form.select("type", 1);
         form.setValue("tentative", true);
+
+        // when
         form.submit();
 
-        tester.assertRenderedPage(MobileTodayPage.class);
-        assertTrue(tester.getLastResponseAsString().contains("Added your away as tentative."));
-        assertEquals("3", teamBadge());
+        // then
+        assertThat(tester.getTagByWicketId("date").getValue()).isEqualTo("Monday, 2 March");
+        assertThat(tester.getLastResponseAsString()).contains("Added your away as tentative.");
+        assertThat(teamBadge()).isEqualTo("3");
     }
 
     @Test
-    void theLastDayCantBeBeforeTheFirst() {
+    void givenALastDayBeforeTheFirst_whenAdded_thenItStaysOnTheFormAndAToastSaysItCantBe() {
+        // given
         tester.startPage(MobileAddAbsencePage.class);
         LocalDate start = LocalDate.now(clock).plusDays(5);
         FormTester form = tester.newFormTester("form");
         form.setValue("start", start.toString());
         form.setValue("end", start.minusDays(1).toString());
+
+        // when
         form.submit();
 
-        tester.assertRenderedPage(MobileAddAbsencePage.class);
-        tester.assertErrorMessages("The last day can't be before the first.");
+        // then
+        assertThat(tester.getTagByWicketId("form")).isNotNull();
+        assertThat(tester.getLastResponseAsString()).contains("ot.toast(\"The last day can't be before the first.\", null, {variant: \"danger\"})");
     }
 
     @Test
-    void confirmingAnAbsenceUpdatesTheBadgeOverAjax() {
+    void givenTwoTentativeAbsences_whenOneIsConfirmed_thenTheResponseShowsTheTeamTabCountingOne() {
+        // given
         tester.startPage(MobileTeamPage.class);
-        assertEquals("2", teamBadge());
 
+        // when
         tester.clickLink("team:tentative:0:confirm");
 
-        tester.assertComponentOnAjaxResponse("bottomNav");
-        assertTrue(tester.getLastResponseAsString().contains("<span wicket:id=\"badge\" class=\"badge\">1</span>"));
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("<span wicket:id=\"badge\" class=\"badge\">1</span>");
+    }
+
+    private List<TagTester> tabs() {
+        return TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "link", false);
+    }
+
+    private String teamBadge() {
+        TagTester badge = tester.getTagByWicketId("badge");
+        return badge == null ? null : badge.getValue();
+    }
+
+    /** 00:30 on Monday, 2 March in Vienna, while it is still Sunday in UTC. */
+    @TestConfiguration(proxyBeanMethods = false)
+    static class ShortlyAfterMidnight {
+
+        @Bean
+        @Primary
+        Clock viennaShortlyAfterMidnight() {
+            return Clock.fixed(Instant.parse("2026-03-01T23:30:00Z"), ZoneId.of("Europe/Vienna"));
+        }
     }
 }

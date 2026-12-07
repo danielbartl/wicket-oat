@@ -2347,6 +2347,21 @@ ot-taginput .badge > button:focus-visible {
 }
 
 /*
+ * A tinted badge's and alert's background in a dark theme: Oat's 30% and 20% of the variant's
+ * color, unless the theme sets --oat-status-tint. Themes with dark cards that aren't near-black
+ * set less, as the tinted text can't meet 4.5:1 on Oat's stronger tints there.
+ */
+.badge:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
+    background-color: light-dark(color-mix(in srgb, var(--_variant-color) 10%, transparent),
+            color-mix(in srgb, var(--_variant-color) var(--oat-status-tint, 30%), transparent));
+}
+
+[role="alert"]:is([data-variant="error"], [data-variant="danger"], [data-variant="success"], [data-variant="warning"]) {
+    background-color: light-dark(color-mix(in srgb, var(--_variant-color) 8%, transparent),
+            color-mix(in srgb, var(--_variant-color) var(--oat-status-tint, 20%), transparent));
+}
+
+/*
  * Printing: the page alone, over as many sheets as it needs. The app shell (top bar,
  * sidebar, skip link, bottom tab bar) and what floats over the page (toasts, the cookie
  * banner, a context menu) stay off the paper, and so does anything with the

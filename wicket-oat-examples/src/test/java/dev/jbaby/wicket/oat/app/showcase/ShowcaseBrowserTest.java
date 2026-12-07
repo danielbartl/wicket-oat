@@ -138,6 +138,7 @@ class ShowcaseBrowserTest {
             });
             page.onPageError(errors::add);
             page.navigate(url("theme=" + theme));
+            finishAnimations(page);
 
             List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
             assertThat(describe(violations)).as("axe-core's WCAG violations in " + theme).isEmpty();
@@ -277,6 +278,15 @@ class ShowcaseBrowserTest {
             List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
             assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
         }
+    }
+
+    // Waits for the animations that end, such as Oat's fade-in of a tab panel, so contrast
+    // is read at full opacity; a spinner's never does
+    private static void finishAnimations(Page page) {
+        page.evaluate("""
+                () => Promise.all(document.getAnimations()
+                        .filter(animation => animation.effect?.getComputedTiming().endTime !== Infinity)
+                        .map(animation => animation.finished.catch(() => null)))""");
     }
 
     private String url(String query) {

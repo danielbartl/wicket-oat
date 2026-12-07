@@ -155,6 +155,8 @@ public class OatMultiSelectField<T> extends OatCustomField<List<T>> {
                 protected void onComponentTag(ComponentTag tag) {
                     tag.put("type", "text");
                     super.onComponentTag(tag);
+                    // Wicket's combobox only gets aria-expanded once its list has been shown
+                    tag.put("aria-expanded", "false");
                 }
             };
             search.setOutputMarkupId(true);

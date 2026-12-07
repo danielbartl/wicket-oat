@@ -392,6 +392,7 @@ class TierCComponentsTest {
         tester.startComponentInPage(form, Markup.of("<form wicket:id='form'><div wicket:id='members'></div></form>"));
         assertThat(tags("class", "oat-chip")).hasSize(1);
         assertThat(html()).contains("aria-label=\"Remove Jordan Lee\"").contains("aria-label=\"Members\"");
+        assertThat(tester.getTagByWicketId("search").getAttribute("aria-expanded")).isEqualTo("false");
 
         FormComponent<?> search = (FormComponent<?>) members.get("input:search");
         tester.getRequest().getPostParameters().setParameterValue(search.getInputName(), "Sam Rivera");

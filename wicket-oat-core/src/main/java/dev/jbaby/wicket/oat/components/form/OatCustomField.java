@@ -21,7 +21,8 @@ import java.util.Objects;
  * inputs), a hint and the input's validation errors inline, takes its label from the
  * {@code .properties} files and its model from a {@code CompoundPropertyModel} when they
  * are left out, and marks required fields. Every form component inside the input also
- * gets {@code aria-describedby} pointing at the hint or error and {@code aria-invalid},
+ * gets {@code aria-describedby} pointing at the hint or error, {@code aria-invalid} and,
+ * when the field is required, {@code aria-required},
  * so your inputs are as accessible as Oat's own; give each its own {@code aria-label}.
  *
  * @param <T> the model object type
@@ -76,6 +77,7 @@ public class OatCustomField<T> extends BaseOatField<T, FormComponent<T>, OatCust
             inner.add(AttributeModifier.replace("aria-describedby", (IModel<String>) this::getFeedbackMarkupId));
             inner.add(AttributeModifier.replace("aria-invalid", (IModel<String>) () ->
                     field.hasErrorMessage() || ((FormComponent<?>) inner).hasErrorMessage() ? "true" : "false"));
+            inner.add(AttributeModifier.replace("aria-required", (IModel<String>) () -> field.isRequired() ? "true" : null));
         });
     }
 }

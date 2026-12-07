@@ -20,6 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.apache.wicket.protocol.http.WebApplication;
@@ -251,6 +252,22 @@ class ShowcaseBrowserTest {
 
             List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
             assertThat(describe(violations)).as("axe-core's WCAG violations with toasts in " + theme).isEmpty();
+        }
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @CsvSource({"light, autocomplete, Customer", "dark, autocomplete, Customer", "light, multi-select, Notify", "dark, multi-select, Notify"})
+    void anOpenSuggestionListPassesTheChecks(String theme, String scenario, String field) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+            Locator input = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(field));
+            assertThat(input.getAttribute("aria-expanded")).isEqualTo("false");
+            input.pressSequentially("r");
+            page.getByRole(AriaRole.LISTBOX).waitFor();
+            assertThat(input.getAttribute("aria-expanded")).isEqualTo("true");
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
         }
     }
 

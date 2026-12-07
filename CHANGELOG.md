@@ -43,6 +43,18 @@
   keep the list now.
 - Fix: small buttons are at least 24 pixels wide and high, WCAG 2.2's minimum for a
   target (2.5.8); a paging navigator's "‹" was 22 pixels wide.
+- Fix: the "×" that removes a tag of an `OatTagInput` showed no focus ring when tabbed
+  to; Oat only fades it in. It gets the focus ring of the other controls.
+- Fix: the text box of `OatAutoCompleteField` and `OatMultiSelectField`, a combobox,
+  had no `aria-expanded` until its suggestion list had first opened, so screen readers
+  weren't told it was closed. It starts as `aria-expanded="false"`.
+- Fix: `OatDateRangeField` also put `aria-required`, `aria-invalid` and
+  `aria-describedby` on the `<div>` around its two date inputs, where they don't apply;
+  only the inputs have them now, as for any field whose input is made of several. An
+  `OatCustomField` that is required marks the inputs inside it `aria-required`.
+- Fix: the text of a field's prefix or suffix (`setPrefix("https://")`, an
+  `OatMoneyField`'s currency) had 4.4:1 contrast in the light theme, under WCAG AA's
+  4.5:1. It is pulled a quarter of the way towards the text color, as for tinted badges.
 - Fix: a page in a dark theme printed its light text pale on white paper, as browsers
   leave out backgrounds when printing, and the cookie banner and skip link printed
   over the content of every sheet. The dark themes now print in Oat's light palette.

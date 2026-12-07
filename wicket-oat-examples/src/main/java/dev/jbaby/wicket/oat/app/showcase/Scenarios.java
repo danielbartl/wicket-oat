@@ -20,6 +20,7 @@ public final class Scenarios {
             new Group("General", GeneralScenarios.all()),
             new Group("Navigation", NavigationScenarios.all()),
             new Group("Overlays", OverlaysScenarios.all()),
+            new Group("Forms", FormsScenarios.all()),
             new Group("Feedback", FeedbackScenarios.all()));
 
     // For buttons and menu entries whose action doesn't matter here

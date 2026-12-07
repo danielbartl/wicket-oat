@@ -302,6 +302,15 @@ fieldset.group:has(> [aria-invalid="true"]) > :is(label, legend) {
     border-color: var(--danger);
 }
 
+/*
+ * An addon's text, e.g. "€" or "https://": Oat draws it in --muted-foreground on --muted,
+ * 4.4:1 in the light theme, under WCAG AA's 4.5:1. Pulled a quarter of the way towards
+ * the theme's foreground, as for tinted badges.
+ */
+fieldset.group > :is(label, legend) {
+    color: color-mix(in oklab, var(--muted-foreground), var(--foreground) 25%);
+}
+
 /* OatFieldset's optional description, right under its legend (a full row of a grid) */
 .oat-fieldset-description {
     grid-column: 1 / -1;
@@ -1832,6 +1841,15 @@ a.oat-tree-label[aria-current] {
 
 .oat-chips:not(:has(> li)) {
     display: none;
+}
+
+/*
+ * OatTagInput: Oat shows a tag's "×" when it has the keyboard focus, but its all: unset
+ * leaves the button without a focus ring
+ */
+ot-taginput .badge > button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
 }
 
 /* Not Oat's .badge, which hides buttons inside it and caps its width */

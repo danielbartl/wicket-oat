@@ -347,6 +347,8 @@ class TierAComponentsTest {
         String feedbackId = tester.getTagByWicketId("feedback").getAttribute("id");
         assertThat(tester.getTagByWicketId("width").getAttribute("aria-describedby")).isEqualTo(feedbackId);
         assertThat(tester.getTagByWicketId("height").getAttribute("aria-invalid")).isEqualTo("false");
+        assertThat(tester.getTagByWicketId("width").getAttribute("aria-required")).isEqualTo("true");
+        assertThat(tester.getTagByWicketId("input").getAttribute("aria-required")).as("the inputs' wrapper").isNull();
 
         FormTester formTester = tester.newFormTester("form");
         formTester.setValue("size:input:width", "3");

@@ -126,6 +126,21 @@ class OatDataTableTest {
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("\"placeholder\"");
     }
 
+    @Test
+    void givenMoreRowsThanFitOnAPage_whenRendered_thenItHasAnAjaxNavigatorMarkingTheCurrentPage() {
+        // given
+        OatDataTable<String, String> table = new OatDataTable<>("table",
+                List.of(new PropertyColumn<>(Model.of("Value"), "toString")), new OatPagingNavigatorTest.RowsProvider(25), 10);
+
+        // when
+        tester.startComponentInPage(table);
+
+        // then
+        TagTester next = TagTester.createTagByAttribute(tester.getLastResponseAsString(), "wicket:id", "next");
+        assertThat(tester.getLastResponseAsString()).contains("aria-label=\"Pagination\"").contains("aria-current=\"page\"");
+        assertThat(tester.getLastResponse().getDocument()).contains("\"c\":\"" + next.getAttribute("id") + "\"");
+    }
+
     private List<String> textsOf(String tagName) {
         return TagTester.createTags(tester.getLastResponseAsString(), tag -> tag.getName().equals(tagName), false).stream()
                 .map(tag -> tag.getValue().replaceAll("<[^>]+>", "").strip())

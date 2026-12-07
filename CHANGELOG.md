@@ -60,11 +60,31 @@
   highlight lies under its tint. Its text is pulled further towards the text color there.
 - Fix: the Midnight theme drew white text on its light red and green, 2.4:1 and 2.1:1:
   a danger button, for one. The text on them is dark now.
+- Fix: every built-in theme meets WCAG AA's 4.5:1 contrast now, as the examples app's
+  browser checks show for each. Fourteen themes didn't: Catppuccin Latte and Mocha, Clay,
+  Daisy, Everforest, Halloween, Material, Nord, Rose Pine Dawn, Royal, Tokyo Night,
+  Ultraviolet, Wireframe and Xmas. Their colors keep their hue and change in lightness
+  only. The changes you'll see:
+  - Daisy, Royal, Ultraviolet and Xmas get a light primary color with dark text, as
+    their primary is also the color of links and of avatars' initials. Xmas's red
+    becomes a light coral there, and Wireframe's light grey a mid grey with white text.
+    Clay's and Rose Pine Dawn's primaries are darker.
+  - Catppuccin Latte's cards are Catppuccin's lighter mantle, rather than surface 0.
+  - Halloween's and Ultraviolet's bright accent (a hovered menu item's or selected
+    row's background) and Xmas's gold one are dark tints of the same hue, as they carry
+    the theme's light text.
+  - Secondary text, muted surfaces (`--muted`) and the success, warning and danger
+    colors are adjusted where needed, per theme.
+  - In dark themes whose cards aren't near-black, tinted badges and alerts take a
+    lighter tint of their color, set by the theme's new `--oat-status-tint` (Oat's
+    default is 30% for badges and 20% for alerts). A theme of your own can set it too.
 - Fix: an `OatColumnChart` whose highest column stood next to its last, with similar
   values, drew their two value labels over each other in a narrow chart. The highest's
   label goes a line above the last's then. And a highest value on the axis's top tick had
   its label drawn on its own column; the axis goes a step higher when the labels need
   the room.
+- Fix: the showcase page of the examples app couldn't be stored, as a table's rows were
+  a sublist of an immutable list, which isn't serializable.
 - Fix: a page in a dark theme printed its light text pale on white paper, as browsers
   leave out backgrounds when printing, and the cookie banner and skip link printed
   over the content of every sheet. The dark themes now print in Oat's light palette.

@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -60,6 +62,17 @@ class ShowcasePreviewsTest {
             List<String> ids = ID.matcher(filled).results().map(id -> id.group(1)).toList();
             assertThat(ids).as("ids on the website's page").doesNotHaveDuplicates();
             Files.writeString(index, filled);
+        }
+    }
+
+    @Test
+    void theShowcasePageSerializes() throws IOException {
+        // Wicket keeps the page by serializing it; one field that can't be leaves it unstored
+        WicketTester tester = new WicketTester(wicketApp);
+        tester.startPage(ShowcasePage.class, new PageParameters());
+
+        try (ObjectOutputStream out = new ObjectOutputStream(OutputStream.nullOutputStream())) {
+            out.writeObject(tester.getLastRenderedPage());
         }
     }
 

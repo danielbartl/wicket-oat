@@ -398,7 +398,7 @@ final class DataDisplayScenarios {
         private final SerializableFunction<String, Comparator<T>> order;
 
         ListProvider(List<T> rows, SerializableFunction<String, Comparator<T>> order, String sort) {
-            this.rows = rows;
+            this.rows = List.copyOf(rows); // a serializable copy: a sublist is not
             this.order = order;
             setSort(sort, SortOrder.ASCENDING);
         }

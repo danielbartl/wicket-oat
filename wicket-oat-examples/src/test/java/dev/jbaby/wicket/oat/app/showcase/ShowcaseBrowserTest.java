@@ -31,7 +31,6 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -51,11 +50,6 @@ class ShowcaseBrowserTest {
 
     // WCAG 2.2 A and AA, as axe-core tags its rules
     private static final List<String> WCAG = List.of("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa");
-
-    // Themes whose palettes don't reach WCAG AA's contrast yet: their color-contrast
-    // violations are printed rather than failed, until their colors are fixed
-    private static final Set<String> CONTRAST_TO_FIX = Set.of("catppuccin-latte", "catppuccin-mocha", "clay", "daisy",
-            "everforest", "halloween", "material", "nord", "rose-pine-dawn", "royal", "tokyo-night", "ultraviolet", "wireframe", "xmas");
 
     // Stops transitions, so a control's focus style is read when it's complete
     private static final String NO_TRANSITIONS = "*, *::before, *::after { transition: none !important; animation: none !important; }";
@@ -146,13 +140,6 @@ class ShowcaseBrowserTest {
             page.navigate(url("theme=" + theme));
 
             List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            if (CONTRAST_TO_FIX.contains(theme)) {
-                List<Rule> contrast = violations.stream().filter(rule -> rule.getId().equals("color-contrast")).toList();
-                assertThat(contrast).as(theme + " meets the contrast now: take it out of CONTRAST_TO_FIX").isNotEmpty();
-                describe(contrast).forEach(violation -> System.out.println("To fix in " + theme + ": " + violation));
-                violations = violations.stream().filter(rule -> !contrast.contains(rule)).toList();
-            }
-
             assertThat(describe(violations)).as("axe-core's WCAG violations in " + theme).isEmpty();
             assertThat(errors).as("console errors in " + theme).isEmpty();
         }

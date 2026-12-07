@@ -1246,6 +1246,11 @@ rule (`themes.css` has the full palette to copy). To keep the choice somewhere e
 the session, or in a user profile - pass an `OatThemeStore` to
 `setThemeStore(...)` (`SessionThemeStore` is built in).
 
+The built-in themes meet WCAG AA's 4.5:1 contrast. For a dark theme of your own whose cards
+aren't near-black, the success, warning and danger badges and alerts may need a lighter
+tint of their color behind their text: set it with `--oat-status-tint: 15%;` (Oat's default
+is 30% for badges and 20% for alerts).
+
 Without `OatAppLayout`, e.g. in a base page of your own, put an `OatHtml` on the
 `<html>` tag. It sets the theme, the density and the page's language, as the
 layouts do:

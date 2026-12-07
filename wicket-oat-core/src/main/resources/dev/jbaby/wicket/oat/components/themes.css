@@ -97,12 +97,17 @@
     --primary-foreground: #2e3440;
     --secondary: #434c5e;
     --secondary-foreground: #e5e9f0;
-    --muted: #4c566a;
+    --muted: #3e485b;
     --muted-foreground: #d8dee9;
     --faint: #3b4252;
     --border: #434c5e;
     --input: #434c5e;
     --ring: #88c0d0;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #fea39d;
+    --success: #7ace7d;
+    --warning: #faa93c;
+    --oat-status-tint: 12%;
 }
 
 /** Everforest Theme **/
@@ -116,12 +121,15 @@
     --primary-foreground: #272e33;
     --secondary: #374145;
     --secondary-foreground: #d3c6aa;
-    --muted: #414b50;
-    --muted-foreground: #859289;
+    --muted: #363f44;
+    --muted-foreground: #97a49b;
     --faint: #2e383c;
     --border: #414b50;
     --input: #414b50;
     --ring: #a7c080;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #fc8882;
+    --oat-status-tint: 12%;
 }
 
 /** Tokyo Night Theme **/
@@ -135,12 +143,14 @@
     --primary-foreground: #1a1b26;
     --secondary: #292e42;
     --secondary-foreground: #c0caf5;
-    --muted: #414868;
-    --muted-foreground: #565f89;
+    --muted: #292f4d;
+    --muted-foreground: #858fbc;
     --faint: #24283b;
     --border: #292e42;
     --input: #292e42;
     --ring: #7aa2f7;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --oat-status-tint: 15%;
 }
 
 /** Rose Pine Dawn Theme (Light) **/
@@ -150,16 +160,20 @@
     --foreground: #575279;
     --card: #fffaf3;
     --card-foreground: #575279;
-    --primary: #907aa9;
+    --primary: #755f8c;
     --primary-foreground: #faf4ed;
     --secondary: #f2e9e1;
     --secondary-foreground: #575279;
-    --muted: #cecacd;
-    --muted-foreground: #797593;
+    --muted: #ede9ec;
+    --muted-foreground: #696582;
     --faint: #f2e9e1;
     --border: #dfdad9;
     --input: #dfdad9;
     --ring: #907aa9;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #ca2427;
+    --success: #007b30;
+    --warning: #a15803;
 }
 
 /** Royal Theme **/
@@ -169,16 +183,19 @@
     --foreground: #e0e7ff;
     --card: #312e81;
     --card-foreground: #e0e7ff;
-    --primary: #6366f1;
-    --primary-foreground: #ffffff;
+    --primary: #929efd;
+    --primary-foreground: #1e1b4b;
     --secondary: #3730a3;
     --secondary-foreground: #e0e7ff;
-    --muted: #4338ca;
+    --muted: #3214ad;
     --muted-foreground: #a5b4fc;
     --faint: #312e81;
     --border: #4338ca;
     --input: #4338ca;
     --ring: #818cf8;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #f7837d;
+    --oat-status-tint: 12%;
 }
 
 /** Clay Theme **/
@@ -188,12 +205,12 @@
     --foreground: #4a4a4a;
     --card: #ffffff;
     --card-foreground: #4a4a4a;
-    --primary: #d2b48c;
+    --primary: #856a44;
     --primary-foreground: #ffffff;
     --secondary: #f5f5f5;
     --secondary-foreground: #4a4a4a;
-    --muted: #e5e5e5;
-    --muted-foreground: #8c8c8c;
+    --muted: #f5f5f5;
+    --muted-foreground: #6f6f6f;
     --faint: #f5f5f5;
     --border: #dcdcdc;
     --input: #dcdcdc;
@@ -207,16 +224,19 @@
     --foreground: #cdd6f4;
     --card: #313244;
     --card-foreground: #cdd6f4;
-    --primary: #cba6f7;
+    --primary: #cea9fa;
     --primary-foreground: #1e1e2e;
     --secondary: #74c7ec;
-    --secondary-foreground: #cdd6f4;
-    --muted: #6c7086;
-    --muted-foreground: #a6adc8;
+    --secondary-foreground: #1e1e2e;
+    --muted: #43475b;
+    --muted-foreground: #b1b8d4;
     --faint: #45475a;
     --border: #585b70;
     --input: #585b70;
     --ring: #cba6f7;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #ff9f99;
+    --oat-status-tint: 15%;
 }
 
 /** Catppuccin Latte Theme **/
@@ -224,18 +244,22 @@
     color-scheme: light;
     --background: #eff1f5;
     --foreground: #4c4f69;
-    --card: #ccd0da;
+    --card: #e6e9ef;
     --card-foreground: #4c4f69;
-    --primary: #8839ef;
+    --primary: #802de5;
     --primary-foreground: #eff1f5;
-    --secondary: #209fb5;
+    --secondary: #63d4ea;
     --secondary-foreground: #4c4f69;
-    --muted: #9ca0b0;
-    --muted-foreground: #7c7f93;
-    --faint: #bcc0cc;
+    --muted: #dce0ea;
+    --muted-foreground: #5e6174;
+    --faint: #dce0e8;
     --border: #acb0be;
     --input: #acb0be;
     --ring: #8839ef;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #c0151e;
+    --success: #04722d;
+    --warning: #955205;
 }
 
 /** Material Design Theme **/
@@ -250,11 +274,13 @@
     --secondary: #03dac6;
     --secondary-foreground: #000000;
     --muted: #f5f5f5;
-    --muted-foreground: #757575;
+    --muted-foreground: #6b6b6b;
     --faint: #eeeeee;
     --border: #e0e0e0;
     --input: #e0e0e0;
     --ring: #bb86fc;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #cc2629;
 }
 
 /** Daisy UI Dark Theme **/
@@ -264,16 +290,19 @@
     --foreground: #a6adbb;
     --card: #2a323c;
     --card-foreground: #a6adbb;
-    --primary: #661ae6;
-    --primary-foreground: #ffffff;
-    --secondary: #d926aa;
+    --primary: #9d8bfc;
+    --primary-foreground: #1d232a;
+    --secondary: #d31da5;
     --secondary-foreground: #ffffff;
     --muted: #191d24;
-    --muted-foreground: #717d91;
+    --muted-foreground: #8f9bb0;
     --faint: #15191e;
     --border: #38414e;
     --input: #191d24;
     --ring: #661ae6;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #fe8983;
+    --oat-status-tint: 12%;
 }
 
 /** Ultraviolet OKLCH Theme **/
@@ -283,17 +312,19 @@
     --foreground: oklch(74% 0.16 232.661);
     --card: oklch(23.26% 0.014 253.1);
     --card-foreground: oklch(74% 0.16 232.661);
-    --primary: oklch(58% 0.233 277.117);
-    --primary-foreground: #ffffff;
-    --secondary: oklch(65% 0.241 354.308);
+    --primary: oklch(64.8% 0.188 277.1);
+    --primary-foreground: var(--background);
+    --secondary: oklch(59.3% 0.241 354.3);
     --secondary-foreground: #ffffff;
-    --accent: oklch(77% 0.152 181.912);
+    --accent: oklch(24.8% 0.044 182.5);
     --muted: oklch(21.15% 0.012 254.09);
     --muted-foreground: oklch(74% 0.16 232.661);
     --faint: oklch(14% 0.005 285.823);
     --border: oklch(21.15% 0.012 254.09);
     --input: oklch(21.15% 0.012 254.09);
     --ring: oklch(58% 0.233 277.117);
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --oat-status-tint: 15%;
 }
 
 /** Halloween OKLCH Theme **/
@@ -307,13 +338,17 @@
     --primary-foreground: #000000;
     --secondary: oklch(45.98% 0.248 305.03);
     --secondary-foreground: #ffffff;
-    --accent: oklch(64.8% 0.223 136.073);
+    --accent: oklch(38.1% 0.111 136.3);
     --muted: oklch(24.371% 0.046 65.681);
     --muted-foreground: oklch(77.48% 0.204 60.62);
     --faint: oklch(0% 0 0);
     --border: oklch(24.371% 0.046 65.681);
     --input: oklch(24.371% 0.046 65.681);
     --ring: oklch(77.48% 0.204 60.62);
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: oklch(78.0% 0.126 23.9);
+    --success: oklch(77.8% 0.140 144.8);
+    --oat-status-tint: 12%;
 }
 
 /** Wireframe OKLCH Theme **/
@@ -323,12 +358,12 @@
     --foreground: #000000;
     --card: oklch(97% 0 0);
     --card-foreground: #000000;
-    --primary: oklch(87% 0 0);
-    --primary-foreground: #000000;
+    --primary: oklch(54.2% 0 0);
+    --primary-foreground: oklch(100% 0 0);
     --secondary: oklch(87% 0 0);
     --secondary-foreground: #000000;
     --accent: oklch(87% 0 0);
-    --muted: oklch(94% 0 0);
+    --muted: oklch(97.3% 0 0);
     --muted-foreground: #666666;
     --faint: oklch(97% 0 0);
     --border: #000000;
@@ -343,17 +378,22 @@
     --foreground: #fef2f2;
     --card: #065f46;
     --card-foreground: #fef2f2;
-    --primary: #dc2626;
-    --primary-foreground: #ffffff;
+    --primary: #feb8af;
+    --primary-foreground: #064e3b;
     --secondary: #166534;
     --secondary-foreground: #ffffff;
-    --accent: #fcd34d;
+    --accent: #655104;
     --muted: #065f46;
     --muted-foreground: #a7f3d0;
     --faint: #042f2e;
     --border: #059669;
     --input: #059669;
     --ring: #dc2626;
+    /* WCAG AA's 4.5:1 on this theme's colors: Oat's status colors, or how strongly they tint */
+    --danger: #ffc7c2;
+    --success: #99ee9b;
+    --warning: #fecc92;
+    --oat-status-tint: 12%;
 }
 
 /**

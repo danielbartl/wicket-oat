@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.8.0 (unreleased)
+
 ## 0.7.0 (2026-12-07)
 
 A release about accessibility, checked in a real browser now. Every built-in theme meets

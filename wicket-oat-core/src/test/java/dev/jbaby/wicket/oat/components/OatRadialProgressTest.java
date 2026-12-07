@@ -12,85 +12,136 @@ import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** OatRadialProgress: progress as a ring that fills up, with its percentage in the middle. */
 class OatRadialProgressTest {
 
-    private WicketTester tester;
+    private final WicketTester tester = new WicketTester();
 
     @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
+    void inEnglish() {
         tester.getSession().setLocale(Locale.ENGLISH);
     }
 
-    private void start(OatRadialProgress progress) {
-        tester.startComponentInPage(progress, Markup.of("<div wicket:id='progress' aria-label='Storage used'></div>"));
+    @Test
+    void givenSeventyTwoPercent_whenRendered_thenItIsANamedProgressBarAt72Percent() {
+        // given
+        OatRadialProgress storage = new OatRadialProgress("progress", 72);
+
+        // when
+        start(storage);
+
+        // then
+        TagTester progress = tester.getTagByWicketId("progress");
+        assertThat(progress.getAttribute("class")).isEqualTo("oat-radial-progress");
+        assertThat(progress.getAttribute("role")).isEqualTo("progressbar");
+        assertThat(progress.getAttribute("aria-label")).isEqualTo("Storage used");
+        assertThat(progress.getAttribute("aria-valuemin")).isEqualTo("0");
+        assertThat(progress.getAttribute("aria-valuemax")).isEqualTo("100");
+        assertThat(progress.getAttribute("aria-valuenow")).isEqualTo("72");
+        assertThat(progress.getAttribute("aria-valuetext")).isEqualTo("72%");
+        assertThat(progress.getAttribute("id")).isNotBlank();
     }
 
     @Test
-    void aPercentageFillsThatShareOfTheRing() {
-        start(new OatRadialProgress("progress", 72));
+    void givenSeventyTwoPercent_whenRendered_thenThatShareOfTheRingIsFilledAndThePercentageShows() {
+        // given
+        OatRadialProgress storage = new OatRadialProgress("progress", 72);
 
-        TagTester tag = tester.getTagByWicketId("progress");
-        assertThat(tag.getAttribute("class")).isEqualTo("oat-radial-progress");
-        assertThat(tag.getAttribute("role")).isEqualTo("progressbar");
-        assertThat(tag.getAttribute("aria-label")).isEqualTo("Storage used");
-        assertThat(tag.getAttribute("aria-valuemin")).isEqualTo("0");
-        assertThat(tag.getAttribute("aria-valuemax")).isEqualTo("100");
-        assertThat(tag.getAttribute("aria-valuenow")).isEqualTo("72");
-        assertThat(tag.getAttribute("aria-valuetext")).isEqualTo("72%");
-        assertThat(tag.getAttribute("id")).isNotBlank();
+        // when
+        start(storage);
+
+        // then
         assertThat(tester.getTagByWicketId("bar").getAttribute("stroke-dasharray")).isEqualTo("72 100");
         assertThat(tester.getTagByWicketId("text").getValue()).isEqualTo("72%");
     }
 
     @Test
-    void aValueOfAMaximumShowsItsShare() {
-        start(new OatRadialProgress("progress", Model.of(3), Model.of(8)));
+    void givenThreeOfEight_whenRendered_thenItsShareIsFilledAndThePercentageRoundedDownSoItSays100OnlyOnceDone() {
+        // given
+        OatRadialProgress steps = new OatRadialProgress("progress", Model.of(3), Model.of(8));
 
-        TagTester tag = tester.getTagByWicketId("progress");
-        assertThat(tag.getAttribute("aria-valuenow")).isEqualTo("3");
-        assertThat(tag.getAttribute("aria-valuemax")).isEqualTo("8");
+        // when
+        start(steps);
+
+        // then
+        TagTester progress = tester.getTagByWicketId("progress");
+        assertThat(progress.getAttribute("aria-valuenow")).isEqualTo("3");
+        assertThat(progress.getAttribute("aria-valuemax")).isEqualTo("8");
         assertThat(tester.getTagByWicketId("bar").getAttribute("stroke-dasharray")).isEqualTo("37.50 100");
-        // Rounded down, so it says 100% only once done
         assertThat(tester.getTagByWicketId("text").getValue()).isEqualTo("37%");
     }
 
     @Test
-    void nothingDoneOrUnknownLeavesTheRingEmpty() {
-        start(new OatRadialProgress("progress", 0));
+    void givenNothingDone_whenRendered_thenTheRingIsEmptyAndSaysZeroPercent() {
+        // given
+        OatRadialProgress storage = new OatRadialProgress("progress", 0);
+
+        // when
+        start(storage);
+
+        // then
         assertThat(tester.getTagByWicketId("bar")).isNull();
         assertThat(tester.getTagByWicketId("text").getValue()).isEqualTo("0%");
+    }
 
-        start(new OatRadialProgress("progress", Model.of()));
-        TagTester tag = tester.getTagByWicketId("progress");
+    @Test
+    void givenAnUnknownValue_whenRendered_thenTheRingIsEmptyWithoutAValue() {
+        // given
+        OatRadialProgress storage = new OatRadialProgress("progress", Model.of());
+
+        // when
+        start(storage);
+
+        // then
+        TagTester progress = tester.getTagByWicketId("progress");
         assertThat(tester.getTagByWicketId("bar")).isNull();
-        assertThat(tag.getAttribute("aria-valuenow")).isNull();
-        assertThat(tag.getAttribute("aria-valuetext")).isNull();
+        assertThat(progress.getAttribute("aria-valuenow")).isNull();
+        assertThat(progress.getAttribute("aria-valuetext")).isNull();
         assertThat(tester.getTagByWicketId("text").getValue()).isEmpty();
     }
 
     @Test
-    void moreThanTheMaximumIsAFullRing() {
-        start(new OatRadialProgress("progress", 130));
+    void givenMoreThanTheMaximum_whenRendered_thenTheRingIsFull() {
+        // given
+        OatRadialProgress storage = new OatRadialProgress("progress", 130);
 
+        // when
+        start(storage);
+
+        // then
         assertThat(tester.getTagByWicketId("bar").getAttribute("stroke-dasharray")).isEqualTo("100 100");
         assertThat(tester.getTagByWicketId("text").getValue()).isEqualTo("100%");
     }
 
     @Test
-    void theTextAndColorCanBeChosen() {
-        Model<OatVariant> variant = Model.of(OatVariant.DEFAULT);
-        OatRadialProgress progress = new OatRadialProgress("progress", Model.of(3), Model.of(5))
+    void givenATextOfItsOwnAndTheDefaultVariant_whenRendered_thenTheTextShowsAndIsReadWithoutAVariant() {
+        // given
+        OatRadialProgress steps = new OatRadialProgress("progress", Model.of(3), Model.of(5))
                 .setText(Model.of("3/5"))
-                .setVariant(variant);
-        start(progress);
+                .setVariant(Model.of(OatVariant.DEFAULT));
 
+        // when
+        start(steps);
+
+        // then
         assertThat(tester.getTagByWicketId("progress").getAttribute("data-variant")).isNull();
         assertThat(tester.getTagByWicketId("progress").getAttribute("aria-valuetext")).isEqualTo("3/5");
         assertThat(tester.getTagByWicketId("text").getValue()).isEqualTo("3/5");
+    }
 
-        variant.setObject(OatVariant.DANGER);
-        start(progress);
+    @Test
+    void givenTheDangerVariant_whenRendered_thenTheRingHasIt() {
+        // given
+        OatRadialProgress steps = new OatRadialProgress("progress", Model.of(3), Model.of(5)).setVariant(Model.of(OatVariant.DANGER));
+
+        // when
+        start(steps);
+
+        // then
         assertThat(tester.getTagByWicketId("progress").getAttribute("data-variant")).isEqualTo("danger");
+    }
+
+    private void start(OatRadialProgress progress) {
+        tester.startComponentInPage(progress, Markup.of("<div wicket:id='progress' aria-label='Storage used'></div>"));
     }
 }

@@ -11,24 +11,48 @@ import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.resource.StringResourceStream;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** OatHtml: the html tag of a base page of your own, given the theme, density and language Oat layouts have. */
 class OatHtmlTest {
 
-    private WicketTester tester;
+    private final WicketTester tester = new WicketTester();
 
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
+    @Test
+    void givenABusinessThemeCompactDensityAndAGermanUser_whenAnOwnBasePageRenders_thenItsHtmlTagHasThem() {
+        // given
+        OatSettings.get(tester.getApplication()).setDefaultTheme(OatTheme.BUSINESS).setDensity(OatDensity.COMPACT);
+        tester.getSession().setLocale(Locale.GERMANY);
+
+        // when
+        tester.startPage(OwnBasePage.class);
+
+        // then
+        TagTester html = TagTester.createTagByName(tester.getLastResponseAsString(), "html");
+        assertThat(html.getAttribute("data-theme")).isEqualTo("business");
+        assertThat(html.getAttribute("data-density")).isEqualTo("compact");
+        assertThat(html.getAttribute("lang")).isEqualTo("de-DE");
+    }
+
+    @Test
+    void givenAComponentInsideTheHtmlTag_whenThePageRenders_thenItRendersAsThoughItWereThePagesOwn() {
+        // given: the html tag is transparent, so the page's components can sit anywhere inside it
+        OwnBasePage page = new OwnBasePage();
+
+        // when
+        tester.startPage(page);
+
+        // then
+        tester.assertLabel("greeting", "Hello");
     }
 
     /** A base page of an app's own, not an Oat layout. */
     public static class OwnBasePage extends WebPage implements IMarkupResourceStreamProvider {
+
         public OwnBasePage() {
             add(new OatHtml("html"));
             add(new Label("greeting", "Hello"));
@@ -38,20 +62,5 @@ class OatHtmlTest {
         public IResourceStream getMarkupResourceStream(MarkupContainer container, Class<?> containerClass) {
             return new StringResourceStream("<html wicket:id='html'><body><p wicket:id='greeting'></p></body></html>");
         }
-    }
-
-    @Test
-    void anOwnBasePageGetsTheThemeDensityAndLanguage() {
-        OatSettings.get(tester.getApplication()).setDefaultTheme(OatTheme.BUSINESS).setDensity(OatDensity.COMPACT);
-        tester.getSession().setLocale(Locale.GERMANY);
-
-        tester.startPage(OwnBasePage.class);
-
-        TagTester html = TagTester.createTagByName(tester.getLastResponseAsString(), "html");
-        assertThat(html.getAttribute("data-theme")).isEqualTo("business");
-        assertThat(html.getAttribute("data-density")).isEqualTo("compact");
-        assertThat(html.getAttribute("lang")).isEqualTo("de-DE");
-        // Transparent: the page's components can sit anywhere inside it
-        tester.assertLabel("greeting", "Hello");
     }
 }

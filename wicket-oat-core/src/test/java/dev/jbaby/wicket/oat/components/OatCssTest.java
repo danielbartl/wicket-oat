@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -22,71 +23,118 @@ class OatCssTest {
             "--(background|foreground|card|primary|secondary|muted|faint|accent|danger|success|warning|border|input|ring)(-foreground)?"
                     + "|--radius-(small|medium|large)|--shadow-[a-z]+");
 
+    private static final String PINNED_LIGHT_AND_DARK = "[data-theme=\"light\"],\n[data-theme=\"dark\"] {";
+
     @Test
-    void pinnedLightAndDarkThemesRedeclareOatsDefaults() throws IOException {
-        String oat = read("oat.min.css");
-        int background = oat.indexOf("--background:");
-        Map<String, String> defaults = declarations(oat.substring(oat.lastIndexOf(":root{", background), oat.indexOf('}', background)));
-
-        String themes = read("themes.css");
-        int pinned = themes.indexOf("[data-theme=\"light\"],\n[data-theme=\"dark\"] {");
-        Map<String, String> redeclared = declarations(themes.substring(pinned, themes.indexOf('}', pinned)));
-
-        Map<String, String> expected = new LinkedHashMap<>();
-        defaults.forEach((token, value) -> {
+    void givenOatsDefaultThemeTokens_whenThePinnedLightAndDarkThemesAreRead_thenTheyRedeclareEachOfThem() throws IOException {
+        // given
+        Map<String, String> oatsTokens = new LinkedHashMap<>();
+        oatsDefaults().forEach((token, value) -> {
             if (THEME_TOKEN.matcher(token).matches()) {
-                expected.put(token, value);
+                oatsTokens.put(token, value);
             }
         });
-        assertThat(expected).as("Oat's theme tokens").containsKeys("--primary", "--radius-medium", "--shadow-large");
-        assertThat(redeclared).as("themes.css, [data-theme=\"light\"], [data-theme=\"dark\"]").isEqualTo(expected);
+
+        // when
+        Map<String, String> redeclared = pinnedLightAndDark();
+
+        // then
+        assertThat(oatsTokens).as("Oat's theme tokens").containsKeys("--primary", "--radius-medium", "--shadow-large");
+        assertThat(redeclared).as("themes.css, [data-theme=\"light\"], [data-theme=\"dark\"]").isEqualTo(oatsTokens);
     }
 
     @Test
-    void everyDarkThemePrintsInOatsLightPalette() throws IOException {
-        String themes = read("themes.css");
-        int print = themes.indexOf("@media print {");
-        assertThat(print).as("themes.css's print rule").isPositive();
-        String rule = themes.substring(print, themes.indexOf('}', print));
+    void givenTheDarkThemes_whenThePrintRuleIsRead_thenItCoversEachOfThem() throws IOException {
+        // given
+        List<String> darkThemes = darkThemes();
 
-        Matcher theme = Pattern.compile("\\n(\\[data-theme=\"[a-z-]+\"\\]) \\{\\s*color-scheme: dark;").matcher(themes);
-        int dark = 0;
-        while (theme.find()) {
-            assertThat(rule).as("the print rule").contains(theme.group(1));
-            dark++;
-        }
-        assertThat(dark).as("dark themes").isGreaterThan(10);
+        // when
+        String printRule = printRule();
 
-        int pinned = themes.indexOf("[data-theme=\"light\"],\n[data-theme=\"dark\"] {");
-        Map<String, String> light = new LinkedHashMap<>();
-        declarations(themes.substring(pinned, themes.indexOf('}', pinned))).forEach((token, value) -> {
+        // then
+        assertThat(darkThemes).as("dark themes").hasSizeGreaterThan(10);
+        assertThat(darkThemes).allSatisfy(theme -> assertThat(printRule).as("the print rule").contains(theme));
+    }
+
+    @Test
+    void givenOatsLightPalette_whenThePrintRuleIsRead_thenItSetsThatPalette() throws IOException {
+        // given
+        Map<String, String> lightPalette = new LinkedHashMap<>();
+        pinnedLightAndDark().forEach((token, value) -> {
             if (!token.startsWith("--radius") && !token.startsWith("--shadow")) {
-                light.put(token, value.replaceFirst("^light-dark\\(([^,]+),.*\\)$", "$1"));
+                lightPalette.put(token, value.replaceFirst("^light-dark\\(([^,]+),.*\\)$", "$1"));
             }
         });
-        assertThat(declarations(rule)).as("the print rule's palette").isEqualTo(light);
+
+        // when
+        String printRule = printRule();
+
+        // then
+        assertThat(declarations(printRule)).as("the print rule's palette").isEqualTo(lightPalette);
     }
 
     @Test
-    void wicketOatCssDeclaresOatsLayerOrderBeforeUsingALayer() throws IOException {
-        Matcher oatOrder = Pattern.compile("@layer ([a-z, ]+);").matcher(read("oat.min.css"));
-        assertThat(oatOrder.find()).isTrue();
+    void givenOatsLayerOrder_whenWicketOatCssIsRead_thenItDeclaresThatOrderBeforeUsingALayer() throws IOException {
+        // given
+        String oatsOrder = firstLayerStatement("oat.min.css", "@layer ([a-z, ]+);");
 
-        Matcher firstLayer = Pattern.compile("@layer ([a-z, ]+)[;{]").matcher(read("wicket-oat.css"));
-        assertThat(firstLayer.find()).isTrue();
-        assertThat(firstLayer.group(0)).endsWith(";");
-        assertThat(firstLayer.group(1).replace(" ", "")).isEqualTo(oatOrder.group(1).replace(" ", ""));
+        // when
+        String firstLayer = firstLayerStatement("wicket-oat.css", "@layer ([a-z, ]+)[;{]");
+
+        // then: a statement, not a block, naming the same layers
+        assertThat(firstLayer).endsWith(";");
+        assertThat(layerNames(firstLayer)).isEqualTo(layerNames(oatsOrder));
     }
 
     /**
-     * wicket-oat.css opens dropdowns without Oat 1.0's zoom, because Oat places a menu
-     * while it is zoomed out (https://github.com/knadh/oat/issues/189). Updating Oat fails
-     * this test as a reminder: if the issue is fixed in the new version, drop that block
-     * from wicket-oat.css; either way, update the version here.
+     * wicket-oat.css opens dropdowns without Oat 1.0's zoom, because Oat places a menu while it is zoomed out
+     * (https://github.com/knadh/oat/issues/189). Updating Oat fails this test as a reminder: if the issue is fixed in
+     * the new version, drop that block from wicket-oat.css; either way, update the version here.
      */
     @Test
-    void dropdownZoomWorkaroundWasCheckedAgainstTheVendoredOat() throws IOException {
-        assertThat(read("oat.min.css")).startsWith("/* Oat UI v1.0.0 ");
+    void givenTheDropdownZoomWorkaround_whenTheVendoredOatIsRead_thenItIsTheVersionTheWorkaroundWasCheckedAgainst() throws IOException {
+        // given: the workaround in wicket-oat.css, checked against Oat 1.0.0
+
+        // when
+        String oat = read("oat.min.css");
+
+        // then
+        assertThat(oat).startsWith("/* Oat UI v1.0.0 ");
+    }
+
+    private static Map<String, String> oatsDefaults() throws IOException {
+        String oat = read("oat.min.css");
+        int background = oat.indexOf("--background:");
+        return declarations(oat.substring(oat.lastIndexOf(":root{", background), oat.indexOf('}', background)));
+    }
+
+    private static Map<String, String> pinnedLightAndDark() throws IOException {
+        String themes = read("themes.css");
+        int pinned = themes.indexOf(PINNED_LIGHT_AND_DARK);
+        return declarations(themes.substring(pinned, themes.indexOf('}', pinned)));
+    }
+
+    /** The selectors of the themes with a dark color scheme, such as [data-theme="dracula"]. */
+    private static List<String> darkThemes() throws IOException {
+        return Pattern.compile("\\n(\\[data-theme=\"[a-z-]+\"\\]) \\{\\s*color-scheme: dark;").matcher(read("themes.css"))
+                .results().map(match -> match.group(1)).toList();
+    }
+
+    private static String printRule() throws IOException {
+        String themes = read("themes.css");
+        int print = themes.indexOf("@media print {");
+        assertThat(print).as("themes.css's print rule").isPositive();
+        return themes.substring(print, themes.indexOf('}', print));
+    }
+
+    private static String firstLayerStatement(String stylesheet, String pattern) throws IOException {
+        Matcher layer = Pattern.compile(pattern).matcher(read(stylesheet));
+        assertThat(layer.find()).as("an @layer in " + stylesheet).isTrue();
+        return layer.group(0);
+    }
+
+    private static String layerNames(String layerStatement) {
+        return layerStatement.replaceAll("^@layer |[;{]$| ", "");
     }
 
     private static Map<String, String> declarations(String block) {

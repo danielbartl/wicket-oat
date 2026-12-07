@@ -86,4 +86,18 @@ class InvoicePageTest {
         TagTester total = TagTester.createTagByAttribute(tester.getLastResponseAsString(), "wicket:id", "total");
         assertThat(total.getValue()).isEqualTo("2.142,00 €");
     }
+
+    @Test
+    void givenTheInvoice_whenOpened_thenItHasAPhoneFieldOfItsOwnWithACountryCode() {
+        // given: a custom field of a country code and a number
+
+        // when
+        tester.startPage(InvoicePage.class);
+
+        // then
+        assertThat(tester.getLastResponseAsString())
+                .contains(">Phone</legend>")
+                .contains("aria-label=\"Country code\"");
+    }
+
 }

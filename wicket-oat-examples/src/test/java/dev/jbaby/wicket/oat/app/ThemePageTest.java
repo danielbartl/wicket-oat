@@ -1,6 +1,7 @@
 package dev.jbaby.wicket.oat.app;
 
 import org.apache.wicket.protocol.http.WebApplication;
+import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -15,21 +16,16 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * The theme page, on a day in June, outside the seasons, so the app's default theme Business applies: buttons to
+ * choose a theme, among them a custom Ocean theme, a card pinned to Light, and the app's compact density beside a
+ * part pinned to the default one.
+ */
 @SpringBootTest
 @Import(ThemePageTest.OutOfSeason.class)
 class ThemePageTest {
-
-    /** A day without a seasonal theme, so the configured default applies. */
-    @TestConfiguration(proxyBeanMethods = false)
-    static class OutOfSeason {
-        @Bean
-        @Primary
-        Clock juneClock() {
-            return Clock.fixed(Instant.parse("2026-06-15T10:00:00Z"), ZoneOffset.UTC);
-        }
-    }
 
     @Autowired
     private WebApplication wicketApp;
@@ -37,58 +33,116 @@ class ThemePageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void setUp() {
+    void aTesterForTheExampleApp() {
         tester = new WicketTester(wicketApp);
     }
 
-    private String htmlTheme() {
-        return org.apache.wicket.util.tester.TagTester
-                .createTagByName(tester.getLastResponseAsString(), "html").getAttribute("data-theme");
+    @Test
+    void givenAUserWithoutAChoice_whenTheThemePageIsOpened_thenItIsInBusinessAndSaysSoInThePageAndTheTopBar() {
+        // given: the default theme, Business
+
+        // when
+        tester.startPage(ThemePage.class);
+
+        // then
+        assertThat(htmlTag().getAttribute("data-theme")).isEqualTo("business");
+        assertThat(tester.getTagByWicketId("currentTheme").getValue()).isEqualTo("Business (business)");
+        assertThat(topBarsTheme()).isEqualTo("💼 Business");
     }
 
     @Test
-    void testThemePageRenders() {
-        tester.startPage(ThemePage.class);
-        tester.assertRenderedPage(ThemePage.class);
+    void givenACardPinnedToLight_whenTheThemePageIsOpened_thenItIsLightInsideTheBusinessPage() {
+        // given: the page's pinned card
 
-        assertEquals("business", htmlTheme());
-        tester.assertLabel("currentTheme", "Business (business)");
-        tester.assertLabel("topNav:topNavExtra:theme:link:theme", "💼 Business");
-        assertEquals("light", tester.getTagByWicketId("pinnedCard").getAttribute("data-theme"));
-        assertEquals("compact", org.apache.wicket.util.tester.TagTester
-                .createTagByName(tester.getLastResponseAsString(), "html").getAttribute("data-density"));
-        assertEquals("default", tester.getTagByWicketId("defaultTable").getAttribute("data-density"));
-        assertEquals("compact", tester.getTagByWicketId("compactTable").getAttribute("data-density"));
+        // when
+        tester.startPage(ThemePage.class);
+
+        // then
+        assertThat(tester.getTagByWicketId("pinnedCard").getAttribute("data-theme")).isEqualTo("light");
     }
 
     @Test
-    void theHeaderShowsTheChosenTheme() {
+    void givenACompactApp_whenTheThemePageIsOpened_thenThePageIsCompactWithOnePartPinnedToTheDefaultDensity() {
+        // given: the app's compact density
+
+        // when
         tester.startPage(ThemePage.class);
 
+        // then
+        assertThat(htmlTag().getAttribute("data-density")).isEqualTo("compact");
+        assertThat(tester.getTagByWicketId("defaultTable").getAttribute("data-density")).isEqualTo("default");
+        assertThat(tester.getTagByWicketId("compactTable").getAttribute("data-density")).isEqualTo("compact");
+    }
+
+    @Test
+    void givenTheThemePage_whenMidnightIsChosen_thenTheTopBarShowsMidnight() {
+        // given
+        tester.startPage(ThemePage.class);
+
+        // when
         tester.clickLink("useMidnight");
-        tester.assertLabel("topNav:topNavExtra:theme:link:theme", "🌌 Midnight");
+
+        // then
+        assertThat(topBarsTheme()).isEqualTo("🌌 Midnight");
     }
 
     @Test
-    void theBusinessThemeCanBeChosen() {
+    void givenTheThemePage_whenBusinessIsChosen_thenThePageIsInBusiness() {
+        // given
         tester.startPage(ThemePage.class);
 
+        // when
         tester.clickLink("useBusiness");
-        assertEquals("business", htmlTheme());
-        tester.assertLabel("currentTheme", "Business (business)");
+
+        // then
+        assertThat(htmlTag().getAttribute("data-theme")).isEqualTo("business");
+        assertThat(tester.getTagByWicketId("currentTheme").getValue()).isEqualTo("Business (business)");
     }
 
     @Test
-    void customThemeCanBeChosenAndReset() {
+    void givenTheThemePage_whenTheCustomOceanThemeIsChosen_thenThePageIsInOceanButThePinnedCardStaysLight() {
+        // given
         tester.startPage(ThemePage.class);
 
+        // when
         tester.clickLink("useOcean");
-        assertEquals("ocean", htmlTheme());
-        tester.assertLabel("currentTheme", "Ocean (ocean)");
-        // The pinned card keeps its theme
-        assertEquals("light", tester.getTagByWicketId("pinnedCard").getAttribute("data-theme"));
 
+        // then
+        assertThat(htmlTag().getAttribute("data-theme")).isEqualTo("ocean");
+        assertThat(tester.getTagByWicketId("currentTheme").getValue()).isEqualTo("Ocean (ocean)");
+        assertThat(tester.getTagByWicketId("pinnedCard").getAttribute("data-theme")).isEqualTo("light");
+    }
+
+    @Test
+    void givenOceanChosen_whenTheDefaultIsChosenAgain_thenThePageIsInBusinessAgain() {
+        // given
+        tester.startPage(ThemePage.class);
+        tester.clickLink("useOcean");
+
+        // when
         tester.clickLink("useDefault");
-        assertEquals("business", htmlTheme());
+
+        // then
+        assertThat(htmlTag().getAttribute("data-theme")).isEqualTo("business");
+    }
+
+    private TagTester htmlTag() {
+        return TagTester.createTagByName(tester.getLastResponseAsString(), "html");
+    }
+
+    /** The theme the top bar's theme menu shows. */
+    private String topBarsTheme() {
+        return tester.getTagByWicketId("theme").getChild("wicket:id", "link").getChild("wicket:id", "theme").getValue();
+    }
+
+    /** A day without a seasonal theme, so the configured default applies. */
+    @TestConfiguration(proxyBeanMethods = false)
+    static class OutOfSeason {
+
+        @Bean
+        @Primary
+        Clock juneClock() {
+            return Clock.fixed(Instant.parse("2026-06-15T10:00:00Z"), ZoneOffset.UTC);
+        }
     }
 }

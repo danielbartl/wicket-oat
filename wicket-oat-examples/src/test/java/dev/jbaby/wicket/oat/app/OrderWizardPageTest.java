@@ -22,15 +22,15 @@ class OrderWizardPageTest {
     private WicketTester tester;
 
     @BeforeEach
-    void theWizardInUsEnglish() {
+    void aTesterForTheExampleAppInUsEnglish() {
         tester = new WicketTester(wicketApp);
         tester.getSession().setLocale(Locale.US);
-        tester.startPage(OrderWizardPage.class);
     }
 
     @Test
     void givenACustomerAndADeliveryWeek_whenNext_thenTheItemsStepAsksForTheQuantity() {
         // given
+        tester.startPage(OrderWizardPage.class);
         customerAndDelivery();
 
         // when
@@ -43,6 +43,7 @@ class OrderWizardPageTest {
     @Test
     void givenThreeItemsAtTwelveFifty_whenNext_thenTheReviewShowsTheCustomersCityTheDeliveryWeekAndTheTotal() {
         // given
+        tester.startPage(OrderWizardPage.class);
         customerAndDelivery();
         tester.executeAjaxEvent("wizard:form:next", "click");
         threeItemsAtTwelveFifty();
@@ -60,6 +61,7 @@ class OrderWizardPageTest {
     @Test
     void givenTheReview_whenFinished_thenTheOrderIsPlacedForTheCustomer() {
         // given
+        tester.startPage(OrderWizardPage.class);
         customerAndDelivery();
         tester.executeAjaxEvent("wizard:form:next", "click");
         threeItemsAtTwelveFifty();
@@ -70,6 +72,18 @@ class OrderWizardPageTest {
 
         // then
         assertThat(tester.getLastResponseAsString()).contains("Order placed for Globex.");
+    }
+
+
+    @Test
+    void givenTheFirstStep_whenTheWizardIsOpened_thenItAsksWhichColleaguesToNotify() {
+        // given: a new order
+
+        // when
+        tester.startPage(OrderWizardPage.class);
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains(">Notify</legend>").contains("aria-label=\"Notify\"");
     }
 
     private void customerAndDelivery() {

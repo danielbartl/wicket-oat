@@ -93,6 +93,20 @@ class CustomerPageTest {
         assertThat(tester.getLastResponseAsString()).contains("Note saved (Call).").contains("hidePopover()");
     }
 
+
+    @Test
+    void givenTheQuickNote_whenOpened_thenItHasAnAssigneeFieldThatSuggestsColleaguesAboveThePopover() {
+        // given: the page
+
+        // when
+        tester.startPage(CustomerPage.class);
+
+        // then: the library's script shows the suggestions above the popover; resource names are versioned
+        assertThat(tester.getLastResponseAsString())
+                .contains(">Assign to</label>")
+                .contains("OatAppLayout/wicket-oat");
+    }
+
     /** The customer's details, term to value. */
     private Map<String, String> details() {
         String list = tester.getTagByWicketId("details").getMarkup();

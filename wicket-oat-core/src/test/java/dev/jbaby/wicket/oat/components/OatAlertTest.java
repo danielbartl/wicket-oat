@@ -1,44 +1,52 @@
 package dev.jbaby.wicket.oat.components;
 
-import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** OatAlert: a message in Oat's alert style, announced to screen readers. */
 class OatAlertTest {
-    private WicketTester tester;
 
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
-    }
+    private final WicketTester tester = new WicketTester();
 
     @Test
-    void testOatAlertRenders() {
+    void givenAMessage_whenRendered_thenItIsAnAlertShowingTheMessage() {
+        // given
         OatAlert alert = new OatAlert("alert", "Test Message");
+
+        // when
         tester.startComponentInPage(alert);
+
+        // then
         tester.assertLabel("alert", "Test Message");
-        TagTester tag = tester.getTagByWicketId("alert");
-        assertThat(tag.getAttribute("role")).isEqualTo("alert");
+        assertThat(tester.getTagByWicketId("alert").getAttribute("role")).isEqualTo("alert");
     }
 
     @Test
-    void testOatAlertEscapesHtmlByDefault() {
+    void givenAMessageWithMarkup_whenRendered_thenTheMarkupIsEscaped() {
+        // given: messages can come from user input, so only an explicit opt-in renders markup
         OatAlert alert = new OatAlert("alert", "<strong>Html</strong>");
+
+        // when
         tester.startComponentInPage(alert);
-        // The message must be escaped by default - only an explicit opt-in should
-        // ever render raw HTML, since messages can come from user-controlled data.
-        assertThat(tester.getLastResponseAsString()).doesNotContain("<strong>Html</strong>");
-        assertThat(tester.getLastResponseAsString()).contains("&lt;strong&gt;Html&lt;/strong&gt;");
+
+        // then
+        assertThat(tester.getLastResponseAsString())
+                .doesNotContain("<strong>Html</strong>")
+                .contains("&lt;strong&gt;Html&lt;/strong&gt;");
     }
 
     @Test
-    void testOatAlertRendersRawHtmlWhenOptedIn() {
+    void givenAMessageWithMarkupAndEscapingTurnedOff_whenRendered_thenTheMarkupIsKept() {
+        // given
         OatAlert alert = new OatAlert("alert", "<strong>Html</strong>");
         alert.setEscapeModelStrings(false);
+
+        // when
         tester.startComponentInPage(alert);
+
+        // then
         assertThat(tester.getLastResponseAsString()).contains("<strong>Html</strong>");
     }
 }

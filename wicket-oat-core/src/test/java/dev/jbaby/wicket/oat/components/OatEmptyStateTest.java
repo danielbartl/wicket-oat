@@ -1,0 +1,24 @@
+package dev.jbaby.wicket.oat.components;
+
+import org.apache.wicket.model.Model;
+import org.apache.wicket.util.tester.WicketTester;
+import org.junit.jupiter.api.Test;
+
+/** OatEmptyState: a title and a message shown where there is nothing to list yet. */
+class OatEmptyStateTest {
+
+    private final WicketTester tester = new WicketTester();
+
+    @Test
+    void givenATitleAndAMessage_whenRendered_thenItShowsBoth() {
+        // given
+        OatEmptyState empty = new OatEmptyState("empty", Model.of("No Data"), Model.of("Please add some."));
+
+        // when
+        tester.startComponentInPage(empty);
+
+        // then
+        tester.assertLabel("empty:title", "No Data");
+        tester.assertLabel("empty:message", "Please add some.");
+    }
+}

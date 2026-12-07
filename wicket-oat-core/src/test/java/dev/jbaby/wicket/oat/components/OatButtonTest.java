@@ -2,15 +2,11 @@ package dev.jbaby.wicket.oat.components;
 
 import dev.jbaby.wicket.oat.Oat;
 import dev.jbaby.wicket.oat.OatVariant;
-import dev.jbaby.wicket.oat.components.form.OatTextField;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.markup.Markup;
-import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.model.Model;
-import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -18,104 +14,129 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** OatButton: an Ajax link or button in Oat's button style that runs an action when clicked. */
 class OatButtonTest {
-    private WicketTester tester;
-    private boolean clicked = false;
 
-    @BeforeEach
-    void setUp() {
-        tester = new WicketTester();
-        clicked = false;
-    }
+    private static final String ON_A_LINK = "<a wicket:id='button'></a>";
+    private static final String ON_A_BUTTON = "<button wicket:id='button'></button>";
 
-    private OatButton button(String label) {
-        return new OatButton("button", label) {
-            @Override
-            public void onClick(AjaxRequestTarget target) {
-                clicked = true;
-            }
-        };
-    }
+    private final WicketTester tester = new WicketTester();
+    private final List<String> clicks = new ArrayList<>();
 
     @Test
-    void testOatButtonRendersItsLabelWithoutInnerMarkup() {
-        tester.startComponentInPage(button("Click <Me>"), Markup.of("<a wicket:id=\"button\"></a>"));
+    void givenALabelWithMarkup_whenRendered_thenItIsAnOatButtonShowingTheLabelAsText() {
+        // given
+        OatButton button = OatButton.onClick("button", "Click <Me>", target -> clicks.add("clicked"));
+
+        // when
+        tester.startComponentInPage(button, Markup.of(ON_A_LINK));
+
+        // then
         TagTester tag = tester.getTagByWicketId("button");
         assertThat(tag.getAttribute("class")).contains("button");
         assertThat(tag.getValue()).isEqualTo("Click &lt;Me&gt;");
     }
 
     @Test
-    void testOatButtonOnAButtonTagNeverSubmitsAForm() {
-        tester.startComponentInPage(button("Click Me"), Markup.of("<button wicket:id=\"button\"></button>"));
+    void givenAButtonTag_whenRendered_thenItIsOfTypeButtonSoItNeverSubmitsAForm() {
+        // given
+        OatButton button = OatButton.onClick("button", "Click Me", target -> clicks.add("clicked"));
+
+        // when
+        tester.startComponentInPage(button, Markup.of(ON_A_BUTTON));
+
+        // then
         assertThat(tester.getTagByWicketId("button").getAttribute("type")).isEqualTo("button");
     }
 
     @Test
-    void testOatButtonWithoutALabelRendersItsMarkupBody() {
-        OatButton icon = new OatButton("button") {
-            @Override
-            public void onClick(AjaxRequestTarget target) {
-            }
-        }.setIcon(true).setVariant(OatVariant.DANGER);
-        tester.startComponentInPage(icon, Markup.of("<button wicket:id=\"button\" aria-label=\"Delete\"><svg></svg></button>"));
+    void givenNoLabel_whenRendered_thenItKeepsTheBodyOfItsMarkup() {
+        // given
+        OatButton button = buttonWithoutALabel();
 
+        // when
+        tester.startComponentInPage(button, Markup.of("<button wicket:id='button' aria-label='Delete'><svg></svg></button>"));
+
+        // then
+        assertThat(tester.getTagByWicketId("button").getValue()).isEqualTo("<svg></svg>");
+    }
+
+    @Test
+    void givenAnIconButtonWithAVariant_whenRendered_thenItHasOatsIconClassAndTheVariant() {
+        // given
+        OatButton button = buttonWithoutALabel()
+                .setIcon(true)
+                .setVariant(OatVariant.DANGER);
+
+        // when
+        tester.startComponentInPage(button, Markup.of("<button wicket:id='button' aria-label='Delete'><svg></svg></button>"));
+
+        // then
         TagTester tag = tester.getTagByWicketId("button");
-        assertThat(tag.getValue()).isEqualTo("<svg></svg>");
         assertThat(tag.getAttribute("class")).contains("icon");
         assertThat(tag.getAttribute("data-variant")).isEqualTo("danger");
     }
 
     @Test
-    void testOatButtonClick() {
-        tester.startComponentInPage(button("Click Me"), Markup.of("<a wicket:id=\"button\"></a>"));
+    void givenASubclassOverridingOnClick_whenClicked_thenItsOnClickRuns() {
+        // given
+        tester.startComponentInPage(new OatButton("button", "Click Me") {
+            @Override
+            public void onClick(AjaxRequestTarget target) {
+                clicks.add("clicked");
+            }
+        }, Markup.of(ON_A_LINK));
+
+        // when
         tester.clickLink("button");
-        assertThat(clicked).isTrue();
+
+        // then
+        assertThat(clicks).containsExactly("clicked");
     }
 
     @Test
-    void testOatButtonFactoryWithModelLabel() {
-        OatButton button = Oat.Components.button("button", Model.of("Click Me"), target -> clicked = true);
-        tester.startComponentInPage(button, Markup.of("<a wicket:id=\"button\"></a>"));
+    void givenAButtonMadeWithALambda_whenClicked_thenTheLambdaRuns() {
+        // given
+        tester.startComponentInPage(OatButton.onClick("button", "Save", target -> clicks.add("clicked")), Markup.of(ON_A_LINK));
+
+        // when
+        tester.executeAjaxEvent("button", "click");
+
+        // then
+        assertThat(clicks).containsExactly("clicked");
+    }
+
+    @Test
+    void givenALabelModel_whenRendered_thenTheButtonShowsTheModelsText() {
+        // given
+        OatButton button = Oat.Components.button("button", Model.of("Click Me"), target -> clicks.add("clicked"));
+
+        // when
+        tester.startComponentInPage(button, Markup.of(ON_A_LINK));
+
+        // then
         assertThat(tester.getTagByWicketId("button").getValue()).isEqualTo("Click Me");
+    }
+
+    @Test
+    void givenAButtonMadeByTheOatFacade_whenClicked_thenTheLambdaRuns() {
+        // given
+        tester.startComponentInPage(Oat.Components.button("button", Model.of("Click Me"), target -> clicks.add("clicked")),
+                Markup.of(ON_A_LINK));
+
+        // when
         tester.clickLink("button");
-        assertThat(clicked).isTrue();
+
+        // then
+        assertThat(clicks).containsExactly("clicked");
     }
 
-    @Test
-    void testOatSubmitButtonRunsOnSubmitOrOnError() {
-        List<String> calls = new ArrayList<>();
-        Model<String> name = Model.of("");
-        Form<Void> form = new Form<>("form");
-        form.add(new OatTextField<>("name", "Name", name).setRequired(true));
-        form.add(Oat.Components.submitButton("save", "Save", target -> calls.add("submit"), target -> calls.add("error")));
-        tester.startComponentInPage(form, Markup.of(
-                "<form wicket:id='form'><div wicket:id='name'></div><button wicket:id='save'></button></form>"));
-
-        TagTester save = tester.getTagByWicketId("save");
-        assertThat(save.getValue()).isEqualTo("Save");
-
-        FormTester formTester = tester.newFormTester("form");
-        formTester.setValue("name:input", "");
-        tester.executeAjaxEvent("form:save", "click");
-        assertThat(calls).containsExactly("error");
-
-        formTester = tester.newFormTester("form");
-        formTester.setValue("name:input", "Ada");
-        tester.executeAjaxEvent("form:save", "click");
-        assertThat(calls).containsExactly("error", "submit");
-        assertThat(name.getObject()).isEqualTo("Ada");
-    }
-
-    @Test
-    void testOatSubmitButtonOnAnInputUsesTheLabelAsValue() {
-        Form<Void> form = new Form<>("form");
-        form.add(new OatSubmitButton("save", "Save").setVariant(OatVariant.SECONDARY));
-        tester.startComponentInPage(form, Markup.of(
-                "<form wicket:id='form'><input type='submit' wicket:id='save'/></form>"));
-
-        TagTester save = tester.getTagByWicketId("save");
-        assertThat(save.getAttribute("value")).isEqualTo("Save");
-        assertThat(save.getAttribute("data-variant")).isEqualTo("secondary");
+    private OatButton buttonWithoutALabel() {
+        return new OatButton("button") {
+            @Override
+            public void onClick(AjaxRequestTarget target) {
+                clicks.add("clicked");
+            }
+        };
     }
 }

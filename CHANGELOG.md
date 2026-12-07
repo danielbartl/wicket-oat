@@ -30,6 +30,61 @@
   overlaps all but the last child of a group, and an `OatAvatar`'s picture is the last
   child of its own tag. Now every avatar overlaps the next but the one in the group's
   last item, at each size.
+- Fix: an `OatMasterDetail` in a narrow box on a wide screen, such as a card, squeezed
+  its details into a column a few letters wide, as the list kept at least 14rem. The
+  list gives up width down to 40% of the box now.
+- Fix: `OatUserMenu`'s button was named "Account: Ada Lovelace" by an `aria-label`,
+  while it showed "AL Ada Lovelace", so speech-input users saying what they saw didn't
+  reach it (WCAG 2.5.3). It is named by its content now: the initials are hidden from
+  screen readers, "Account:" is for screen readers only, and on a phone the name is
+  hidden visually rather than left out.
+- Fix: `OatButtonGroup` (`Oat.Behaviors.buttonGroup()`) and the paging navigators put
+  `role="group"` on their `<menu>`, which took away the list their `<li>`s need. They
+  keep the list now.
+- Fix: small buttons are at least 24 pixels wide and high, WCAG 2.2's minimum for a
+  target (2.5.8); a paging navigator's "‹" was 22 pixels wide.
+- Fix: the "×" that removes a tag of an `OatTagInput` showed no focus ring when tabbed
+  to; Oat only fades it in. It gets the focus ring of the other controls.
+- Fix: the text box of `OatAutoCompleteField` and `OatMultiSelectField`, a combobox,
+  had no `aria-expanded` until its suggestion list had first opened, so screen readers
+  weren't told it was closed. It starts as `aria-expanded="false"`.
+- Fix: `OatDateRangeField` also put `aria-required`, `aria-invalid` and
+  `aria-describedby` on the `<div>` around its two date inputs, where they don't apply;
+  only the inputs have them now, as for any field whose input is made of several. An
+  `OatCustomField` that is required marks the inputs inside it `aria-required`.
+- Fix: the text of a field's prefix or suffix (`setPrefix("https://")`, an
+  `OatMoneyField`'s currency) had 4.4:1 contrast in the light theme, under WCAG AA's
+  4.5:1. It is pulled a quarter of the way towards the text color, as for tinted badges.
+- Fix: a success, warning or danger badge in a selected row of an `OatDataTable` had
+  4.0:1 to 4.4:1 contrast in the Dark, Midnight and Business Dark themes, as the row's
+  highlight lies under its tint. Its text is pulled further towards the text color there.
+- Fix: the Midnight theme drew white text on its light red and green, 2.4:1 and 2.1:1:
+  a danger button, for one. The text on them is dark now.
+- Fix: every built-in theme meets WCAG AA's 4.5:1 contrast now, as the examples app's
+  browser checks show for each. Fourteen themes didn't: Catppuccin Latte and Mocha, Clay,
+  Daisy, Everforest, Halloween, Material, Nord, Rose Pine Dawn, Royal, Tokyo Night,
+  Ultraviolet, Wireframe and Xmas. Their colors keep their hue and change in lightness
+  only. The changes you'll see:
+  - Daisy, Royal, Ultraviolet and Xmas get a light primary color with dark text, as
+    their primary is also the color of links and of avatars' initials. Xmas's red
+    becomes a light coral there, and Wireframe's light grey a mid grey with white text.
+    Clay's and Rose Pine Dawn's primaries are darker.
+  - Catppuccin Latte's cards are Catppuccin's lighter mantle, rather than surface 0.
+  - Halloween's and Ultraviolet's bright accent (a hovered menu item's or selected
+    row's background) and Xmas's gold one are dark tints of the same hue, as they carry
+    the theme's light text.
+  - Secondary text, muted surfaces (`--muted`) and the success, warning and danger
+    colors are adjusted where needed, per theme.
+  - In dark themes whose cards aren't near-black, tinted badges and alerts take a
+    lighter tint of their color, set by the theme's new `--oat-status-tint` (Oat's
+    default is 30% for badges and 20% for alerts). A theme of your own can set it too.
+- Fix: an `OatColumnChart` whose highest column stood next to its last, with similar
+  values, drew their two value labels over each other in a narrow chart. The highest's
+  label goes a line above the last's then. And a highest value on the axis's top tick had
+  its label drawn on its own column; the axis goes a step higher when the labels need
+  the room.
+- Fix: the showcase page of the examples app couldn't be stored, as a table's rows were
+  a sublist of an immutable list, which isn't serializable.
 - Fix: a page in a dark theme printed its light text pale on white paper, as browsers
   leave out backgrounds when printing, and the cookie banner and skip link printed
   over the content of every sheet. The dark themes now print in Oat's light palette.

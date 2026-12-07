@@ -158,14 +158,34 @@ public abstract class BaseOatField<T, C extends FormComponent<T>, F extends Base
             input.setLabel(getLabel());
             input.setOutputMarkupId(true);
             // Link input to feedback for screen readers
-            input.add(AttributeModifier.replace("aria-describedby", (IModel<String>) feedback::getMarkupId));
-            input.add(AttributeModifier.replace("aria-invalid", (IModel<String>) () -> input.hasErrorMessage() ? "true" : "false"));
-            // Not the native "required", which would make the browser block the submit
-            // with its own message before Wicket's validation could show one inline
-            input.add(AttributeModifier.replace("aria-required", (IModel<String>) () -> input.isRequired() ? "true" : null));
+            input.add(new Behavior() {
+                @Override
+                public void onComponentTag(Component component, ComponentTag tag) {
+                    super.onComponentTag(component, tag);
+                    // Only on a control: the tag of an input made of several, such as a
+                    // FormComponentPanel's <div>, has no role these attributes belong to, and
+                    // its own inputs carry them
+                    if (!isControl(tag)) {
+                        return;
+                    }
+                    tag.put("aria-describedby", feedback.getMarkupId());
+                    tag.put("aria-invalid", input.hasErrorMessage() ? "true" : "false");
+                    // Not the native "required", which would make the browser block the submit
+                    // with its own message before Wicket's validation could show one inline
+                    if (input.isRequired()) {
+                        tag.put("aria-required", "true");
+                    }
+                }
+            });
             add(input);
         }
         return input;
+    }
+
+    // An element that takes a value: a form control, or one with a role such as radiogroup
+    private static boolean isControl(ComponentTag tag) {
+        String name = tag.getName().toLowerCase(java.util.Locale.ROOT);
+        return name.equals("input") || name.equals("select") || name.equals("textarea") || tag.getAttribute("role") != null;
     }
 
     /**

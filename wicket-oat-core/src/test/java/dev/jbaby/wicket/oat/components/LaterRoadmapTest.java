@@ -105,6 +105,21 @@ class LaterRoadmapTest {
     }
 
     @Test
+    void aRequiredDateRangeMarksItsTwoInputsNotTheirWrapper() {
+        startInForm(new OatDateRangeField("period", "Period", new Model<>()).setRequired(true));
+
+        // A <div> without a role can't be required or invalid; the date inputs can
+        TagTester wrapper = tester.getTagByWicketId("input");
+        assertThat(wrapper.getAttribute("aria-required")).isNull();
+        assertThat(wrapper.getAttribute("aria-invalid")).isNull();
+        assertThat(wrapper.getAttribute("aria-describedby")).isNull();
+        for (String end : List.of("from", "to")) {
+            assertThat(tester.getTagByWicketId(end).getAttribute("aria-required")).as(end).isEqualTo("true");
+            assertThat(tester.getTagByWicketId(end).getAttribute("aria-invalid")).as(end).isEqualTo("false");
+        }
+    }
+
+    @Test
     void aRequiredDateRangeNeedsBothEnds() {
         OatDateRangeField field = new OatDateRangeField("period", "Period", new Model<>()).setRequired(true);
         FormTester form = startInForm(field);
@@ -132,6 +147,8 @@ class LaterRoadmapTest {
         TagTester input = tester.getTagByWicketId("input");
         assertThat(input.getAttribute("autocomplete")).isEqualTo("off");
         assertThat(input.getAttribute("role")).isEqualTo("combobox"); // Wicket's own ARIA support
+        // Which Wicket's script sets only once the list was shown
+        assertThat(input.getAttribute("aria-expanded")).isEqualTo("false");
 
         tester.getRequest().getPostParameters().setParameterValue("q", "acme");
         tester.executeBehavior(field.getInput().getBehaviors(AutoCompleteBehavior.class).get(0));

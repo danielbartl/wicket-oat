@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -64,6 +66,17 @@ class ShowcasePreviewsTest {
     }
 
     @Test
+    void theShowcasePageSerializes() throws IOException {
+        // Wicket keeps the page by serializing it; one field that can't be leaves it unstored
+        WicketTester tester = new WicketTester(wicketApp);
+        tester.startPage(ShowcasePage.class, new PageParameters());
+
+        try (ObjectOutputStream out = new ObjectOutputStream(OutputStream.nullOutputStream())) {
+            out.writeObject(tester.getLastRenderedPage());
+        }
+    }
+
+    @Test
     void fillsTheWebsitesCardsAndTheirLayout() {
         String site = """
                 <div class="showcase-card"><div class="showcase-preview" style="display:block" data-preview="alert">
@@ -74,6 +87,23 @@ class ShowcasePreviewsTest {
                 <div class="showcase-card"><div class="showcase-preview block" data-preview="alert">
                 <div role="alert">Rendered</div>
                 </div><div class="showcase-footer">OatAlert</div></div>""");
+    }
+
+    @Test
+    void makesACardWideAsItsScenario() {
+        String site = """
+                <div class="showcase-card"><div class="showcase-preview" data-preview="row-details">
+                </div></div>
+                <div class="showcase-card wide"><div class="showcase-preview" data-preview="alert">
+                </div></div>""";
+
+        assertThat(fillCards(site, Map.of("row-details", "<p>Table</p>", "alert", "<p>Alert</p>"))).isEqualTo("""
+                <div class="showcase-card wide"><div class="showcase-preview block" data-preview="row-details">
+                <p>Table</p>
+                </div></div>
+                <div class="showcase-card"><div class="showcase-preview block" data-preview="alert">
+                <p>Alert</p>
+                </div></div>""");
     }
 
     private Map<String, String> render() {
@@ -112,7 +142,15 @@ class ShowcasePreviewsTest {
             Scenario scenario = Scenarios.find(id);
             assertThat(scenario).as("the website's card " + id + " has a scenario").isNotNull();
             int end = closingDiv(site, card.end());
-            filled.append(site, copied, card.start())
+            // The card around the preview spans two columns if the scenario's does
+            String before = site.substring(copied, card.start());
+            int cardStart = before.lastIndexOf("<div class=\"showcase-card");
+            if (cardStart >= 0) {
+                int classEnd = before.indexOf('"', cardStart + "<div class=\"".length());
+                before = before.substring(0, cardStart) + "<div class=\"showcase-card" + (scenario.wide() ? " wide" : "")
+                        + before.substring(classEnd);
+            }
+            filled.append(before)
                     .append("<div class=\"showcase-preview").append(scenario.block() ? " block" : "")
                     .append("\" data-preview=\"").append(id).append("\">\n")
                     .append(previews.get(id)).append('\n');

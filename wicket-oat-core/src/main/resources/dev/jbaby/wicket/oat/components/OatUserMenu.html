@@ -3,8 +3,8 @@
 <wicket:panel>
     <ot-dropdown wicket:id="dropdown" class="oat-user-menu">
         <button wicket:id="trigger" type="button" class="ghost oat-user-menu-trigger" aria-haspopup="menu" aria-expanded="false">
-            <wicket:container wicket:id="avatar"></wicket:container>
-            <span wicket:id="name" class="oat-user-menu-name"></span>
+            <span class="oat-user-menu-avatar" aria-hidden="true"><wicket:container wicket:id="avatar"></wicket:container></span>
+            <span wicket:id="before" class="oat-sr-only"></span><span wicket:id="name" class="oat-user-menu-name"></span><span wicket:id="after" class="oat-sr-only"></span>
         </button>
         <menu wicket:id="menu" popover="" role="menu">
             <div class="oat-user-menu-header">

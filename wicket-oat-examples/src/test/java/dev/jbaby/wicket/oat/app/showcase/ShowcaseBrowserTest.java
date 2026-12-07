@@ -6,23 +6,31 @@ import com.deque.html.axecore.results.Rule;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.ForcedColors;
+import com.microsoft.playwright.options.WaitForSelectorState;
 import dev.jbaby.wicket.oat.OatTheme;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.apache.wicket.protocol.http.WebApplication;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -43,21 +51,17 @@ class ShowcaseBrowserTest {
     // WCAG 2.2 A and AA, as axe-core tags its rules
     private static final List<String> WCAG = List.of("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa");
 
-    // Themes whose palettes don't reach WCAG AA's contrast yet: their color-contrast
-    // violations are printed rather than failed, until their colors are fixed
-    private static final Set<String> CONTRAST_TO_FIX = Set.of("catppuccin-latte", "catppuccin-mocha", "clay", "daisy",
-            "everforest", "material", "nord", "rose-pine-dawn", "royal", "tokyo-night", "ultraviolet", "wireframe", "xmas");
-
     // Stops transitions, so a control's focus style is read when it's complete
     private static final String NO_TRANSITIONS = "*, *::before, *::after { transition: none !important; animation: none !important; }";
 
-    // Each element's outline and box shadow, and its parent's, before anything has focus
+    // Each element's outline and box shadow, and its parent's, before anything has focus;
+    // also those of its ::before and ::after, which some controls draw their ring on
     private static final String RECORD_RESTING = """
             () => {
-                const look = el => {
-                    const style = getComputedStyle(el);
+                const look = el => [null, '::before', '::after'].map(pseudo => {
+                    const style = getComputedStyle(el, pseudo);
                     return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.boxShadow, style.borderColor].join(' ');
-                };
+                }).join(' | ');
                 window.oatResting = new Map([...document.querySelectorAll('*')].map(el => [el, look(el)]));
                 window.oatLook = look;
                 window.oatSeen = new Set();
@@ -86,6 +90,21 @@ class ShowcaseBrowserTest {
 
     @LocalServerPort
     private int port;
+
+    @Autowired
+    private WebApplication wicketApp;
+
+    // The markup a deployed application sends: development mode keeps Wicket's own tags,
+    // such as <wicket:panel> inside a <dl>, which no user's browser sees
+    @BeforeEach
+    void stripWicketTags() {
+        wicketApp.getMarkupSettings().setStripWicketTags(true);
+    }
+
+    @AfterEach
+    void keepWicketTags() {
+        wicketApp.getMarkupSettings().setStripWicketTags(false);
+    }
 
     @BeforeAll
     static void launch() {
@@ -119,15 +138,9 @@ class ShowcaseBrowserTest {
             });
             page.onPageError(errors::add);
             page.navigate(url("theme=" + theme));
+            finishAnimations(page);
 
             List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            if (CONTRAST_TO_FIX.contains(theme)) {
-                List<Rule> contrast = violations.stream().filter(rule -> rule.getId().equals("color-contrast")).toList();
-                assertThat(contrast).as(theme + " meets the contrast now: take it out of CONTRAST_TO_FIX").isNotEmpty();
-                describe(contrast).forEach(violation -> System.out.println("To fix in " + theme + ": " + violation));
-                violations = violations.stream().filter(rule -> !contrast.contains(rule)).toList();
-            }
-
             assertThat(describe(violations)).as("axe-core's WCAG violations in " + theme).isEmpty();
             assertThat(errors).as("console errors in " + theme).isEmpty();
         }
@@ -161,6 +174,119 @@ class ShowcaseBrowserTest {
 
             assertThat(invisible).as("controls without a visible focus (" + look + ")").isEmpty();
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1280, 390})
+    void theUserMenuIsNamedByTheNameItShows(int width) {
+        try (BrowserContext context = browser.newContext(new Browser.NewContextOptions().setViewportSize(width, 800));
+             Page page = context.newPage()) {
+            page.navigate(url("scenario=user-menu"));
+
+            // On a phone only the picture shows, and the name is for screen readers
+            assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                    .setName("Account: Grace Hopper").setExact(true)).count()).isEqualTo(1);
+        }
+    }
+
+    // Each overlay's trigger, and what shows once it opens
+    static Stream<Arguments> overlays() {
+        return Stream.of("light", "dark").flatMap(theme -> Stream.of(
+                Arguments.of(theme, "dialog", "Open dialog", "dialog[open]"),
+                Arguments.of(theme, "dropdown", "Options", "[popover]:popover-open"),
+                Arguments.of(theme, "confirm-dialog", "Delete INV-1042", "dialog[open]"),
+                Arguments.of(theme, "popover", "Quick note", "[popover]:popover-open"),
+                Arguments.of(theme, "drawer", "Filters", "dialog[open]"),
+                Arguments.of(theme, "crud", "New", "dialog[open]"),
+                Arguments.of(theme, "row-details", "Columns", "[popover]:popover-open")));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"light", "dark"})
+    void aRowsDetailsAndItsEditorInPlacePassTheChecks(String theme) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            page.navigate(url("scenario=row-details&theme=" + theme));
+            Locator toggle = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Show details")).first();
+            toggle.click();
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Hide details")).first().waitFor();
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Stock: 12")).click();
+            Locator editor = page.getByRole(AriaRole.SPINBUTTON).or(page.getByRole(AriaRole.TEXTBOX)).first();
+            editor.waitFor();
+            assertThat(editor.evaluate("el => el === document.activeElement")).as("the editor has the focus").isEqualTo(true);
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with a row's details and editor open in " + theme).isEmpty();
+        }
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @MethodSource("overlays")
+    void anOpenOverlayPassesTheChecksAndEscapeGivesTheFocusBack(String theme, String scenario, String trigger, String open) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            List<String> errors = new ArrayList<>();
+            page.onConsoleMessage(message -> {
+                if ("error".equals(message.type())) {
+                    errors.add(message.text());
+                }
+            });
+            page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+            Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true));
+            button.focus();
+            page.keyboard().press("Enter");
+            page.locator(open).first().waitFor();
+            // Let the opening animation finish, so contrast is read at full opacity
+            page.waitForTimeout(500);
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + " open in " + theme).isEmpty();
+
+            page.keyboard().press("Escape");
+            page.locator(open).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+            assertThat(page.evaluate("() => document.activeElement.textContent.trim()")).as("focus after Escape").isEqualTo(trigger);
+            assertThat(errors).as("console errors").isEmpty();
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"light", "dark"})
+    void toastsPassTheChecks(String theme) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            page.navigate(url("scenario=toasts&theme=" + theme));
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Success toast")).click();
+            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Danger toast")).click();
+            page.getByText("Something went wrong.").waitFor();
+            // Expanded, so every toast of the stack is read, at full opacity
+            page.getByText("Something went wrong.").hover();
+            page.waitForTimeout(800);
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with toasts in " + theme).isEmpty();
+        }
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @CsvSource({"light, autocomplete, Customer", "dark, autocomplete, Customer", "light, multi-select, Notify", "dark, multi-select, Notify"})
+    void anOpenSuggestionListPassesTheChecks(String theme, String scenario, String field) {
+        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
+            page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+            Locator input = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(field));
+            assertThat(input.getAttribute("aria-expanded")).isEqualTo("false");
+            input.pressSequentially("r");
+            page.getByRole(AriaRole.LISTBOX).waitFor();
+            assertThat(input.getAttribute("aria-expanded")).isEqualTo("true");
+
+            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
+            assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
+        }
+    }
+
+    // Waits for the animations that end, such as Oat's fade-in of a tab panel, so contrast
+    // is read at full opacity; a spinner's never does
+    private static void finishAnimations(Page page) {
+        page.evaluate("""
+                () => Promise.all(document.getAnimations()
+                        .filter(animation => animation.effect?.getComputedTiming().endTime !== Infinity)
+                        .map(animation => animation.finished.catch(() => null)))""");
     }
 
     private String url(String query) {

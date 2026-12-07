@@ -95,10 +95,12 @@ public class OatUserMenu extends Panel {
 
         WebMarkupContainer trigger = new WebMarkupContainer("trigger");
         trigger.add(AttributeModifier.replace("popovertarget", (IModel<String>) menu::getMarkupId));
-        trigger.add(AttributeModifier.replace("aria-label", new StringResourceModel("OatUserMenu.account", this)
-                .setParameters((IModel<String>) () -> Objects.toString(this.name.getObject(), "")).setDefaultValue("Account: {0}")));
+        // Named by what it shows, so the name in it is part of its accessible name (WCAG
+        // 2.5.3): "Account: Ada Lovelace", the words around the name for screen readers only
         trigger.add(new OatAvatar("avatar", this::getPicture, () -> OatAvatar.initialsOf(this.name.getObject()), OatAvatar.Size.SMALL));
+        trigger.add(new Label("before", (IModel<String>) () -> accountWords()[0]));
         trigger.add(new Label("name", this.name));
+        trigger.add(new Label("after", (IModel<String>) () -> accountWords()[1]));
         dropdown.add(trigger);
 
         menu.add(new Label("menuName", this.name));
@@ -174,6 +176,13 @@ public class OatUserMenu extends Panel {
     }
 
     /** A second line under the name in the menu, such as the user's email. */
+    // The OatUserMenu.account text, such as "Account: {0}", before and after the name
+    private String[] accountWords() {
+        String account = getString("OatUserMenu.account", null, "Account: {0}");
+        int name = account.indexOf("{0}");
+        return name < 0 ? new String[] {account + " ", ""} : new String[] {account.substring(0, name), account.substring(name + 3)};
+    }
+
     public OatUserMenu setDetail(IModel<String> detail) {
         this.detail = OncePerRequestModel.of(detail);
         return this;

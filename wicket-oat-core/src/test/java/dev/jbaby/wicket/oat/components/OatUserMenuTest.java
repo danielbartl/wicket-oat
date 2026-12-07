@@ -104,7 +104,11 @@ class OatUserMenuTest {
 
         tester.assertInvisible("user:signIn");
         TagTester trigger = tester.getTagByWicketId("trigger");
-        assertThat(trigger.getAttribute("aria-label")).isEqualTo("Account: Ada Lovelace");
+        // Named by its content, which has the name it shows: "Account: " for screen readers only
+        assertThat(trigger.getAttribute("aria-label")).isNull();
+        tester.assertLabel("user:dropdown:trigger:before", "Account: ");
+        tester.assertLabel("user:dropdown:trigger:name", "Ada Lovelace");
+        tester.assertLabel("user:dropdown:trigger:after", "");
         assertThat(trigger.getAttribute("popovertarget")).isEqualTo(tester.getTagByWicketId("menu").getAttribute("id"));
         assertThat(trigger.getAttribute("aria-haspopup")).isEqualTo("menu");
         assertThat(trigger.getAttribute("aria-expanded")).isEqualTo("false");
@@ -249,7 +253,8 @@ class OatUserMenuTest {
         });
 
         tester.assertVisible("user:dropdown");
-        assertThat(tester.getTagByWicketId("trigger").getAttribute("aria-label")).startsWith("Account:").doesNotContain("null");
+        tester.assertLabel("user:dropdown:trigger:before", "Account: ");
+        assertThat(tester.getTagByWicketId("trigger").getValue()).doesNotContain("null");
         tester.assertLabel("user:dropdown:trigger:avatar:container:initials", "?");
     }
 
@@ -284,7 +289,7 @@ class OatUserMenuTest {
         tester.getSession().setLocale(Locale.GERMAN);
         tester.startComponentInPage(new OatUserMenu("user", Model.of("Ada Lovelace")));
 
-        assertThat(tester.getTagByWicketId("trigger").getAttribute("aria-label")).isEqualTo("Konto: Ada Lovelace");
+        tester.assertLabel("user:dropdown:trigger:before", "Konto: ");
         assertThat(tester.getLastResponseAsString()).contains("Abmelden");
     }
 

@@ -1,10 +1,17 @@
 package dev.jbaby.wicket.oat.components.form;
 
+import dev.jbaby.wicket.oat.components.OatDialog;
+import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteBehavior;
+import org.apache.wicket.markup.IMarkupResourceStreamProvider;
 import org.apache.wicket.markup.Markup;
+import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.form.Form;
+import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.util.resource.IResourceStream;
+import org.apache.wicket.util.resource.StringResourceStream;
 import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
@@ -12,6 +19,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -132,6 +140,19 @@ class OatAutoCompleteFieldTest {
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test
+    void givenAnAutoCompleteAndAMultiSelectFieldInADialog_whenRendered_thenTheScriptThatLiftsTheirSuggestionsAboveTheDialogComesOnce() {
+        // given: both kinds of field, as in an OatCrud editor
+        FieldsDialogPage page = new FieldsDialogPage();
+
+        // when
+        tester.startPage(page);
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("wicket-autocomplete");
+        assertThat(tester.getLastResponseAsString().split("wicket-oat\\.js", -1)).hasSize(2);
+    }
+
     private static OatAutoCompleteField<Customer> customerField(IModel<Customer> model) {
         return new OatAutoCompleteField<Customer>("customer", "Customer", model)
                 .setChoices(OatAutoCompleteFieldTest::search).setDisplay(Customer::name);
@@ -157,5 +178,25 @@ class OatAutoCompleteFieldTest {
     }
 
     record Customer(long id, String name) implements Serializable {
+    }
+
+    /** Both kinds of autocomplete field in a dialog. */
+    public static class FieldsDialogPage extends WebPage implements IMarkupResourceStreamProvider {
+
+        public FieldsDialogPage() {
+            OatDialog dialog = new OatDialog("dialog", "Edit");
+            Fragment fields = new Fragment(OatDialog.CONTENT_ID, "fields", this);
+            fields.add(new OatAutoCompleteField<String>("one", "One", Model.of((String) null)).setChoices(text -> List.of("Alpha", "Beta")));
+            fields.add(new OatMultiSelectField<String>("many", "Many", Model.ofList(new ArrayList<>())).setChoices(text -> List.of("Alpha", "Beta")));
+            dialog.setContent(fields);
+            add(dialog);
+        }
+
+        @Override
+        public IResourceStream getMarkupResourceStream(MarkupContainer container, Class<?> containerClass) {
+            return new StringResourceStream("<html><head></head><body><div wicket:id='dialog'></div>"
+                    + "<wicket:fragment wicket:id='fields'><div wicket:id='one'></div><div wicket:id='many'></div></wicket:fragment>"
+                    + "</body></html>");
+        }
     }
 }

@@ -32,8 +32,12 @@ import org.junit.jupiter.api.Test;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -304,6 +308,38 @@ class TierBComponentsTest {
         assertThat(svg).contains(">3,000</text>").contains(">2,400</text>").doesNotContain(">1,200</text>");
         assertThat(svg).contains("<title>Feb: 3,000</title>").contains("<title>Mar: </title>");
         assertThat(tags("wicket:id", "yTick").size()).isGreaterThanOrEqualTo(3);
+    }
+
+    @Test
+    void columnChartPutsTheHighestLabelALineAboveTheLastWhenTheyWouldOverlap() {
+        // May the highest, June the last and almost as high: side by side, on one line
+        List<Month> months = List.of(new Month("Apr", 96_100, null), new Month("May", 101_700, null), new Month("Jun", 98_300, null));
+        tester.startComponentInPage(new OatColumnChart<>("columns", Model.ofList(months), Month::label, Month::revenue));
+        Map<String, Double> labels = valueLabels(tester.getTagByWicketId("svg").getValue());
+
+        assertThat(labels).containsOnlyKeys("101,700", "98,300");
+        assertThat(labels.get("98,300") - labels.get("101,700")).as("a line apart").isGreaterThanOrEqualTo(14);
+        assertThat(labels.get("101,700")).as("inside the plot").isGreaterThanOrEqualTo(12);
+    }
+
+    @Test
+    void columnChartGoesAStepHigherWhenTheHighestColumnLeavesNoRoomForItsLabel() {
+        // 3,000 is the top tick: its label would be on the column
+        List<Month> months = List.of(new Month("Jan", 1200, null), new Month("Feb", 3000, null));
+        tester.startComponentInPage(new OatColumnChart<>("columns", Model.ofList(months), Month::label, Month::revenue));
+
+        assertThat(html()).contains(">4K</span>");
+        assertThat(valueLabels(tester.getTagByWicketId("svg").getValue()).get("3,000")).isGreaterThanOrEqualTo(12);
+    }
+
+    // The value labels of a column chart's SVG, and their baselines
+    private static Map<String, Double> valueLabels(String svg) {
+        Map<String, Double> labels = new HashMap<>();
+        Matcher label = Pattern.compile("<text class=\"oat-chart-value\"[^>]* y=\"([\\d.-]+)\"[^>]*>([^<]*)</text>").matcher(svg);
+        while (label.find()) {
+            labels.put(label.group(2), Double.parseDouble(label.group(1)));
+        }
+        return labels;
     }
 
     @Test

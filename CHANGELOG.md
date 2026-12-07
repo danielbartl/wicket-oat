@@ -60,6 +60,11 @@
   highlight lies under its tint. Its text is pulled further towards the text color there.
 - Fix: the Midnight theme drew white text on its light red and green, 2.4:1 and 2.1:1:
   a danger button, for one. The text on them is dark now.
+- Fix: an `OatColumnChart` whose highest column stood next to its last, with similar
+  values, drew their two value labels over each other in a narrow chart. The highest's
+  label goes a line above the last's then. And a highest value on the axis's top tick had
+  its label drawn on its own column; the axis goes a step higher when the labels need
+  the room.
 - Fix: a page in a dark theme printed its light text pale on white paper, as browsers
   leave out backgrounds when printing, and the cookie banner and skip link printed
   over the content of every sheet. The dark themes now print in Oat's light palette.

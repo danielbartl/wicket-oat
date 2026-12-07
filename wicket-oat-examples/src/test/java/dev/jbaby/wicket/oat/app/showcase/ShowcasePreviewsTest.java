@@ -5,6 +5,7 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -22,18 +23,18 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 /**
- * Renders the showcase page as the website shows its previews: in English and without
- * Wicket's own tags and attributes. It checks that every scenario renders, and writes their
- * markup to {@code target/showcase/previews.json}. With
- * {@code -Dshowcase.site=../wicket-oat-site/index.html} it also puts each preview into the
- * website's card with the same {@code data-preview}, so the site shows what the library
- * renders rather than a copy of it.
+ * The showcase page's scenarios as the website shows them: rendered in English and without
+ * Wicket's own tags and attributes, written to {@code target/showcase/previews.json}, and with
+ * {@code -Dshowcase.site=../wicket-oat-site/index.html} put into the website's card with the
+ * same {@code data-preview}, so the site shows what the library renders rather than a copy of it.
  */
 @SpringBootTest
 class ShowcasePreviewsTest {
 
+    private static final Path PREVIEWS_JSON = Path.of("target/showcase/previews.json");
     private static final Pattern RELATIVE_LINK = Pattern.compile("href=\"(\\./|\\.\\./|\\?)[^\"]*\"");
     private static final Pattern CARD = Pattern.compile("<div[^>]*\\sdata-preview=\"([a-z0-9-]+)\"[^>]*>");
     private static final Pattern ID = Pattern.compile("\\sid=\"([^\"]+)\"");
@@ -43,67 +44,111 @@ class ShowcasePreviewsTest {
     private WebApplication wicketApp;
 
     @Test
-    void everyScenarioRendersAPreview() throws IOException {
+    void givenEveryScenario_whenTheShowcaseIsRenderedAsTheWebsiteShowsIt_thenEachHasAPreviewWithoutWicketsTags() {
+        // given
+        List<String> scenarios = Scenarios.ALL.stream().flatMap(group -> group.scenarios().stream()).map(Scenario::id).toList();
+
+        // when
         Map<String, String> previews = render();
 
-        assertThat(previews).containsOnlyKeys(Scenarios.ALL.stream()
-                .flatMap(group -> group.scenarios().stream()).map(Scenario::id).toList());
-        previews.forEach((id, preview) -> assertThat(preview).as(id).isNotBlank().doesNotContain("wicket:"));
-
-        Path json = Path.of("target/showcase/previews.json");
-        Files.createDirectories(json.getParent());
-        Files.writeString(json, json(previews));
-
-        String site = System.getProperty("showcase.site");
-        if (site != null) {
-            Path index = Path.of(site);
-            String filled = fillCards(Files.readString(index), previews);
-            // Previews bring markup ids; one taken twice breaks labels and menus
-            List<String> ids = ID.matcher(filled).results().map(id -> id.group(1)).toList();
-            assertThat(ids).as("ids on the website's page").doesNotHaveDuplicates();
-            Files.writeString(index, filled);
-        }
+        // then
+        assertThat(previews).containsOnlyKeys(scenarios);
+        assertThat(previews).allSatisfy((id, preview) -> assertThat(preview).as(id).isNotBlank().doesNotContain("wicket:"));
     }
 
     @Test
-    void theShowcasePageSerializes() throws IOException {
-        // Wicket keeps the page by serializing it; one field that can't be leaves it unstored
+    void givenThePreviews_whenWrittenForTheWebsite_thenPreviewsJsonHasEveryScenarioByItsId() throws IOException {
+        // given
+        Map<String, String> previews = render();
+
+        // when
+        Files.createDirectories(PREVIEWS_JSON.getParent());
+        Files.writeString(PREVIEWS_JSON, json(previews));
+
+        // then
+        assertThat(Files.readString(PREVIEWS_JSON)).startsWith("{\n").endsWith("\n}\n")
+                .contains(previews.keySet().stream().map(id -> "\n  \"" + id + "\": \"").toList());
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = "showcase.site", matches = ".+")
+    void givenTheWebsitesPage_whenItsCardsAreFilledWithThePreviews_thenNoMarkupIdOnItIsTakenTwice() throws IOException {
+        // given
+        Path index = Path.of(System.getProperty("showcase.site"));
+        Map<String, String> previews = render();
+
+        // when
+        Files.writeString(index, fillCards(Files.readString(index), previews));
+
+        // then: previews bring markup ids, and one taken twice breaks labels and menus
+        assertThat(ID.matcher(Files.readString(index)).results().map(id -> id.group(1)).toList()).doesNotHaveDuplicates();
+    }
+
+    @Test
+    void givenTheShowcasePage_whenItIsSerializedForThePageStore_thenNothingStopsIt() {
+        // given: Wicket keeps a page by serializing it, and one field that can't be leaves it unstored
         WicketTester tester = new WicketTester(wicketApp);
         tester.startPage(ShowcasePage.class, new PageParameters());
 
-        try (ObjectOutputStream out = new ObjectOutputStream(OutputStream.nullOutputStream())) {
-            out.writeObject(tester.getLastRenderedPage());
-        }
+        // when
+        Throwable thrown = catchThrowable(() -> serialize(tester.getLastRenderedPage()));
+
+        // then
+        assertThat(thrown).isNull();
     }
 
     @Test
-    void fillsTheWebsitesCardsAndTheirLayout() {
+    void givenAWebsiteCardWithACopyOfThePreview_whenFilled_thenItShowsTheRenderedPreviewInItsScenariosLayout() {
+        // given
         String site = """
                 <div class="showcase-card"><div class="showcase-preview" style="display:block" data-preview="alert">
                     <div role="alert">A copy</div>
                 </div><div class="showcase-footer">OatAlert</div></div>""";
 
-        assertThat(fillCards(site, Map.of("alert", "<div role=\"alert\">Rendered</div>"))).isEqualTo("""
+        // when
+        String filled = fillCards(site, Map.of("alert", "<div role=\"alert\">Rendered</div>"));
+
+        // then
+        assertThat(filled).isEqualTo("""
                 <div class="showcase-card"><div class="showcase-preview block" data-preview="alert">
                 <div role="alert">Rendered</div>
                 </div><div class="showcase-footer">OatAlert</div></div>""");
     }
 
     @Test
-    void makesACardWideAsItsScenario() {
+    void givenANarrowCardForAWideScenarioAndAWideCardForANarrowOne_whenFilled_thenEachCardIsAsWideAsItsScenario() {
+        // given
         String site = """
                 <div class="showcase-card"><div class="showcase-preview" data-preview="row-details">
                 </div></div>
                 <div class="showcase-card wide"><div class="showcase-preview" data-preview="alert">
                 </div></div>""";
 
-        assertThat(fillCards(site, Map.of("row-details", "<p>Table</p>", "alert", "<p>Alert</p>"))).isEqualTo("""
+        // when
+        String filled = fillCards(site, Map.of("row-details", "<p>Table</p>", "alert", "<p>Alert</p>"));
+
+        // then
+        assertThat(filled).isEqualTo("""
                 <div class="showcase-card wide"><div class="showcase-preview block" data-preview="row-details">
                 <p>Table</p>
                 </div></div>
                 <div class="showcase-card"><div class="showcase-preview block" data-preview="alert">
                 <p>Alert</p>
                 </div></div>""");
+    }
+
+    @Test
+    void givenAWebsiteCardWithoutAScenario_whenFilled_thenItFailsNamingTheCard() {
+        // given
+        String site = """
+                <div class="showcase-card"><div class="showcase-preview" data-preview="no-such-component">
+                </div></div>""";
+
+        // when
+        Throwable thrown = catchThrowable(() -> fillCards(site, Map.of()));
+
+        // then
+        assertThat(thrown).isInstanceOf(AssertionError.class).hasMessageContaining("the website's card no-such-component has a scenario");
     }
 
     private Map<String, String> render() {
@@ -157,6 +202,12 @@ class ShowcasePreviewsTest {
             copied = end;
         }
         return filled.append(site.substring(copied)).toString();
+    }
+
+    private static void serialize(Object page) throws IOException {
+        try (ObjectOutputStream out = new ObjectOutputStream(OutputStream.nullOutputStream())) {
+            out.writeObject(page);
+        }
     }
 
     // Where the </div> closing the div whose content starts at the given index starts

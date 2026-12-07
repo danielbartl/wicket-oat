@@ -38,9 +38,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * The showcase page in a real browser: no accessibility violations axe-core can find, in
- * every built-in theme; a visible focus on every control, light, dark and with Windows'
- * forced colors; and no errors in the console, such as a style or script the strict
- * Content Security Policy blocked. Run with {@code ./mvnw test -pl wicket-oat-examples -Pbrowser}.
+ * every built-in theme and with each overlay, row editor, toast and suggestion list open; a
+ * visible focus on every control, light, dark and with Windows' forced colors; and no errors
+ * in the console, such as a style or script the strict Content Security Policy blocked. Run with {@code ./mvnw test -pl wicket-oat-examples -Pbrowser}.
  * Playwright downloads its Chromium the first time; {@code BROWSER_EXECUTABLE} points it at
  * another one instead.
  */
@@ -94,20 +94,10 @@ class ShowcaseBrowserTest {
     @Autowired
     private WebApplication wicketApp;
 
-    // The markup a deployed application sends: development mode keeps Wicket's own tags,
-    // such as <wicket:panel> inside a <dl>, which no user's browser sees
-    @BeforeEach
-    void stripWicketTags() {
-        wicketApp.getMarkupSettings().setStripWicketTags(true);
-    }
-
-    @AfterEach
-    void keepWicketTags() {
-        wicketApp.getMarkupSettings().setStripWicketTags(false);
-    }
+    private BrowserContext context;
 
     @BeforeAll
-    static void launch() {
+    static void aChromium() {
         playwright = Playwright.create();
         BrowserType.LaunchOptions options = new BrowserType.LaunchOptions();
         String executable = System.getenv("BROWSER_EXECUTABLE");
@@ -118,75 +108,189 @@ class ShowcaseBrowserTest {
     }
 
     @AfterAll
-    static void close() {
+    static void closeChromium() {
         playwright.close();
     }
 
-    static Stream<String> themes() {
-        return OatTheme.builtIns().stream().map(OatTheme::value);
+    // The markup a deployed application sends: development mode keeps Wicket's own tags,
+    // such as <wicket:panel> inside a <dl>, which no user's browser sees
+    @BeforeEach
+    void theMarkupADeployedApplicationSends() {
+        wicketApp.getMarkupSettings().setStripWicketTags(true);
+    }
+
+    @AfterEach
+    void closeThePageAndKeepWicketsTagsAgain() {
+        if (context != null) {
+            context.close();
+        }
+        wicketApp.getMarkupSettings().setStripWicketTags(false);
     }
 
     @ParameterizedTest
     @MethodSource("themes")
-    void noAccessibilityViolationsAndNoConsoleErrors(String theme) {
-        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
-            List<String> errors = new ArrayList<>();
-            page.onConsoleMessage(message -> {
-                if ("error".equals(message.type())) {
-                    errors.add(message.text());
-                }
-            });
-            page.onPageError(errors::add);
-            page.navigate(url("theme=" + theme));
-            finishAnimations(page);
+    void givenABuiltInTheme_whenTheShowcaseIsOpenedInIt_thenAxeFindsNoWcagViolationsAndTheConsoleNoErrors(String theme) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        List<String> errors = consoleErrorsOf(page);
 
-            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            assertThat(describe(violations)).as("axe-core's WCAG violations in " + theme).isEmpty();
-            assertThat(errors).as("console errors in " + theme).isEmpty();
-        }
+        // when
+        page.navigate(url("theme=" + theme));
+        finishAnimations(page);
+
+        // then
+        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations in " + theme).isEmpty();
+        assertThat(errors).as("console errors in " + theme).isEmpty();
     }
 
     @ParameterizedTest
     @ValueSource(strings = {"light", "dark", "light, forced colors"})
-    void everyControlShowsItsFocus(String look) {
-        // The test's own style needs a policy that allows it
-        try (BrowserContext context = browser.newContext(new Browser.NewContextOptions().setBypassCSP(true));
-             Page page = context.newPage()) {
-            if (look.endsWith("forced colors")) {
-                page.emulateMedia(new Page.EmulateMediaOptions().setForcedColors(ForcedColors.ACTIVE));
-            }
-            page.navigate(url("theme=" + look.split(",")[0]));
-            page.addStyleTag(new Page.AddStyleTagOptions().setContent(NO_TRANSITIONS));
-            page.evaluate(RECORD_RESTING);
-
-            List<String> invisible = new ArrayList<>();
-            for (int i = 0; i < 500; i++) {
-                page.keyboard().press("Tab");
-                String focused = (String) page.evaluate(CHECK_FOCUSED);
-                if ("done".equals(focused)) {
-                    assertThat(i).as("controls tabbed through").isPositive();
-                    break;
-                }
-                if (!focused.isEmpty()) {
-                    invisible.add(focused);
-                }
-            }
-
-            assertThat(invisible).as("controls without a visible focus (" + look + ")").isEmpty();
+    void givenTheShowcaseInALook_whenEveryControlIsTabbedTo_thenEachShowsItsFocus(String look) {
+        // given: the test's own style needs a policy that allows it
+        Page page = aPage(new Browser.NewContextOptions().setBypassCSP(true));
+        if (look.endsWith("forced colors")) {
+            page.emulateMedia(new Page.EmulateMediaOptions().setForcedColors(ForcedColors.ACTIVE));
         }
+        page.navigate(url("theme=" + look.split(",")[0]));
+        page.addStyleTag(new Page.AddStyleTagOptions().setContent(NO_TRANSITIONS));
+        page.evaluate(RECORD_RESTING);
+
+        // when
+        Tabbing tabbing = tabThroughEveryControl(page);
+
+        // then
+        assertThat(tabbing.controls()).as("controls tabbed through").isPositive();
+        assertThat(tabbing.withoutAVisibleFocus()).as("controls without a visible focus (" + look + ")").isEmpty();
+    }
+
+    @ParameterizedTest(name = "{0}px wide")
+    @ValueSource(ints = {1280, 390})
+    void givenGraceSignedInAndAScreenThatWide_whenTheUserMenuIsShown_thenItsButtonIsNamedAfterHer(int width) {
+        // given: on a phone only her picture shows, and her name is for screen readers
+        Page page = aPage(new Browser.NewContextOptions().setViewportSize(width, 800));
+
+        // when
+        page.navigate(url("scenario=user-menu"));
+
+        // then
+        assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                .setName("Account: Grace Hopper").setExact(true)).count()).isEqualTo(1);
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"light", "dark"})
+    void givenARowsDetailsShown_whenItsStockIsEdited_thenTheEditorHasTheFocusAndAxeFindsNoWcagViolations(String theme) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        page.navigate(url("scenario=row-details&theme=" + theme));
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Show details")).first().click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Hide details")).first().waitFor();
+
+        // when
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Stock: 12")).click();
+        Locator editor = page.getByRole(AriaRole.SPINBUTTON).or(page.getByRole(AriaRole.TEXTBOX)).first();
+        editor.waitFor();
+
+        // then
+        assertThat(editor.evaluate("el => el === document.activeElement")).as("the editor has the focus").isEqualTo(true);
+        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations with a row's details and editor open in " + theme).isEmpty();
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @MethodSource("overlays")
+    void givenAnOverlaysTriggerFocused_whenEnterIsPressed_thenItOpensAndAxeFindsNoWcagViolationsAndTheConsoleNoErrors(
+            String theme, String scenario, String trigger, String open) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        List<String> errors = consoleErrorsOf(page);
+        page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true)).focus();
+
+        // when
+        page.keyboard().press("Enter");
+        page.locator(open).first().waitFor();
+        // the opening animation finishes, so contrast is read at full opacity
+        page.waitForTimeout(500);
+
+        // then
+        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations with " + scenario + " open in " + theme).isEmpty();
+        assertThat(errors).as("console errors").isEmpty();
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @MethodSource("overlays")
+    void givenAnOverlayOpenedFromItsTrigger_whenEscapeIsPressed_thenItClosesAndTheFocusIsBackOnTheTrigger(
+            String theme, String scenario, String trigger, String open) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        List<String> errors = consoleErrorsOf(page);
+        page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true)).focus();
+        page.keyboard().press("Enter");
+        page.locator(open).first().waitFor();
+
+        // when
+        page.keyboard().press("Escape");
+        page.locator(open).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+
+        // then
+        assertThat(page.evaluate("() => document.activeElement.textContent.trim()")).as("focus after Escape").isEqualTo(trigger);
+        assertThat(errors).as("console errors").isEmpty();
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {1280, 390})
-    void theUserMenuIsNamedByTheNameItShows(int width) {
-        try (BrowserContext context = browser.newContext(new Browser.NewContextOptions().setViewportSize(width, 800));
-             Page page = context.newPage()) {
-            page.navigate(url("scenario=user-menu"));
+    @ValueSource(strings = {"light", "dark"})
+    void givenTheToastsScenario_whenASuccessAndADangerToastAreShown_thenAxeFindsNoWcagViolationsInTheStack(String theme) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        page.navigate(url("scenario=toasts&theme=" + theme));
 
-            // On a phone only the picture shows, and the name is for screen readers
-            assertThat(page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
-                    .setName("Account: Grace Hopper").setExact(true)).count()).isEqualTo(1);
-        }
+        // when
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Success toast")).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Danger toast")).click();
+        page.getByText("Something went wrong.").waitFor();
+        // the stack is expanded, so every toast is read, at full opacity
+        page.getByText("Something went wrong.").hover();
+        page.waitForTimeout(800);
+
+        // then
+        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations with toasts in " + theme).isEmpty();
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvSource({"autocomplete, Customer", "multi-select, Notify"})
+    void givenAFieldThatSuggests_whenItsPageIsOpened_thenItsListIsClosed(String scenario, String field) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+
+        // when
+        page.navigate(url("scenario=" + scenario));
+
+        // then
+        assertThat(page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(field))
+                .getAttribute("aria-expanded")).isEqualTo("false");
+    }
+
+    @ParameterizedTest(name = "{1} in {0}")
+    @CsvSource({"light, autocomplete, Customer", "dark, autocomplete, Customer", "light, multi-select, Notify", "dark, multi-select, Notify"})
+    void givenAFieldThatSuggests_whenAnRIsTyped_thenItsListOpensAndAxeFindsNoWcagViolations(
+            String theme, String scenario, String field) {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+        Locator input = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(field));
+
+        // when
+        input.pressSequentially("r");
+        page.getByRole(AriaRole.LISTBOX).waitFor();
+
+        // then
+        assertThat(input.getAttribute("aria-expanded")).isEqualTo("true");
+        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
+    }
+
+    static Stream<String> themes() {
+        return OatTheme.builtIns().stream().map(OatTheme::value);
     }
 
     // Each overlay's trigger, and what shows once it opens
@@ -201,83 +305,43 @@ class ShowcaseBrowserTest {
                 Arguments.of(theme, "row-details", "Columns", "[popover]:popover-open")));
     }
 
-    @ParameterizedTest(name = "{0}")
-    @ValueSource(strings = {"light", "dark"})
-    void aRowsDetailsAndItsEditorInPlacePassTheChecks(String theme) {
-        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
-            page.navigate(url("scenario=row-details&theme=" + theme));
-            Locator toggle = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Show details")).first();
-            toggle.click();
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Hide details")).first().waitFor();
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Edit Stock: 12")).click();
-            Locator editor = page.getByRole(AriaRole.SPINBUTTON).or(page.getByRole(AriaRole.TEXTBOX)).first();
-            editor.waitFor();
-            assertThat(editor.evaluate("el => el === document.activeElement")).as("the editor has the focus").isEqualTo(true);
-
-            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            assertThat(describe(violations)).as("axe-core's WCAG violations with a row's details and editor open in " + theme).isEmpty();
-        }
+    // A page of its own, closed after the spec
+    private Page aPage(Browser.NewContextOptions options) {
+        context = browser.newContext(options);
+        return context.newPage();
     }
 
-    @ParameterizedTest(name = "{1} in {0}")
-    @MethodSource("overlays")
-    void anOpenOverlayPassesTheChecksAndEscapeGivesTheFocusBack(String theme, String scenario, String trigger, String open) {
-        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
-            List<String> errors = new ArrayList<>();
-            page.onConsoleMessage(message -> {
-                if ("error".equals(message.type())) {
-                    errors.add(message.text());
-                }
-            });
-            page.navigate(url("scenario=" + scenario + "&theme=" + theme));
-            Locator button = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true));
-            button.focus();
-            page.keyboard().press("Enter");
-            page.locator(open).first().waitFor();
-            // Let the opening animation finish, so contrast is read at full opacity
-            page.waitForTimeout(500);
-
-            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + " open in " + theme).isEmpty();
-
-            page.keyboard().press("Escape");
-            page.locator(open).first().waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
-            assertThat(page.evaluate("() => document.activeElement.textContent.trim()")).as("focus after Escape").isEqualTo(trigger);
-            assertThat(errors).as("console errors").isEmpty();
-        }
+    // The errors the page logs to the console or throws from now on
+    private static List<String> consoleErrorsOf(Page page) {
+        List<String> errors = new ArrayList<>();
+        page.onConsoleMessage(message -> {
+            if ("error".equals(message.type())) {
+                errors.add(message.text());
+            }
+        });
+        page.onPageError(errors::add);
+        return errors;
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {"light", "dark"})
-    void toastsPassTheChecks(String theme) {
-        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
-            page.navigate(url("scenario=toasts&theme=" + theme));
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Success toast")).click();
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Danger toast")).click();
-            page.getByText("Something went wrong.").waitFor();
-            // Expanded, so every toast of the stack is read, at full opacity
-            page.getByText("Something went wrong.").hover();
-            page.waitForTimeout(800);
-
-            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            assertThat(describe(violations)).as("axe-core's WCAG violations with toasts in " + theme).isEmpty();
+    // Presses Tab until the focus is back where it started, and collects the controls whose
+    // focus isn't visible on them or their parent
+    private static Tabbing tabThroughEveryControl(Page page) {
+        List<String> invisible = new ArrayList<>();
+        for (int controls = 0; controls < 500; controls++) {
+            page.keyboard().press("Tab");
+            String focused = (String) page.evaluate(CHECK_FOCUSED);
+            if ("done".equals(focused)) {
+                return new Tabbing(controls, invisible);
+            }
+            if (!focused.isEmpty()) {
+                invisible.add(focused);
+            }
         }
+        return new Tabbing(500, invisible);
     }
 
-    @ParameterizedTest(name = "{1} in {0}")
-    @CsvSource({"light, autocomplete, Customer", "dark, autocomplete, Customer", "light, multi-select, Notify", "dark, multi-select, Notify"})
-    void anOpenSuggestionListPassesTheChecks(String theme, String scenario, String field) {
-        try (BrowserContext context = browser.newContext(); Page page = context.newPage()) {
-            page.navigate(url("scenario=" + scenario + "&theme=" + theme));
-            Locator input = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(field));
-            assertThat(input.getAttribute("aria-expanded")).isEqualTo("false");
-            input.pressSequentially("r");
-            page.getByRole(AriaRole.LISTBOX).waitFor();
-            assertThat(input.getAttribute("aria-expanded")).isEqualTo("true");
-
-            List<Rule> violations = new AxeBuilder(page).withTags(WCAG).analyze().getViolations();
-            assertThat(describe(violations)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
-        }
+    private static List<String> wcagViolationsOn(Page page) {
+        return describe(new AxeBuilder(page).withTags(WCAG).analyze().getViolations());
     }
 
     // Waits for the animations that end, such as Oat's fade-in of a tab panel, so contrast
@@ -301,5 +365,8 @@ class ShowcaseBrowserTest {
 
     private static String describe(CheckedNode node) {
         return "\n    " + node.getTarget() + ": " + String.valueOf(node.getFailureSummary()).replace("\n", " ");
+    }
+
+    private record Tabbing(int controls, List<String> withoutAVisibleFocus) {
     }
 }

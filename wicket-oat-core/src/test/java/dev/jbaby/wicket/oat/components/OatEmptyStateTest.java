@@ -4,6 +4,8 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 /** OatEmptyState: a title and a message shown where there is nothing to list yet. */
 class OatEmptyStateTest {
 
@@ -18,7 +20,7 @@ class OatEmptyStateTest {
         tester.startComponentInPage(empty);
 
         // then
-        tester.assertLabel("empty:title", "No Data");
-        tester.assertLabel("empty:message", "Please add some.");
+        assertThat(tester.getTagByWicketId("title").getValue()).isEqualTo("No Data");
+        assertThat(tester.getTagByWicketId("message").getValue()).isEqualTo("Please add some.");
     }
 }

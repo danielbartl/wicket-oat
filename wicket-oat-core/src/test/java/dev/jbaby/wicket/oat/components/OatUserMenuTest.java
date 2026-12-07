@@ -5,7 +5,6 @@ import org.apache.wicket.MetaDataKey;
 import org.apache.wicket.Session;
 import org.apache.wicket.markup.IMarkupResourceStreamProvider;
 import org.apache.wicket.markup.html.WebPage;
-import org.apache.wicket.mock.MockHomePage;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.resource.StringResourceStream;
@@ -27,6 +26,9 @@ import static org.assertj.core.api.Assertions.catchThrowable;
  * a Sign in link. MenuPage's menu has the detail ada@example.com and the links Profile (with an icon) and Settings.
  */
 class OatUserMenuTest {
+
+    // What WicketTester\'s home page shows
+    private static final String HOME_PAGE = "mock.home.page";
 
     /** The signed-in user's name, kept in the session as an application would. */
     static final MetaDataKey<String> USER = new MetaDataKey<>() {
@@ -61,7 +63,7 @@ class OatUserMenuTest {
         tester.clickLink("user:signIn");
 
         // then
-        tester.assertRenderedPage(SignInPage.class);
+        assertThat(tester.getLastResponseAsString()).contains("<h1>Sign in</h1>");
     }
 
     @ParameterizedTest(name = "{0}")
@@ -304,7 +306,7 @@ class OatUserMenuTest {
         tester.submitForm(SIGN_OUT);
 
         // then
-        tester.assertRenderedPage(MockHomePage.class);
+        assertThat(tester.getLastResponseAsString()).contains(HOME_PAGE);
         assertThat(tester.getSession().getMetaData(USER)).isNull();
     }
 
@@ -335,7 +337,7 @@ class OatUserMenuTest {
         tester.submitForm(SIGN_OUT);
 
         // then
-        tester.assertRenderedPage(MockHomePage.class);
+        assertThat(tester.getLastResponseAsString()).contains(HOME_PAGE);
         assertThat(tester.getSession().getMetaData(USER)).isNull();
     }
 
@@ -350,7 +352,7 @@ class OatUserMenuTest {
         tester.submitForm(SIGN_OUT);
 
         // then
-        tester.assertRenderedPage(MockHomePage.class);
+        assertThat(tester.getLastResponseAsString()).contains(HOME_PAGE);
     }
 
     @Test
@@ -442,6 +444,11 @@ class OatUserMenuTest {
     }
 
     public static class SignInPage extends MenuPage {
+
+        @Override
+        public IResourceStream getMarkupResourceStream(MarkupContainer container, Class<?> containerClass) {
+            return new StringResourceStream("<html><body><h1>Sign in</h1><div wicket:id='user'></div></body></html>");
+        }
     }
 
     public static class ProfilePage extends MenuPage {

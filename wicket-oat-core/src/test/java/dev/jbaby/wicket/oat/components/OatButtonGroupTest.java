@@ -36,7 +36,7 @@ class OatButtonGroupTest {
         assertThat(menu.getName()).isEqualTo("menu");
         assertThat(menu.getAttribute("class")).contains("buttons");
         assertThat(tester.getTagByWicketId("items").getName()).isEqualTo("li");
-        tester.assertLabel("group:items:0:button", "Left");
+        assertThat(tester.getTagsByWicketId("button").get(0).getValue()).isEqualTo("Left");
     }
 
     @Test

@@ -37,12 +37,12 @@ class OatStatCardTest {
 
         // then
         assertThat(tester.getTagByWicketId("revenue").getAttribute("class")).isEqualTo("card oat-stat");
-        tester.assertLabel("revenue:label", "Revenue");
-        tester.assertLabel("revenue:value", "48,250");
+        assertThat(tester.getTagByWicketId("label").getValue()).isEqualTo("Revenue");
+        assertThat(tester.getTagByWicketId("value").getValue()).isEqualTo("48,250");
         TagTester change = tester.getTagByWicketId("change");
         assertThat(change.getValue()).isEqualTo("+12.5%");
         assertThat(change.getAttribute("data-variant")).isEqualTo("success");
-        tester.assertLabel("revenue:footer:hint", "vs. last month");
+        assertThat(tester.getTagByWicketId("hint").getValue()).isEqualTo("vs. last month");
     }
 
     @ParameterizedTest(name = "{0}% with higher {1} -> {2} in {3}")
@@ -89,7 +89,7 @@ class OatStatCardTest {
         tester.startComponentInPage(card, Markup.of("<article wicket:id='s'><a wicket:id='extra'></a></article>"));
 
         // then
-        tester.assertInvisible("s:footer");
+        assertThat(tester.getTagByWicketId("footer")).isNull();
         assertThat(tester.getTagByWicketId("extra").getValue()).isEqualTo("Details");
     }
 
@@ -114,6 +114,6 @@ class OatStatCardTest {
         tester.startComponentInPage(orders, Markup.of("<article wicket:id='orders'></article>"));
 
         // then
-        tester.assertInvisible("orders:trend");
+        assertThat(tester.getTagByWicketId("trend")).isNull();
     }
 }

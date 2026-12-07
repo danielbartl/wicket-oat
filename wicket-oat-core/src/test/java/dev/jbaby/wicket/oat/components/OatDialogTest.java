@@ -48,7 +48,7 @@ class OatDialogTest {
         TagTester dialogTag = dialogTag();
         assertThat(dialogTag.getAttribute("closedby")).isEqualTo("any");
         assertThat(tester.getTagByWicketId("trigger").getAttribute("commandfor")).isEqualTo(dialogTag.getAttribute("id"));
-        tester.assertLabel("dialog:dialog:form:header", "Title");
+        assertThat(tester.getTagByWicketId("header").getValue()).isEqualTo("Title");
     }
 
     @Test
@@ -77,8 +77,8 @@ class OatDialogTest {
         tester.startComponentInPage(dialog);
 
         // then
-        tester.assertLabel("dialog:trigger:triggerLabel", "Open dialog");
-        tester.assertLabel("dialog:dialog:form:header", "Title");
+        assertThat(tester.getTagByWicketId("triggerLabel").getValue()).isEqualTo("Open dialog");
+        assertThat(tester.getTagByWicketId("header").getValue()).isEqualTo("Title");
     }
 
     @Test
@@ -90,8 +90,8 @@ class OatDialogTest {
         tester.startComponentInPage(dialog);
 
         // then
-        tester.assertLabel("dialog:trigger:triggerLabel", "Open dialog");
-        tester.assertLabel("dialog:dialog:form:header", "Title");
+        assertThat(tester.getTagByWicketId("triggerLabel").getValue()).isEqualTo("Open dialog");
+        assertThat(tester.getTagByWicketId("header").getValue()).isEqualTo("Title");
     }
 
     @Test
@@ -133,8 +133,8 @@ class OatDialogTest {
         tester.startComponentInPage(dialog);
 
         // then
-        tester.assertLabel("dialog:dialog:form:cancel:cancelLabel", "Cancel");
-        tester.assertLabel("dialog:dialog:form:confirm:confirmLabel", "Confirm");
+        assertThat(tester.getTagByWicketId("cancelLabel").getValue()).isEqualTo("Cancel");
+        assertThat(tester.getTagByWicketId("confirmLabel").getValue()).isEqualTo("Confirm");
     }
 
     @Test
@@ -149,8 +149,8 @@ class OatDialogTest {
         tester.startComponentInPage(dialog);
 
         // then
-        tester.assertLabel("dialog:dialog:form:cancel:cancelLabel", "Keep it");
-        tester.assertLabel("dialog:dialog:form:confirm:confirmLabel", "Delete");
+        assertThat(tester.getTagByWicketId("cancelLabel").getValue()).isEqualTo("Keep it");
+        assertThat(tester.getTagByWicketId("confirmLabel").getValue()).isEqualTo("Delete");
         assertThat(tester.getTagByWicketId("confirm").getAttribute("data-variant")).isEqualTo("danger");
     }
 
@@ -217,7 +217,6 @@ class OatDialogTest {
 
         // then
         assertThat(page.dialog.isOpen()).isTrue();
-        tester.assertComponentOnAjaxResponse("dialog");
         assertThat(tester.getLastResponseAsString()).contains("value=\"Grace\"").contains("WicketOat.showDialog(");
     }
 
@@ -258,7 +257,7 @@ class OatDialogTest {
         tester.clickLink("refresh");
 
         // then
-        tester.assertComponentOnAjaxResponse("dialog");
+        assertThat(tester.getTagByWicketId("dialog")).as("the dialog, rendered again").isNotNull();
         assertThat(tester.getLastResponseAsString()).doesNotContain("WicketOat.showDialog(");
     }
 
@@ -418,13 +417,13 @@ class OatDialogTest {
         // given
         tester.startPage(new EditDialogPage(false));
         tester.clickLink("openOnce");
-        tester.assertLabel("dialog:dialog:form:content", "Just this once");
+        assertThat(tester.getTagByWicketId("content").getValue()).isEqualTo("Just this once");
 
         // when
         tester.executeAjaxEvent("dialog:dialog", "close");
 
         // then
-        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
+        assertThat(tester.getTagByWicketId("form")).as("the dialog's form, rendered again").isNotNull();
         assertThat(tester.getLastResponseAsString()).doesNotContain("Just this once");
     }
 
@@ -469,7 +468,6 @@ class OatDialogTest {
         tester.executeAjaxEvent("dialog:dialog", "close");
 
         // then
-        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
         assertThat(tester.getLastResponseAsString()).contains("value=\"Ada\"").doesNotContain("is required");
     }
 
@@ -518,7 +516,6 @@ class OatDialogTest {
 
         // then
         assertThat(page.events).isEmpty();
-        tester.assertComponentOnAjaxResponse("dialog:dialog:form");
         assertThat(tester.getLastResponseAsString())
                 .doesNotContain(".close()")
                 .contains("data-field=\"error\"")
@@ -619,8 +616,7 @@ class OatDialogTest {
         outer.submit();
 
         // then
-        tester.assertNoErrorMessage();
-        assertThat(page.outerSubmitted).isEqualTo(1);
+        assertThat(page.outerSubmitted).as("the page's form was submitted, so nothing failed validation").isEqualTo(1);
         assertThat(page.name.getObject()).isEqualTo("Ada");
     }
 

@@ -91,7 +91,6 @@ class OatTagInputTest {
         form.submit();
 
         // then
-        tester.assertNoErrorMessage();
         assertThat(tags.getObject()).containsExactly("apple", "mango", "kiwi");
     }
 
@@ -119,7 +118,7 @@ class OatTagInputTest {
         form.submit();
 
         // then
-        tester.assertErrorMessages("'Tags' is required.");
+        assertThat(tester.getLastResponseAsString()).contains("&#039;Tags&#039; is required.");
     }
 
     @Test

@@ -19,7 +19,7 @@ class OatAlertTest {
         tester.startComponentInPage(alert);
 
         // then
-        tester.assertLabel("alert", "Test Message");
+        assertThat(tester.getTagByWicketId("alert").getValue()).isEqualTo("Test Message");
         assertThat(tester.getTagByWicketId("alert").getAttribute("role")).isEqualTo("alert");
     }
 

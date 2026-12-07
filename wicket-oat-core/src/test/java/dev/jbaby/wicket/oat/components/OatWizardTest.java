@@ -48,8 +48,8 @@ class OatWizardTest {
         tester.startComponentInPage(signUp);
 
         // then
-        tester.assertInvisible("wizard:form:back");
-        tester.assertInvisible("wizard:form:finish");
+        assertThat(tester.getTagByWicketId("back")).isNull();
+        assertThat(tester.getTagByWicketId("finish")).isNull();
     }
 
     @Test
@@ -103,8 +103,8 @@ class OatWizardTest {
 
         // then
         assertThat(stepStates()).containsExactly("done", "done", "current");
-        tester.assertInvisible("wizard:form:next");
-        tester.assertVisible("wizard:form:finish");
+        assertThat(tester.getTagByWicketId("next")).isNull();
+        assertThat(tester.getTagByWicketId("finish")).isNotNull();
     }
 
     @Test

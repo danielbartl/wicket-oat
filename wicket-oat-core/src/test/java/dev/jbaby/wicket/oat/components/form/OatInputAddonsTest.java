@@ -107,7 +107,7 @@ class OatInputAddonsTest {
         tester.startPage(FieldTestPage.class);
 
         // then
-        tester.assertRenderedPage(FieldTestPage.class);
         assertThat(tester.getTagByWicketId("prefix")).isNull();
+        assertThat(tester.getTagByWicketId("suffix")).isNull();
     }
 }

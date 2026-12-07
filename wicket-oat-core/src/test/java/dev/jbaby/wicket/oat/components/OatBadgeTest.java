@@ -25,7 +25,7 @@ class OatBadgeTest {
         TagTester tag = tester.getTagByWicketId("badge");
         assertThat(tag.getAttribute("class")).contains("badge");
         assertThat(tag.getAttribute("data-variant")).isEqualTo("success");
-        tester.assertLabel("badge", "New");
+        assertThat(tester.getTagByWicketId("badge").getValue()).isEqualTo("New");
     }
 
     @Test

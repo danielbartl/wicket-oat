@@ -44,8 +44,8 @@ class OatBreadcrumbTest {
 
         // then
         assertThat(labels("items")).containsExactlyElementsOf(FOLDERS);
-        tester.assertInvisible("breadcrumb:list:more");
-        tester.assertInvisible("breadcrumb:list:currentItem");
+        assertThat(tester.getTagByWicketId("more")).isNull();
+        assertThat(tester.getTagByWicketId("currentItem")).isNull();
         assertThat(tester.getTagByWicketId("breadcrumb").getAttribute("aria-label")).isEqualTo("Breadcrumb");
     }
 
@@ -63,8 +63,7 @@ class OatBreadcrumbTest {
         render(breadcrumb);
 
         // then
-        tester.assertVisible("breadcrumb:list:items:0:separator");
-        tester.assertInvisible("breadcrumb:list:items:2:separator");
+        assertThat(tester.getTagsByWicketId("separator")).hasSize(2);
         assertThat(currentPages()).singleElement().extracting(TagTester::getValue).asString().contains("Breadcrumb");
     }
 
@@ -121,9 +120,7 @@ class OatBreadcrumbTest {
 
         // then
         assertThat(currentPages()).singleElement().extracting(TagTester::getValue).asString().contains("Breadcrumb");
-        tester.assertVisible("breadcrumb:list:items:0:separator");
-        tester.assertVisible("breadcrumb:list:tail:4:separator");
-        tester.assertInvisible("breadcrumb:list:tail:5:separator");
+        assertThat(tester.getTagsByWicketId("separator")).as("the first level's and the one before the last").hasSize(2);
     }
 
     @Test
@@ -156,7 +153,7 @@ class OatBreadcrumbTest {
 
         // then
         assertThat(labels("items")).containsExactlyElementsOf(FOLDERS);
-        tester.assertInvisible("breadcrumb:list:more");
+        assertThat(tester.getTagByWicketId("more")).isNull();
     }
 
     @Test
@@ -197,8 +194,8 @@ class OatBreadcrumbTest {
         render(breadcrumb);
 
         // then
-        tester.assertInvisible("breadcrumb:list:currentItem");
-        tester.assertInvisible("breadcrumb:list:items:1:separator");
+        assertThat(tester.getTagByWicketId("currentItem")).isNull();
+        assertThat(tester.getTagsByWicketId("separator")).as("only the first level's").hasSize(1);
         assertThat(currentPages()).singleElement().extracting(TagTester::getValue).asString().contains("Projects");
     }
 
@@ -251,7 +248,7 @@ class OatBreadcrumbTest {
         render(breadcrumb);
 
         // then
-        tester.assertInvisible("breadcrumb");
+        assertThat(tester.getTagByWicketId("breadcrumb")).isNull();
         assertThat(tester.getLastResponseAsString()).doesNotContain("<nav");
     }
 
@@ -264,7 +261,7 @@ class OatBreadcrumbTest {
         render(breadcrumb);
 
         // then
-        tester.assertInvisible("breadcrumb");
+        assertThat(tester.getTagByWicketId("breadcrumb")).isNull();
     }
 
     @Test

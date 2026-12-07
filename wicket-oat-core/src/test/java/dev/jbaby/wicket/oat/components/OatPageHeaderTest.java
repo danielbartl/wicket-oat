@@ -37,8 +37,8 @@ class OatPageHeaderTest {
 
         // then
         assertThat(tester.getTagByWicketId("header").getAttribute("class")).isEqualTo("oat-page-header");
-        tester.assertLabel("header:title", "Invoices");
-        tester.assertLabel("header:subtitle", "23 open");
+        assertThat(tester.getTagByWicketId("title").getValue()).isEqualTo("Invoices");
+        assertThat(tester.getTagByWicketId("subtitle").getValue()).isEqualTo("23 open");
         assertThat(tester.getTagByWicketId("new").getValue()).isEqualTo("New invoice");
     }
 
@@ -67,9 +67,9 @@ class OatPageHeaderTest {
         tester.startComponentInPage(header, Markup.of("<header wicket:id='orders'></header>"));
 
         // then
-        tester.assertLabel("orders:title", "orders");
-        tester.assertInvisible("orders:subtitle");
-        tester.assertInvisible("orders:breadcrumb");
+        assertThat(tester.getTagByWicketId("title").getValue()).isEqualTo("orders");
+        assertThat(tester.getTagByWicketId("subtitle")).isNull();
+        assertThat(tester.getTagByWicketId("breadcrumb")).isNull();
     }
 
     @Test

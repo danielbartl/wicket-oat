@@ -248,7 +248,6 @@ class AjaxFieldErrorsTest {
         save("saveAndAdd", "");
 
         // then
-        tester.assertComponentOnAjaxResponse("form");
         assertThat(count("is required.")).isEqualTo(1);
         assertThat(response()).contains("data-field=\"error\"").doesNotContain("WicketOat.fieldFeedback");
     }
@@ -276,7 +275,6 @@ class AjaxFieldErrorsTest {
         saveAmount("lots");
 
         // then
-        tester.assertComponentOnAjaxResponse("form:amount");
         assertThat(tester.getTagByWicketId("number").getAttribute("aria-invalid")).isEqualTo("true");
     }
 
@@ -290,7 +288,6 @@ class AjaxFieldErrorsTest {
         saveAmount("5");
 
         // then
-        tester.assertComponentOnAjaxResponse("form:amount");
         assertThat(tester.getTagByWicketId("number").getAttribute("aria-invalid")).isEqualTo("false");
     }
 

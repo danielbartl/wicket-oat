@@ -81,8 +81,7 @@ class OatActionsColumnTest {
         tester.executeAjaxEvent(MARK_INV_2_AS_PAID, "click");
 
         // then
-        tester.assertComponentOnAjaxResponse("table:table:body:rows:2:cells:8");
-        assertThat(tester.getLastResponseAsString()).doesNotContain("Mark as paid").contains("Wicket.Focus.setFocusOnId('" + inv2Actions + "')");
+        assertThat(tester.getLastResponseAsString()).contains("aria-label=\"Actions\"").doesNotContain("Mark as paid").contains("Wicket.Focus.setFocusOnId('" + inv2Actions + "')");
     }
 
     private static void markInv2AsPaidElsewhere(InvoiceTablePage page) {

@@ -107,7 +107,7 @@ class OatCookieConsentTest {
         tester.startComponentInPage(new OatCookieConsent("cookies"));
 
         // then
-        tester.assertInvisible("cookies");
+        assertThat(tester.getLastResponseAsString()).doesNotContain("We use cookies");
         assertThat(OatCookieConsent.isAnswered()).isTrue();
         assertThat(OatCookieConsent.isAccepted()).isFalse();
     }

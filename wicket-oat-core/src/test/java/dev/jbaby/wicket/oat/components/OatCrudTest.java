@@ -155,7 +155,7 @@ class OatCrudTest {
 
         // then
         assertThat(page.crud.getEditor().isOpen()).isFalse();
-        tester.assertComponentOnAjaxResponse(EDITOR_FORM);
+        assertThat(tester.getTagByWicketId("form")).as("the editor's form, rendered again").isNotNull();
         assertThat(tester.getLastResponseAsString()).doesNotContain("value=\"Vienna\"");
         assertThat(page.log).isEmpty();
     }

@@ -63,9 +63,9 @@ class OatLoginFormTest {
 
         // then
         assertThat(tester.getLastResponseAsString()).contains(">Sign in</button>");
-        tester.assertInvisible("login:form:failed");
-        tester.assertInvisible("login:form:rememberMe");
-        tester.assertInvisible("login:form:forgot");
+        assertThat(tester.getTagByWicketId("failed")).isNull();
+        assertThat(tester.getTagByWicketId("rememberMe")).isNull();
+        assertThat(tester.getTagByWicketId("forgot")).isNull();
     }
 
     @Test
@@ -106,7 +106,7 @@ class OatLoginFormTest {
         signIn("ada", "secret");
 
         // then
-        tester.assertRenderedPage(MembersPage.class);
+        assertThat(tester.getLastResponseAsString()).contains("Members only");
     }
 
     @Test
@@ -118,7 +118,7 @@ class OatLoginFormTest {
         signIn("ada", "secret");
 
         // then
-        tester.assertRenderedPage(tester.getApplication().getHomePage());
+        assertThat(tester.getLastResponseAsString()).contains("mock.home.page"); // what WicketTester's home page shows
     }
 
     @Test
@@ -160,7 +160,7 @@ class OatLoginFormTest {
 
         // then
         assertThat(tester.getTagByWicketId("forgot").getValue()).contains("Forgot your password?");
-        tester.assertVisible("login:form:rememberMe");
+        assertThat(tester.getTagByWicketId("rememberMe")).isNotNull();
     }
 
     @Test

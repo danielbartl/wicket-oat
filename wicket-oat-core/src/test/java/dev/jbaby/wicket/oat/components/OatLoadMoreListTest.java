@@ -63,7 +63,7 @@ class OatLoadMoreListTest {
 
         // then
         assertThat(tester.getLastResponseAsString()).contains("Item 45");
-        tester.assertInvisible("numbers:more");
+        assertThat(tester.getTagByWicketId("more")).isNull();
     }
 
     @Test
@@ -75,7 +75,7 @@ class OatLoadMoreListTest {
         tester.startComponentInPage(numbers);
 
         // then
-        tester.assertInvisible("numbers:more");
+        assertThat(tester.getTagByWicketId("more")).isNull();
     }
 
     @Test

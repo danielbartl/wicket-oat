@@ -36,8 +36,8 @@ class OatAccordionTest {
         tester.startComponentInPage(accordion, Markup.of(ACCORDION));
 
         // then
-        tester.assertLabel("faq:0:title", "Shipping");
-        tester.assertLabel("faq:1:content", "About Returns");
+        assertThat(tester.getTagsByWicketId("title").get(0).getValue()).isEqualTo("Shipping");
+        assertThat(tester.getTagsByWicketId("content").get(1).getValue()).isEqualTo("About Returns");
     }
 
     @Test
@@ -52,7 +52,7 @@ class OatAccordionTest {
         tester.startComponentInPage(accordion, Markup.of(ACCORDION));
 
         // then
-        tester.assertLabel("faq:1:content", "About Returns");
+        assertThat(tester.getTagsByWicketId("content").get(1).getValue()).isEqualTo("About Returns");
     }
 
     @Test
@@ -83,7 +83,7 @@ class OatAccordionTest {
         tester.startComponentInPage(accordion, Markup.of(ACCORDION));
 
         // then
-        tester.assertLabel("faq:0:title", "Title 1");
+        assertThat(tester.getTagsByWicketId("title").get(0).getValue()).isEqualTo("Title 1");
         assertThat(tagsNamed("details"))
                 .extracting(item -> item.getAttribute("name")).containsOnlyNulls();
     }

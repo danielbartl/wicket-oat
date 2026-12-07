@@ -2,7 +2,6 @@ package dev.jbaby.wicket.oat.components.form;
 
 import dev.jbaby.wicket.oat.components.OatDialog;
 import org.apache.wicket.MarkupContainer;
-import org.apache.wicket.extensions.ajax.markup.html.autocomplete.AutoCompleteBehavior;
 import org.apache.wicket.markup.IMarkupResourceStreamProvider;
 import org.apache.wicket.markup.Markup;
 import org.apache.wicket.markup.html.WebPage;
@@ -10,6 +9,7 @@ import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.request.Url;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.resource.StringResourceStream;
 import org.apache.wicket.util.tester.FormTester;
@@ -22,6 +22,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
@@ -31,6 +33,9 @@ import static org.assertj.core.api.Assertions.catchThrowable;
  * object chosen. Text that is no suggestion is rejected, unless the field accepts free text.
  */
 class OatAutoCompleteFieldTest {
+
+    // The script that sets up a field's suggestions, with the URL it asks them from
+    private static final Pattern AUTOCOMPLETE_URL = Pattern.compile("new Wicket\\.AutoComplete\\(\\{\"u\":\"([^\"]+)\"");
 
     private static final Customer ACME_GMBH = new Customer(1, "ACME GmbH");
     private static final Customer ACME_LTD = new Customer(2, "Acme Ltd");
@@ -61,11 +66,10 @@ class OatAutoCompleteFieldTest {
     @Test
     void givenAtMostOneSuggestion_whenTheUserTypesAcme_thenTheServerSuggestsTheFirstMatchOnly() {
         // given
-        OatAutoCompleteField<Customer> customer = customerField(new Model<>()).setMaxChoices(1);
-        startInAForm(customer);
+        tester.startPage(new CustomerFormPage(customerField(new Model<>()).setMaxChoices(1)));
 
         // when
-        type(customer, "acme");
+        type("acme");
 
         // then
         assertThat(tester.getLastResponseAsString()).contains("<li textvalue=\"ACME GmbH\"").doesNotContain("Acme Ltd");
@@ -164,10 +168,12 @@ class OatAutoCompleteFieldTest {
                 .toList();
     }
 
-    /** What Wicket's script asks the server as the user types. */
-    private void type(OatAutoCompleteField<?> field, String text) {
+    /** What Wicket's script on the page asks the server as the user types. */
+    private void type(String text) {
+        Matcher script = AUTOCOMPLETE_URL.matcher(tester.getLastResponseAsString());
+        assertThat(script.find()).as("the page sets up the field's suggestions").isTrue();
         tester.getRequest().getPostParameters().setParameterValue("q", text);
-        tester.executeBehavior(field.getInput().getBehaviors(AutoCompleteBehavior.class).get(0));
+        tester.executeAjaxUrl(Url.parse(script.group(1)));
     }
 
     private FormTester startInAForm(OatAutoCompleteField<?> field) {
@@ -178,6 +184,19 @@ class OatAutoCompleteFieldTest {
     }
 
     record Customer(long id, String name) implements Serializable {
+    }
+
+    /** A page with the customer field in a form, and the script that sets up its suggestions in its head. */
+    public static class CustomerFormPage extends WebPage implements IMarkupResourceStreamProvider {
+
+        public CustomerFormPage(OatAutoCompleteField<Customer> customer) {
+            add(new Form<Void>("form").add(customer));
+        }
+
+        @Override
+        public IResourceStream getMarkupResourceStream(MarkupContainer container, Class<?> containerClass) {
+            return new StringResourceStream("<html><head></head><body><form wicket:id='form'><div wicket:id='customer'></div></form></body></html>");
+        }
     }
 
     /** Both kinds of autocomplete field in a dialog. */

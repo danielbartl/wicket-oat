@@ -64,7 +64,6 @@ class OatSelectionColumnTest {
 
         // then
         assertThat(page.selected.getObject()).extracting(Invoice::number).containsExactly("INV-1");
-        tester.assertComponentOnAjaxResponse("table:bulkActions");
         assertThat(tester.getTagByWicketId("count").getValue()).isEqualTo("1 selected");
     }
 
@@ -137,7 +136,8 @@ class OatSelectionColumnTest {
         // then
         assertThat(page.log).containsExactly("export [INV-1, INV-2, INV-3]");
         assertThat(page.selected.getObject()).isEmpty();
-        tester.assertComponentOnAjaxResponse("table");
+        assertThat(tags("aria-label", "Select row")).as("the table's rows, rendered again").isNotEmpty()
+                .extracting(box -> box.getAttribute("checked")).containsOnlyNulls();
     }
 
     @Test

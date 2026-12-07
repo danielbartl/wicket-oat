@@ -56,6 +56,6 @@ class OatMobileLayoutTest {
 
         // then
         assertThat(tester.getTagByWicketId("html").getAttribute("lang")).isNotBlank();
-        tester.assertLabel("appTitle", "Wicket Oat Application");
+        assertThat(tester.getTagByWicketId("appTitle").getValue()).isEqualTo("Wicket Oat Application");
     }
 }

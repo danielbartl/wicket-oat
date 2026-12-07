@@ -45,8 +45,8 @@ class OatConfirmDialogTest {
 
         // then
         assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(");
-        tester.assertLabel("confirm:dialog:form:header", "Delete invoice?");
-        tester.assertLabel("confirm:dialog:form:content", "This can&#039;t be undone.");
+        assertThat(tester.getTagByWicketId("header").getValue()).isEqualTo("Delete invoice?");
+        assertThat(tester.getTagByWicketId("content").getValue()).isEqualTo("This can&#039;t be undone.");
         assertThat(confirmButton().getAttribute("data-variant")).isEqualTo("danger");
     }
 
@@ -127,9 +127,9 @@ class OatConfirmDialogTest {
         tester.executeAjaxEvent("archive", "click");
 
         // then
-        tester.assertLabel("confirm:dialog:form:header", "Archive invoice?");
-        tester.assertLabel("confirm:dialog:form:confirm:confirmLabel", "Archive");
-        tester.assertInvisible("confirm:dialog:form:content");
+        assertThat(tester.getTagByWicketId("header").getValue()).isEqualTo("Archive invoice?");
+        assertThat(tester.getTagByWicketId("confirmLabel").getValue()).isEqualTo("Archive");
+        assertThat(tester.getTagByWicketId("content")).isNull();
     }
 
     @Test
@@ -171,7 +171,7 @@ class OatConfirmDialogTest {
 
         // then
         assertThat(page.confirm.isOpen()).isTrue();
-        tester.assertLabel("confirm:dialog:form:header", "Really delete all 12 invoices?");
+        assertThat(tester.getTagByWicketId("header").getValue()).isEqualTo("Really delete all 12 invoices?");
         assertThat(tester.getLastResponseAsString()).contains("WicketOat.showDialog(").doesNotContain(".close()");
         assertThat(page.done).isEmpty();
     }

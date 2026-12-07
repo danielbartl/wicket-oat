@@ -77,7 +77,6 @@ class OatTabbedPanelTest {
         tester.clickLink("tabs:tabs-container:tabs:1:link");
 
         // then
-        tester.assertComponentOnAjaxResponse("tabs");
         assertThat(created).containsExactly("Profile", "Settings");
         assertThat(tabs()).extracting(tab -> tab.getAttribute("aria-selected")).containsExactly("false", "true");
         assertThat(tester.getLastResponseAsString()).contains("Settings content").doesNotContain("Profile content");

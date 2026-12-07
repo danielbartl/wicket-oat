@@ -97,7 +97,7 @@ class OatFilterTest {
         // then
         assertThat(page.status.getObject()).isEqualTo("overdue");
         assertThat(page.changes).isEqualTo(1);
-        tester.assertComponentOnAjaxResponse("shown");
+        assertThat(tester.getTagByWicketId("shown").getValue()).isEqualTo("overdue");
     }
 
     @Test

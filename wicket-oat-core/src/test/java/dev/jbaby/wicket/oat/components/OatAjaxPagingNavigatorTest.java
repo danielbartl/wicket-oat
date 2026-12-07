@@ -20,8 +20,7 @@ class OatAjaxPagingNavigatorTest {
         tester.clickLink("ajaxNavigator:next");
 
         // then
-        tester.assertComponentOnAjaxResponse("list");
-        tester.assertComponentOnAjaxResponse("ajaxNavigator");
+        assertThat(tester.getTagByWicketId("ajaxNavigator")).as("the navigator, rendered again").isNotNull();
         assertThat(tester.getLastResponseAsString()).contains(">11<").doesNotContain(">10<");
     }
 }

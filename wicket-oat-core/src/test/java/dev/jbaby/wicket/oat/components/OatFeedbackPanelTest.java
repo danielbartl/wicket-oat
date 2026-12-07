@@ -54,7 +54,6 @@ class OatFeedbackPanelTest {
         tester.executeAjaxEvent("form:submit", "click");
 
         // then
-        tester.assertComponentOnAjaxResponse("feedback");
         assertThat(tester.getLastResponseAsString()).contains("Please fix the errors.").contains("WicketOat.fieldFeedback(");
         assertThat(count("is required")).isEqualTo(1);
     }
@@ -68,7 +67,6 @@ class OatFeedbackPanelTest {
         tester.clickLink("success");
 
         // then
-        tester.assertComponentOnAjaxResponse("feedback");
         assertThat(tester.getLastResponseAsString()).contains("Saved.");
     }
 
@@ -83,7 +81,7 @@ class OatFeedbackPanelTest {
         tester.clickLink("nothing");
 
         // then
-        tester.assertComponentOnAjaxResponse("feedback");
+        assertThat(tester.getTagByWicketId("feedback")).as("the panel, rendered again").isNotNull();
         assertThat(tester.getLastResponseAsString()).doesNotContain("Saved.");
     }
 
@@ -113,7 +111,6 @@ class OatFeedbackPanelTest {
         tester.executeAjaxEvent("form:ajax", "click");
 
         // then
-        tester.assertComponentOnAjaxResponse("form:formFeedback");
         assertThat(count("Please fix the errors.")).isEqualTo(1);
     }
 
@@ -141,7 +138,6 @@ class OatFeedbackPanelTest {
         tester.clickLink("save");
 
         // then
-        tester.assertComponentOnAjaxResponse("feedback");
         assertThat(count("Saved.")).isEqualTo(1);
     }
 

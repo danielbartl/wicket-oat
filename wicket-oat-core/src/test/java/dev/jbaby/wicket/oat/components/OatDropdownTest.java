@@ -51,7 +51,7 @@ class OatDropdownTest {
         tester.startComponentInPage(dropdown);
 
         // then
-        tester.assertLabel("dropdown:trigger:triggerLabel", "Options");
+        assertThat(tester.getTagByWicketId("triggerLabel").getValue()).isEqualTo("Options");
     }
 
     @Test
@@ -64,7 +64,7 @@ class OatDropdownTest {
         tester.startComponentInPage(dropdown);
 
         // then
-        tester.assertLabel("dropdown:trigger:triggerLabel", "Options");
+        assertThat(tester.getTagByWicketId("triggerLabel").getValue()).isEqualTo("Options");
         assertThat(labels()).containsExactly("Profile", "Logout");
     }
 

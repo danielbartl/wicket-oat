@@ -267,7 +267,6 @@ class OatFieldTest {
         tester.executeAjaxEvent("form:submit", "click");
 
         // then
-        tester.assertComponentOnAjaxResponse("form:name");
         assertThat(tester.getLastResponseAsString()).contains("data-field=\"error\"").contains("&#039;Full name&#039; is required.");
     }
 

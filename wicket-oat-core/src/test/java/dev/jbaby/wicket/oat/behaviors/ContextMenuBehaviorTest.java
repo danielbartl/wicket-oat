@@ -8,6 +8,7 @@ import org.apache.wicket.markup.Markup;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.model.Model;
+import org.apache.wicket.request.Url;
 import org.apache.wicket.util.resource.IResourceStream;
 import org.apache.wicket.util.resource.StringResourceStream;
 import org.apache.wicket.util.tester.WicketTester;
@@ -60,7 +61,7 @@ class ContextMenuBehaviorTest {
         startOnARow(menu);
 
         // when
-        choose(menu, "1");
+        choose("1");
 
         // then
         assertThat(ran).containsExactly("delete");
@@ -73,7 +74,7 @@ class ContextMenuBehaviorTest {
         startOnARow(menu);
 
         // when
-        choose(menu, "7");
+        choose("7");
 
         // then
         assertThat(ran).isEmpty();
@@ -104,9 +105,9 @@ class ContextMenuBehaviorTest {
     }
 
     /** What wicket-oat.js sends when the user chooses the entry at the index. */
-    private void choose(ContextMenuBehavior menu, String index) {
+    private void choose(String index) {
         tester.getRequest().getPostParameters().setParameterValue("action", index);
-        tester.executeBehavior(menu);
+        tester.executeAjaxUrl(Url.parse(tester.getTagByWicketId("row").getAttribute("data-oat-context-url")));
     }
 
     /** A page with a context menu, to see its header contributions. */

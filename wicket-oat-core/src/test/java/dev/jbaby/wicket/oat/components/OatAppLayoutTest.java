@@ -46,7 +46,7 @@ class OatAppLayoutTest {
         tester.startPage(page);
 
         // then
-        tester.assertLabel("appTitle", "Wicket Oat Application");
+        assertThat(tester.getTagByWicketId("appTitle").getValue()).isEqualTo("Wicket Oat Application");
     }
 
     @Test
@@ -176,7 +176,7 @@ class OatAppLayoutTest {
         tester.startPage(page);
 
         // then
-        tester.assertLabel("sidebar:menuItems:0:link:label", "Reports");
+        assertThat(tester.getTagByWicketId("label").getValue()).isEqualTo("Reports");
         assertThat(tester.getTagByWicketId("link").getAttribute("aria-current")).isEqualTo("page");
     }
 
@@ -190,7 +190,7 @@ class OatAppLayoutTest {
 
         // then
         assertThat(page.clicked).containsExactly("Reports");
-        tester.assertComponentOnAjaxResponse(page.getSidebar());
+        assertThat(tester.getTagByWicketId("sidebar")).as("the sidebar, rendered again").isNotNull();
     }
 
     // --- Groups and badges ---

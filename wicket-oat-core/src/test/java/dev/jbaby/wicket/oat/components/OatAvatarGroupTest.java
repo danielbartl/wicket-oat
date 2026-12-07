@@ -35,8 +35,8 @@ class OatAvatarGroupTest {
 
         // then
         assertThat(tester.getTagByWicketId("group").getAttribute("role")).isEqualTo("group");
-        tester.assertLabel("group:avatars:0:label", "JD");
-        tester.assertLabel("group:avatars:1:label", "AS");
+        assertThat(tester.getTagsByWicketId("label").get(0).getValue()).isEqualTo("JD");
+        assertThat(tester.getTagsByWicketId("label").get(1).getValue()).isEqualTo("AS");
     }
 
     @Test

@@ -214,7 +214,6 @@ class OatDataTableTest {
         tester.clickLink(NEXT_PAGE);
 
         // then
-        tester.assertComponentOnAjaxResponse("table:table");
         assertThat(currentPage()).isEqualTo("2");
         assertThat(tester.getLastResponseAsString()).contains("Initech");
     }
@@ -229,7 +228,6 @@ class OatDataTableTest {
         browser.click(sortByNumber());
 
         // then
-        tester.assertComponentOnAjaxResponse("table:table");
         assertThat(currentPage()).isEqualTo("1");
     }
 

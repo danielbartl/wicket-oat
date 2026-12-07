@@ -46,8 +46,8 @@ class OatAvatarTest {
 
         // then
         assertThat(tester.getTagByWicketId("container").getAttribute("class")).contains("large");
-        tester.assertInvisible("avatar:container:img");
-        tester.assertLabel("avatar:container:initials", "JB");
+        assertThat(tester.getTagByWicketId("img")).isNull();
+        assertThat(tester.getTagByWicketId("initials").getValue()).isEqualTo("JB");
     }
 
     @Test
@@ -60,7 +60,7 @@ class OatAvatarTest {
 
         // then
         assertThat(tester.getTagByWicketId("img").getAttribute("alt")).isEmpty();
-        tester.assertLabel("avatar:container:initials", "AL");
+        assertThat(tester.getTagByWicketId("initials").getValue()).isEqualTo("AL");
     }
 
     @Test
@@ -73,7 +73,7 @@ class OatAvatarTest {
 
         // then
         assertThat(tester.getTagByWicketId("img").getAttribute("alt")).isNull();
-        tester.assertInvisible("avatar:container:initials");
+        assertThat(tester.getTagByWicketId("initials")).isNull();
     }
 
     @Test
@@ -109,8 +109,8 @@ class OatAvatarTest {
         tester.startPage(new AvatarPage(avatar));
 
         // then
-        tester.assertInvisible("avatar:container:img");
-        tester.assertLabel("avatar:container:initials", "AL");
+        assertThat(tester.getTagByWicketId("img")).isNull();
+        assertThat(tester.getTagByWicketId("initials").getValue()).isEqualTo("AL");
         assertThat(tester.getLastResponseAsString()).doesNotContain("wicket-oat.js");
     }
 
@@ -150,7 +150,7 @@ class OatAvatarTest {
 
         // then
         assertThat(tester.getTagByWicketId("img").getAttribute("src")).isEqualTo("/grace.png");
-        tester.assertLabel("avatar:container:initials", "GH");
+        assertThat(tester.getTagByWicketId("initials").getValue()).isEqualTo("GH");
     }
 
     @Test
@@ -164,7 +164,7 @@ class OatAvatarTest {
         tester.startComponentInPage(avatar);
 
         // then
-        tester.assertLabel("avatar:container:initials", "GH");
+        assertThat(tester.getTagByWicketId("initials").getValue()).isEqualTo("GH");
     }
 
     @ParameterizedTest(name = "\"{0}\" -> {1}")

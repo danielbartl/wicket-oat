@@ -38,9 +38,9 @@ class OatTabsTest {
 
         // then
         assertThat(tester.getTagByWicketId("tablist").getAttribute("role")).isEqualTo("tablist");
-        tester.assertLabel("tabs:tablist:tabButtons:0:tabLabel", "Account");
-        tester.assertLabel("tabs:tablist:tabButtons:1:tabLabel", "Password");
-        tester.assertLabel("tabs:tabPanels:0:panelContent", "Content for Account");
-        tester.assertLabel("tabs:tabPanels:1:panelContent", "Content for Password");
+        assertThat(tester.getTagsByWicketId("tabLabel").get(0).getValue()).isEqualTo("Account");
+        assertThat(tester.getTagsByWicketId("tabLabel").get(1).getValue()).isEqualTo("Password");
+        assertThat(tester.getTagsByWicketId("panelContent").get(0).getValue()).isEqualTo("Content for Account");
+        assertThat(tester.getTagsByWicketId("panelContent").get(1).getValue()).isEqualTo("Content for Password");
     }
 }

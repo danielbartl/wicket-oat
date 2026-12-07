@@ -47,7 +47,7 @@ class OatHtmlTest {
         tester.startPage(page);
 
         // then
-        tester.assertLabel("greeting", "Hello");
+        assertThat(tester.getTagByWicketId("greeting").getValue()).isEqualTo("Hello");
     }
 
     /** A base page of an app's own, not an Oat layout. */

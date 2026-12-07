@@ -75,9 +75,8 @@ final class FormsScenarios {
                                 Model.of(new DateRange(LocalDate.of(2026, 11, 2), LocalDate.of(2026, 11, 6)))).setRequired(true))).asBlock(),
 
                 Scenario.of("autocomplete", "OatAutoCompleteField", ".setChoices(text -> customers.search(text)).setDisplay(Customer::name)", """
-                        <form wicket:id="form"><div wicket:id="customer"></div></form>
-                        <p class="text-light small">Type e.g. "ac".</p>""", c -> form(c).add(
-                        new OatAutoCompleteField<String>("customer", "Customer", Model.of())
+                        <form wicket:id="form"><div wicket:id="customer"></div></form>""", c -> form(c).add(
+                        new OatAutoCompleteField<String>("customer", Model.of("Customer"), Model.of(), Model.of("Type e.g. \"ac\"."))
                                 .setChoices(text -> search(CUSTOMERS, text)))).asBlock(),
 
                 Scenario.of("login-form", "OatLoginForm", "protected boolean signIn(String user, String password, boolean rememberMe)", """
@@ -94,15 +93,19 @@ final class FormsScenarios {
                                 .setSuggestions(List.of("Call", "Meeting", "Email", "Complaint"))
                                 .setPlaceholder("Start typing…"))).asBlock(),
 
-                Scenario.of("fieldset", "OatFieldset + grid behaviors", "new OatFieldset(\"billing\") · field.add(Oat.Behaviors.col(8))", """
+                Scenario.of("fieldset", "OatFieldset + grid behaviors", "fieldset.add(Oat.Behaviors.row()) · field.add(Oat.Behaviors.col(8))", """
                         <form wicket:id="form">
                             <fieldset wicket:id="billing">
                                 <div wicket:id="street"></div>
                                 <div wicket:id="city"></div>
                             </fieldset>
-                        </form>""", c -> form(c).add(new OatFieldset("billing", "Billing address").add(
-                        new OatTextField<>("street", "Street", Model.of("Main Street 1")).add(Oat.Behaviors.col(8)),
-                        new OatTextField<>("city", "City", Model.of("Vienna")).add(Oat.Behaviors.col(4))))).asBlock().asWide(),
+                        </form>""", c -> {
+                    OatFieldset billing = new OatFieldset("billing", "Billing address");
+                    billing.add(Oat.Behaviors.row());
+                    billing.add(new OatTextField<>("street", "Street", Model.of("Main Street 1")).add(Oat.Behaviors.col(8)),
+                            new OatTextField<>("city", "City", Model.of("Vienna")).add(Oat.Behaviors.col(4)));
+                    form(c).add(billing);
+                }).asBlock().asWide(),
 
                 Scenario.of("multi-select", "OatMultiSelectField", ".setChoices(text -> users.search(text)).setDisplay(User::name)", """
                         <form wicket:id="form"><div wicket:id="notify"></div></form>""", c -> form(c).add(

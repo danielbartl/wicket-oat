@@ -121,8 +121,8 @@ final class DataDisplayScenarios {
     private static final List<String> CATEGORIES = List.of("Hardware", "Accessories", "Software");
 
     private static final List<Month> MONTHS = List.of(
-            new Month("Jan", 84_200, 71_300), new Month("Feb", 79_800, 69_900), new Month("Mar", 92_400, 78_100),
-            new Month("Apr", 96_100, 80_400), new Month("May", 101_700, 86_200), new Month("Jun", 98_300, 90_800));
+            new Month("Jul", 104_900, 88_700), new Month("Aug", 97_600, 84_300), new Month("Sep", 112_300, 95_600),
+            new Month("Oct", 118_400, 99_100), new Month("Nov", 121_900, 104_200), new Month("Dec", 128_400, 111_800));
 
     private DataDisplayScenarios() {
     }
@@ -271,7 +271,7 @@ final class DataDisplayScenarios {
                                 }
                             })
                             .setOnDelete((target, product) -> products.remove(product)));
-                }).asBlock(),
+                }).asBlock().asWide(),
 
                 Scenario.of("row-details", "Row details, editing in place, columns, CSV",
                         "OatRowDetailsColumn · OatEditableColumn · table.setColumnChooser(true) · setCsvExport(\"invoices.csv\")", """

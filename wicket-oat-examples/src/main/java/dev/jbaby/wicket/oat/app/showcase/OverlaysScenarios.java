@@ -1,6 +1,5 @@
 package dev.jbaby.wicket.oat.app.showcase;
 
-import dev.jbaby.wicket.oat.Oat;
 import dev.jbaby.wicket.oat.OatVariant;
 import dev.jbaby.wicket.oat.behaviors.ButtonBehavior;
 import dev.jbaby.wicket.oat.components.OatButton;
@@ -9,7 +8,7 @@ import dev.jbaby.wicket.oat.components.OatDialog;
 import dev.jbaby.wicket.oat.components.OatDrawer;
 import dev.jbaby.wicket.oat.components.OatDropdown;
 import dev.jbaby.wicket.oat.components.OatPopover;
-import dev.jbaby.wicket.oat.components.OatTabbedPanel;
+import dev.jbaby.wicket.oat.components.OatTabs;
 import dev.jbaby.wicket.oat.components.form.OatDropdownChoice;
 import dev.jbaby.wicket.oat.components.form.OatSwitch;
 import dev.jbaby.wicket.oat.components.form.OatTextArea;
@@ -19,6 +18,7 @@ import org.apache.wicket.markup.html.panel.Fragment;
 import org.apache.wicket.model.Model;
 
 import java.util.List;
+import java.util.Locale;
 
 /** The showcase's Overlays group: dialogs, menus, tabs, popovers and drawers. */
 final class OverlaysScenarios {
@@ -41,13 +41,17 @@ final class OverlaysScenarios {
                                 item -> item, (target, item) -> {
                                 }))),
 
-                Scenario.of("tabs", "OatTabbedPanel / OatTabs", "Oat.tab(\"Account\", AccountPanel::new)", """
-                        <div wicket:id="settings"></div>
-                        <wicket:fragment wicket:id="account"><p>Manage your account here.</p></wicket:fragment>
-                        <wicket:fragment wicket:id="password"><p>Change your password here.</p></wicket:fragment>""", c -> c.add(
-                        new OatTabbedPanel<>("settings", List.of(
-                                Oat.tab("Account", id -> new Fragment(id, "account", c)),
-                                Oat.tab("Password", id -> new Fragment(id, "password", c)))))).asBlock(),
+                // OatTabs, switched in the browser, so the tabs also work on the website
+                Scenario.of("tabs", "OatTabbedPanel / OatTabs", "OatTabs.of(id, tabs, (item, tab) -> ..., (item, tab) -> ...)", """
+                        <ot-tabs wicket:id="settings">
+                            <div wicket:id="tablist" role="tablist">
+                                <button wicket:id="tabButtons" type="button" role="tab"><span wicket:id="label"></span></button>
+                            </div>
+                            <div wicket:id="tabPanels" role="tabpanel"><p wicket:id="text"></p></div>
+                        </ot-tabs>""", c -> c.add(OatTabs.of("settings", Model.ofList(List.of("Account", "Password")),
+                        (item, tab) -> item.add(new Label("label", tab)),
+                        (item, tab) -> item.add(new Label("text", ("Account".equals(tab) ? "Manage your " : "Change your ")
+                                + tab.toLowerCase(Locale.ROOT) + " here."))))).asBlock(),
 
                 Scenario.of("confirm-dialog", "OatConfirmDialog", "confirm.ask(target, \"Delete invoice?\", detail, t -> ...)", """
                         <button wicket:id="delete"></button>

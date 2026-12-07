@@ -124,7 +124,7 @@ final class NavigationScenarios {
                                 .setSubtitle("Customer since 2019 · Vienna")
                                 .setBreadcrumb(List.of(MenuItem.of("Home", HomePage.class), MenuItem.of("Customers", CustomersPage.class)))
                                 .add(OatButton.onClick("note", "Quick note", Scenarios.NOTHING).setStyle(ButtonBehavior.Style.OUTLINE),
-                                        OatButton.onClick("invoice", "New invoice", Scenarios.NOTHING)))).asBlock(),
+                                        OatButton.onClick("invoice", "New invoice", Scenarios.NOTHING)))).asBlock().asWide(),
 
                 Scenario.of("wizard", "OatWizard", "wizard.addStep(\"Items\", id -> new ItemsStep(id, order))", """
                         <div wicket:id="order"></div>
@@ -138,7 +138,7 @@ final class NavigationScenarios {
                     order.addStep("Review", id -> new Fragment(id, "reviewStep", c));
                     order.setCurrentStep(1);
                     c.add(order);
-                }).asBlock(),
+                }).asBlock().asWide(),
 
                 Scenario.of("steps", "OatSteps", "new OatSteps(id, titles, () -> order.stage().ordinal()) · .setOnSelect(...)", """
                         <div wicket:id="status"></div>""", c -> c.add(
@@ -188,7 +188,7 @@ final class NavigationScenarios {
                                     .addItem("Billing email", Model.of(customer.getObject().email()))
                                     .addItem(Model.of("Status"), badge -> new OatBadge(badge, "Active", OatVariant.SUCCESS))));
                     c.add(customers);
-                }).asBlock(),
+                }).asBlock().asWide(),
 
                 Scenario.of("menu-bar", "OatMenuBar",
                         "menuBar(id).addAction(\"Save\", t -> ...) · .addMenu(\"Export\").addAction(\"CSV\", ...)", """

@@ -76,6 +76,23 @@ class ShowcasePreviewsTest {
                 </div><div class="showcase-footer">OatAlert</div></div>""");
     }
 
+    @Test
+    void makesACardWideAsItsScenario() {
+        String site = """
+                <div class="showcase-card"><div class="showcase-preview" data-preview="row-details">
+                </div></div>
+                <div class="showcase-card wide"><div class="showcase-preview" data-preview="alert">
+                </div></div>""";
+
+        assertThat(fillCards(site, Map.of("row-details", "<p>Table</p>", "alert", "<p>Alert</p>"))).isEqualTo("""
+                <div class="showcase-card wide"><div class="showcase-preview block" data-preview="row-details">
+                <p>Table</p>
+                </div></div>
+                <div class="showcase-card"><div class="showcase-preview block" data-preview="alert">
+                <p>Alert</p>
+                </div></div>""");
+    }
+
     private Map<String, String> render() {
         // The tester initializes the application, which opens its settings
         WicketTester tester = new WicketTester(wicketApp);
@@ -112,7 +129,15 @@ class ShowcasePreviewsTest {
             Scenario scenario = Scenarios.find(id);
             assertThat(scenario).as("the website's card " + id + " has a scenario").isNotNull();
             int end = closingDiv(site, card.end());
-            filled.append(site, copied, card.start())
+            // The card around the preview spans two columns if the scenario's does
+            String before = site.substring(copied, card.start());
+            int cardStart = before.lastIndexOf("<div class=\"showcase-card");
+            if (cardStart >= 0) {
+                int classEnd = before.indexOf('"', cardStart + "<div class=\"".length());
+                before = before.substring(0, cardStart) + "<div class=\"showcase-card" + (scenario.wide() ? " wide" : "")
+                        + before.substring(classEnd);
+            }
+            filled.append(before)
                     .append("<div class=\"showcase-preview").append(scenario.block() ? " block" : "")
                     .append("\" data-preview=\"").append(id).append("\">\n")
                     .append(previews.get(id)).append('\n');

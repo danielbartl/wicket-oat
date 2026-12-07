@@ -543,13 +543,13 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
                 </div>
                 <div class="showcase-card">
                     <div class="showcase-preview" data-preview="split-button">
-<div id="newInvoicea">
+<div id="newInvoice82">
     <menu class="buttons oat-split-button">
         <li><button type="button" id="primary4">New invoice</button></li>
         <li>
     <ot-dropdown>
-        <button type="button" aria-haspopup="menu" aria-expanded="false" popovertarget="menub" aria-label="More actions"><span>▾</span></button>
-        <menu popover="" role="menu" id="menub">
+        <button type="button" aria-haspopup="menu" aria-expanded="false" popovertarget="menu83" aria-label="More actions"><span>▾</span></button>
+        <menu popover="" role="menu" id="menu83">
             <button type="button" role="menuitem" class="ghost" id="id05"><span>New quote</span></button><button type="button" role="menuitem" class="ghost" id="id16"><span>New credit note</span></button><button type="button" role="menuitem" class="ghost" id="id27" data-variant="danger"><span>Archive customer</span></button>
         </menu>
     </ot-dropdown>
@@ -579,7 +579,7 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
                 </div>
                 <div class="showcase-card">
                     <div class="showcase-preview block" data-preview="cookie-consent">
-<div id="cookiesc">
+<div id="cookies84">
     <section class="oat-cookie-consent" aria-label="Cookie consent">
         <p><span>We use cookies to make this site work and, with your consent, to improve it.</span> <a href="#">Privacy policy</a></p>
         <div class="hstack justify-end">
@@ -594,13 +594,13 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
                 <div class="showcase-card">
                     <div class="showcase-preview block" data-preview="indicator">
 <div class="hstack gap-6 items-center justify-center">
-    <span id="inboxd" class="oat-indicator"><button type="button" class="outline">Inbox</button><span id="iteme" class="badge oat-indicator-item" data-variant="danger" data-corner="top-end">3</span></span>
-    <span id="presencef" class="oat-indicator">
+    <span id="inbox85" class="oat-indicator"><button type="button" class="outline">Inbox</button><span id="item86" class="badge oat-indicator-item" data-variant="danger" data-corner="top-end">3</span></span>
+    <span id="presence87" class="oat-indicator">
     <figure data-variant="avatar">
         
         <abbr title="MN">MN</abbr>
     </figure>
-<span id="item10" class="oat-status oat-indicator-item" data-variant="success" role="img" aria-label="Online" data-corner="bottom-end"></span></span>
+<span id="item88" class="oat-status oat-indicator-item" data-variant="success" role="img" aria-label="Online" data-corner="bottom-end"></span></span>
 </div>
 <ul class="unstyled vstack gap-1 mt-4 showcase-statuses">
     <li><span class="oat-status" data-variant="success" aria-hidden="true"></span> API online</li>
@@ -628,230 +628,291 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
             <h3>Navigation</h3>
             <div class="showcase-grid">
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <details>
-                            <summary>What is Wicket Oat?</summary>
-                            <p class="p-4">A themeable component library for Apache Wicket, built on Oat.</p>
-                        </details>
-                    </div>
+                    <div class="showcase-preview block" data-preview="accordion">
+<details name="acc-faq89">
+    <summary>What is Wicket Oat?</summary>
+    <p class="p-4">A themeable component library for Apache Wicket, built on Oat.</p>
+</details><details name="acc-faq89">
+    <summary>Does it need JavaScript?</summary>
+    <p class="p-4">Only Oat&#039;s small script, and Wicket&#039;s own for Ajax.</p>
+</details>
+</div>
                     <div class="showcase-footer"><strong>OatAccordion</strong><code>OatAccordion.of(id, model, populateItem)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <menu class="buttons">
-                            <li><button class="outline small">Left</button></li>
-                            <li><button class="outline small">Center</button></li>
-                            <li><button class="outline small">Right</button></li>
-                        </menu>
-                    </div>
+                    <div class="showcase-preview" data-preview="button-group">
+<menu class="buttons">
+    <li><button id="buttona" type="button" class="outline small">Left</button></li><li><button id="buttonb" type="button" class="outline small">Center</button></li><li><button id="buttonc" type="button" class="outline small">Right</button></li>
+</menu>
+</div>
                     <div class="showcase-footer"><strong>OatButtonGroup</strong><code>OatButtonGroup.of(id, model, populateItem)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <nav aria-label="Breadcrumb">
-                            <ol class="unstyled hstack" style="font-size: var(--text-7)">
-                                <li><a href="#components" class="unstyled">Home</a></li>
-                                <li aria-hidden="true">/</li>
-                                <li><a href="#components" class="unstyled" aria-current="page"><strong>Components</strong></a></li>
-                            </ol>
-                        </nav>
-                    </div>
+                    <div class="showcase-preview" data-preview="breadcrumb">
+<nav aria-label="Breadcrumb">
+    <ol class="unstyled hstack oat-breadcrumb">
+        <li><a class="unstyled" href="#"><span>Home</span></a><span class="oat-crumb-separator" aria-hidden="true">/</span></li><li><a class="unstyled" href="#" aria-current="page"><span>Components</span></a></li>
+        
+        
+        
+    </ol>
+</nav>
+</div>
                     <div class="showcase-footer"><strong>OatBreadcrumb</strong><code>OatBreadcrumb.of(id, model, populateItem)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <nav aria-label="Folders">
-                            <ol class="unstyled hstack oat-breadcrumb">
-                                <li><a href="#components" class="unstyled">Home</a><span class="oat-crumb-separator" aria-hidden="true">/</span></li>
-                                <li class="oat-crumb-more">
-                                    <ot-dropdown>
-                                        <button type="button" class="ghost small" aria-haspopup="menu" aria-expanded="false" popovertarget="demo-crumbs" aria-label="Show more levels"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-                                        <menu popover role="menu" id="demo-crumbs">
-                                            <a href="#components" role="menuitem">Projects</a><a href="#components" role="menuitem">2026</a><a href="#components" role="menuitem">Wicket Oat</a>
-                                        </menu>
-                                    </ot-dropdown><span class="oat-crumb-separator" aria-hidden="true">/</span>
-                                </li>
-                                <li><a href="#components" class="unstyled">Docs</a><span class="oat-crumb-separator" aria-hidden="true">/</span></li>
-                                <li><a href="#components" class="unstyled" aria-current="page">Breadcrumb</a></li>
-                            </ol>
-                        </nav>
-                    </div>
+                    <div class="showcase-preview" data-preview="breadcrumb-collapsed">
+<nav aria-label="Folders">
+    <ol class="unstyled hstack oat-breadcrumb">
+        <li><a class="unstyled" href="#"><span>Home</span></a><span class="oat-crumb-separator" aria-hidden="true">/</span></li>
+        <li class="oat-crumb-more">
+            <ot-dropdown>
+                <button type="button" class="ghost small" aria-haspopup="menu" aria-expanded="false" popovertarget="menu8a" aria-label="Show more levels"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                <menu popover="" role="menu" id="menu8a">
+                    <a href="#" role="menuitem"><span>Projects</span></a><a href="#" role="menuitem"><span>2026</span></a><a href="#" role="menuitem"><span>Wicket Oat</span></a>
+                </menu>
+            </ot-dropdown><span class="oat-crumb-separator" aria-hidden="true">/</span>
+        </li>
+        <li><a class="unstyled" href="#"><span>Docs</span></a><span class="oat-crumb-separator" aria-hidden="true">/</span></li><li><a class="unstyled" href="#" aria-current="page"><span>Breadcrumb</span></a></li>
+        
+    </ol>
+</nav>
+</div>
                     <div class="showcase-footer"><strong>OatBreadcrumb, collapsed</strong><code>OatBreadcrumb.of(id, folders, populateItem).setMaxItems(3)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <ot-dropdown class="oat-user-menu">
-                            <button type="button" class="ghost oat-user-menu-trigger" aria-haspopup="menu" aria-expanded="false" popovertarget="demo-user-menu" aria-label="Account: Grace Hopper">
-                                <figure data-variant="avatar" class="small"><abbr title="Grace Hopper">GH</abbr></figure>
-                                <span class="oat-user-menu-name">Grace Hopper</span>
-                            </button>
-                            <menu popover role="menu" id="demo-user-menu">
-                                <div class="oat-user-menu-header">
-                                    <strong>Grace Hopper</strong>
-                                    <span class="oat-user-menu-detail">grace@example.com</span>
-                                </div>
-                                <hr>
-                                <a role="menuitem" href="#components"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>Inbox</span></a>
-                                <a role="menuitem" href="#components"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
-                                <hr>
-                                <form>
-                                    <button type="button" role="menuitem" class="ghost"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Sign out</span></button>
-                                </form>
-                            </menu>
-                        </ot-dropdown>
-                    </div>
+                    <div class="showcase-preview" data-preview="user-menu">
+<div id="user8b">
+    <ot-dropdown class="oat-user-menu">
+        <button type="button" class="ghost oat-user-menu-trigger" aria-haspopup="menu" aria-expanded="false" popovertarget="menu8c">
+            <span class="oat-user-menu-avatar" aria-hidden="true">
+    <figure data-variant="avatar" class="small">
+        
+        <abbr title="GH">GH</abbr>
+    </figure>
+</span>
+            <span class="oat-sr-only">Account: </span><span class="oat-user-menu-name">Grace Hopper</span><span class="oat-sr-only"></span>
+        </button>
+        <menu popover="" role="menu" id="menu8c">
+            <div class="oat-user-menu-header">
+                <strong>Grace Hopper</strong>
+                <span class="oat-user-menu-detail">grace@example.com</span>
+            </div>
+            <hr>
+            
+                <a role="menuitem" href="#"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>Inbox</span></a>
+            
+                <a role="menuitem" href="#"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+            
+            <hr>
+            <form id="signOut8d" method="post" action="./showcase?0-1.-groups-1-scenarios-4-preview-user-dropdown-menu-signOut"><div id="signOut8d_hf_0" hidden="" class="hidden-fields"></div>
+                <button type="submit" role="menuitem" class="ghost"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Sign out</span></button>
+            </form>
+        </menu>
+    </ot-dropdown>
+    
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatUserMenu</strong><code>new OatUserMenu(id, () -&gt; session.userName()).addLink("Inbox", InboxPage.class).setIcon("mail")</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <nav aria-label="Pagination">
-                            <menu class="buttons" role="group">
-                                <li><a class="button outline small" aria-disabled="true">&laquo;</a></li>
-                                <li><a class="button outline small" aria-disabled="true">&lsaquo;</a></li>
-                                <li><a class="button small" aria-current="page">1</a></li>
-                                <li><a href="#components" class="button outline small">2</a></li>
-                                <li><a href="#components" class="button outline small">3</a></li>
-                                <li><a href="#components" class="button outline small">&rsaquo;</a></li>
-                                <li><a href="#components" class="button outline small">&raquo;</a></li>
-                            </menu>
-                        </nav>
-                    </div>
+                    <div class="showcase-preview" data-preview="paging-navigator">
+<ul class="unstyled hstack gap-4 justify-center"><li><span>INV-1001</span></li><li><span>INV-1002</span></li><li><span>INV-1003</span></li></ul>
+<div id="pages8f">
+    <nav aria-label="Pagination">
+        <menu class="buttons">
+            <li><a id="first90" disabled="disabled" class="button outline small" aria-disabled="true" title="Go to first page">&laquo;</a></li>
+            <li><a rel="prev" id="prev91" disabled="disabled" class="button outline small" aria-disabled="true" title="Go to previous page">&lsaquo;</a></li>
+            <li><a id="pageLink92" disabled="disabled" class="button small" aria-current="page" title="Go to page 1"><span>1</span></a></li><li><a id="pageLinkd" href="#" class="button outline small" title="Go to page 2"><span>2</span></a></li><li><a id="pageLinke" href="#" class="button outline small" title="Go to page 3"><span>3</span></a></li>
+            <li><a rel="next" id="nextf" href="#" class="button outline small" title="Go to next page">&rsaquo;</a></li>
+            <li><a id="last10" href="#" class="button outline small" title="Go to last page">&raquo;</a></li>
+        </menu>
+    </nav>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatPagingNavigator</strong><code>new OatAjaxPagingNavigator(id, dataView)</code></div>
                 </div>
                 <div class="showcase-card wide">
-                    <div class="showcase-preview block">
-                        <header class="oat-page-header" style="margin:0">
-                            <nav aria-label="Breadcrumb">
-                                <ol class="unstyled hstack oat-breadcrumb">
-                                    <li><a href="#components" class="unstyled">Home</a><span class="oat-crumb-separator" aria-hidden="true">/</span></li>
-                                    <li><a href="#components" class="unstyled">Customers</a><span class="oat-crumb-separator" aria-hidden="true">/</span></li>
-                                    <li><span aria-current="page">ACME GmbH</span></li>
-                                </ol>
-                            </nav>
-                            <div class="oat-page-header-main">
-                                <div class="oat-page-header-title">
-                                    <h1 style="font-size:var(--text-2)">ACME GmbH</h1>
-                                    <p class="text-light">Customer since 2019 &middot; Vienna</p>
-                                </div>
-                                <div class="hstack oat-page-header-actions">
-                                    <button class="outline">Quick note</button>
-                                    <button>New invoice</button>
-                                </div>
-                            </div>
-                        </header>
-                    </div>
+                    <div class="showcase-preview block" data-preview="page-header">
+<header class="oat-page-header">
+    <nav aria-label="Breadcrumb">
+    <ol class="unstyled hstack oat-breadcrumb">
+        <li><a class="unstyled" href="#"><span>Home</span></a><span class="oat-crumb-separator" aria-hidden="true">/</span></li><li><a class="unstyled" href="#"><span>Customers</span></a><span class="oat-crumb-separator" aria-hidden="true">/</span></li>
+        
+        
+        <li><span aria-current="page">ACME GmbH</span></li>
+    </ol>
+</nav>
+    <div class="oat-page-header-main">
+        <div class="oat-page-header-title">
+            <h1>ACME GmbH</h1>
+            <p class="text-light">Customer since 2019 · Vienna</p>
+        </div>
+        <div class="hstack oat-page-header-actions">
+    <button id="note11" type="button" class="outline">Quick note</button>
+    <button id="invoice12" type="button">New invoice</button>
+</div>
+    </div>
+</header>
+</div>
                     <div class="showcase-footer"><strong>OatPageHeader</strong><code>&lt;header wicket:id="pageHeader"&gt;your actions&lt;/header&gt; &middot; setBreadcrumb(...)</code></div>
                 </div>
                 <div class="showcase-card wide">
-                    <div class="showcase-preview block">
-                        <ol class="unstyled oat-steps" aria-label="Steps">
-                            <li data-state="done"><a href="#components" class="unstyled"><span class="oat-step-number">1</span><span>Customer</span></a></li>
-                            <li data-state="current" aria-current="step"><a class="unstyled"><span class="oat-step-number">2</span><span>Items</span></a></li>
-                            <li data-state="upcoming"><a class="unstyled"><span class="oat-step-number">3</span><span>Review</span></a></li>
-                        </ol>
-                        <section data-field data-required>
-                            <label for="demo-quantity">Quantity</label>
-                            <input id="demo-quantity" type="number" value="3" aria-required="true">
-                        </section>
-                        <footer class="hstack justify-between">
-                            <button class="outline">Back</button>
-                            <button>Next</button>
-                        </footer>
-                    </div>
+                    <div class="showcase-preview block" data-preview="wizard">
+<div id="order93">
+    <div id="steps94">
+    <ol class="unstyled oat-steps" aria-label="Steps">
+        <li data-state="done"><a class="unstyled" id="link13" href="#"><span class="oat-step-number">1</span><span>Customer</span></a></li><li data-state="current" aria-current="step"><a class="unstyled" id="link95"><span class="oat-step-number">2</span><span>Items</span></a></li><li data-state="upcoming"><a class="unstyled" id="link96"><span class="oat-step-number">3</span><span>Review</span></a></li>
+    </ol>
+</div>
+    <form class="oat-wizard-form" id="form15" method="post" action="./showcase?0-1.-groups-1-scenarios-7-preview-order-form"><div id="form15_hf_0" hidden="" class="hidden-fields"></div>
+        <div><div id="quantity97">
+    <section data-field="" data-required="">
+        <label for="input98">Quantity</label>
+        
+            
+            <input type="number" value="3" name="body:quantity:input" id="input98" min="1" aria-describedby="feedback99" aria-invalid="false" aria-required="true"/>
+            
+        
+        
+        <div role="status" id="feedback99" data-hint=""></div>
+    </section>
+</div></div>
+        <footer class="hstack justify-between">
+            <button type="button" class="outline" id="back14">Back</button>
+            <span class="oat-wizard-spacer"></span>
+            <button type="submit" name="next" id="next16">Next</button>
+            
+        </footer>
+    </form>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatWizard</strong><code>wizard.addStep("Items", id -&gt; new ItemsStep(id, order))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <ol class="unstyled oat-steps" aria-label="Order status">
-                            <li data-state="done"><a href="#components" class="unstyled"><span class="oat-step-number">1</span><span>Ordered</span></a></li>
-                            <li data-state="done"><a href="#components" class="unstyled"><span class="oat-step-number">2</span><span>Paid</span></a></li>
-                            <li data-state="current" aria-current="step"><a class="unstyled"><span class="oat-step-number">3</span><span>Shipped</span></a></li>
-                            <li data-state="upcoming"><a class="unstyled"><span class="oat-step-number">4</span><span>Delivered</span></a></li>
-                        </ol>
-                    </div>
+                    <div class="showcase-preview block" data-preview="steps">
+<div id="status9a">
+    <ol class="unstyled oat-steps" aria-label="Order status">
+        <li data-state="done"><a class="unstyled" id="link17" href="#"><span class="oat-step-number">1</span><span>Ordered</span></a></li><li data-state="done"><a class="unstyled" id="link18" href="#"><span class="oat-step-number">2</span><span>Paid</span></a></li><li data-state="current" aria-current="step"><a class="unstyled" id="link9b"><span class="oat-step-number">3</span><span>Shipped</span></a></li><li data-state="upcoming"><a class="unstyled" id="link9c"><span class="oat-step-number">4</span><span>Delivered</span></a></li>
+    </ol>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatSteps</strong><code>new OatSteps(id, titles, () -&gt; order.stage().ordinal()) &middot; .setOnSelect(...)</code></div>
                 </div>
                 <div class="showcase-card wide">
-                    <div class="showcase-preview block">
-                        <div class="oat-master-detail" data-showing="detail" style="grid-template-columns:minmax(10rem,1fr) minmax(0,2fr)">
-                            <nav class="oat-master demo-master" aria-label="Customers">
-                                <a href="#components" aria-current="true">ACME GmbH<small>Vienna</small></a>
-                                <a href="#components">Globex<small>Berlin</small></a>
-                                <a href="#components">Initech<small>Munich</small></a>
-                            </nav>
-                            <div class="oat-detail">
-                                <h4 style="margin-top:0">ACME GmbH</h4>
-                                <dl class="oat-dl">
-                                    <div class="oat-dl-item"><dt>Billing email</dt><dd>billing@acme.example</dd></div>
-                                    <div class="oat-dl-item"><dt>Status</dt><dd><span class="badge" data-variant="success">Active</span></dd></div>
-                                </dl>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="master-detail">
+<div id="customers9d" class="oat-master-detail" data-showing="master">
+    <div class="oat-master" id="master9e">
+    <nav class="showcase-master" aria-label="Customers">
+        <a id="customer19" href="#" aria-current="true"><span>ACME GmbH</span><small>Vienna</small></a><a id="customer1a" href="#"><span>Globex</span><small>Berlin</small></a><a id="customer1b" href="#"><span>Initech</span><small>Munich</small></a>
+    </nav>
+</div>
+    <div class="oat-detail" id="detailArea9f">
+        <button type="button" class="oat-detail-back outline small" id="back1c">Back</button>
+        <div>
+    <h4>ACME GmbH</h4>
+    <dl class="oat-dl"><div class="oat-dl-item"><dt>Billing email</dt><dd><span>billing@acme.example</span></dd></div><div class="oat-dl-item"><dt>Status</dt><dd><span class="badge" data-variant="success">Active</span></dd></div></dl>
+</div>
+    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatMasterDetail</strong><code>md.setMaster(id -&gt; list) &middot; md.setDetail((id, item) -&gt; panel) &middot; md.select(target, item)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <nav aria-label="Invoice">
-                            <ul class="unstyled hstack oat-menu-bar">
-                                <li><button type="button" class="ghost small">Save</button></li>
-                                <li><button type="button" class="ghost small">Send</button></li>
-                                <li><button type="button" class="ghost small">Export &#9662;</button></li>
-                                <li><a href="#components" class="button ghost small" aria-current="page">Invoices</a></li>
-                            </ul>
-                        </nav>
-                    </div>
+                    <div class="showcase-preview block" data-preview="menu-bar">
+<nav aria-label="Invoice">
+    <ul class="unstyled hstack oat-menu-bar">
+        <li><button type="button" id="button1d" class="ghost small">Save</button></li><li><button type="button" id="button1e" class="ghost small">Send</button></li><li>
+    <ot-dropdown>
+        <button type="button" aria-haspopup="menu" aria-expanded="false" popovertarget="menua0" class="ghost small"><span>Export</span></button>
+        <menu popover="" role="menu" id="menua0">
+            <button type="button" role="menuitem" class="ghost" id="id01f"><span>CSV</span></button><button type="button" role="menuitem" class="ghost" id="id120"><span>PDF</span></button>
+        </menu>
+    </ot-dropdown>
+</li><li><a href="#" class="button ghost small">Invoices</a></li>
+    </ul>
+    
+    
+    
+</nav>
+</div>
                     <div class="showcase-footer"><strong>OatMenuBar</strong><code>menuBar(id).addAction("Save", t -&gt; ...) &middot; .addMenu("Export").addAction("CSV", ...)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div class="oat-split" style="min-height:10rem;width:100%">
-                            <div class="oat-split-pane oat-split-first oat-pane-40"><strong>Inbox</strong><p class="text-light small">Order #1001 has shipped</p></div>
-                            <div class="oat-split-pane oat-split-second"><strong>Order #1001 has shipped</strong><p class="text-light small">Drag the corner of the list to resize it.</p></div>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="split-layout">
+<div class="oat-split">
+    <div class="oat-split-pane oat-split-first oat-pane-40"><div><strong>Inbox</strong><p class="text-light small">Order #1001 has shipped</p></div></div>
+    <div class="oat-split-pane oat-split-second"><strong>Order #1001 has shipped</strong><p class="text-light small">Drag the corner of the list to resize it.</p></div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatSplitLayout</strong><code>splitLayout(id, id -&gt; list, id -&gt; detail).setSplit(40)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div style="position:relative;min-height:9.5rem;width:100%">
-                            <p class="hstack gap-2" style="margin:0"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Quote Q-1003 approved</p>
-                            <menu class="oat-context-menu" role="menu" style="position:absolute;left:3rem;top:1.75rem">
-                                <button type="button" class="ghost" role="menuitem">Open</button>
-                                <button type="button" class="ghost" role="menuitem">Mark as unread</button>
-                                <button type="button" class="ghost" role="menuitem" data-variant="danger">Delete</button>
-                            </menu>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="context-menu">
+<p class="hstack gap-2" tabindex="0" id="messagea1" data-oat-context-menu="[{&quot;label&quot;:&quot;Open&quot;},{&quot;label&quot;:&quot;Mark as unread&quot;},{&quot;label&quot;:&quot;Delete&quot;,&quot;variant&quot;:&quot;danger&quot;}]" data-oat-context-url="./showcase?0-1.0-groups-1-scenarios-12-preview-message"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Quote Q-1003 approved</p>
+<p class="text-light small">Right-click the message, or press Shift+F10 on it.</p>
+</div>
                     <div class="showcase-footer"><strong>Context menu</strong><code>row.add(Oat.Behaviors.contextMenu().addAction("Open", t -&gt; ...))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div class="oat-tree" style="width:100%">
-                            <div class="tree-branch"><div class="tree-node"><button type="button" class="oat-junction oat-junction-expanded" aria-expanded="true" aria-label="Collapse Customers"></button><span class="tree-content"><a class="oat-tree-label" href="#components"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Customers</span></a></span></div>
-                                <div class="tree-subtree">
-                                    <div class="tree-branch"><div class="tree-node"><button type="button" class="oat-junction oat-junction-collapsed" aria-expanded="false" aria-label="Expand ACME GmbH"></button><span class="tree-content"><a class="oat-tree-label" href="#components" aria-current="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>ACME GmbH</span></a></span></div></div>
-                                    <div class="tree-branch"><div class="tree-node"><button type="button" class="oat-junction oat-junction-leaf" aria-hidden="true" tabindex="-1"></button><span class="tree-content"><a class="oat-tree-label" href="#components"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Globex</span></a></span></div></div>
-                                </div></div>
-                            <div class="tree-branch"><div class="tree-node"><button type="button" class="oat-junction oat-junction-collapsed" aria-expanded="false" aria-label="Expand Finance"></button><span class="tree-content"><a class="oat-tree-label" href="#components"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Finance</span></a></span></div></div>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="tree">
+<div id="foldersa2" class="oat-tree">
+	<div>
+	<div id="id1a3" class="tree-branch tree-branch-mid">
+		<div class="tree-node" id="nodea4"><button type="button" id="junction21" aria-expanded="true" aria-label="Collapse Customers" class="oat-junction oat-junction-expanded"></button><span class="tree-content"><a class="oat-tree-label" id="link22" href="#"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Customers</span></a></span></div>
+		<div class="tree-subtree">
+	<div id="id1a5" class="tree-branch tree-branch-mid">
+		<div class="tree-node" id="nodea6"><button type="button" id="junction23" aria-expanded="false" aria-label="Expand ACME GmbH" class="oat-junction oat-junction-collapsed"></button><span class="tree-content"><a class="oat-tree-label" id="link24" href="#" aria-current="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>ACME GmbH</span></a></span></div>
+		
+	</div><div id="id2a7" class="tree-branch tree-branch-last">
+		<div class="tree-node" id="nodea8"><button type="button" id="junctiona9" disabled="disabled" aria-hidden="true" class="oat-junction oat-junction-leaf"></button><span class="tree-content"><a class="oat-tree-label" id="link25" href="#"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/></svg><span>Globex</span></a></span></div>
+		
+	</div>
+</div>
+	</div><div id="id2aa" class="tree-branch tree-branch-last">
+		<div class="tree-node" id="nodeab"><button type="button" id="junction26" aria-expanded="false" aria-label="Expand Finance" class="oat-junction oat-junction-collapsed"></button><span class="tree-content"><a class="oat-tree-label" id="link27" href="#"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Finance</span></a></span></div>
+		
+	</div>
+</div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatTree / OatTableTree</strong><code>new OatTree&lt;&gt;(id, provider).setLabel(Folder::name).setOnSelect(...)</code></div>
                 </div>
                 <div class="showcase-card" id="bottom-nav">
-                    <div class="showcase-preview block">
-                        <div class="demo-phone">
-                            <div class="demo-phone-screen vstack gap-1"><strong>Today</strong><small class="text-light">4 of 6 in the office</small></div>
-                            <nav class="oat-bottom-nav" aria-label="Example tab bar" data-always-visible>
-                                <ul>
-                                    <li><a href="#bottom-nav" aria-current="page"><span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></span><span class="oat-bottom-nav-label">Today</span></a></li>
-                                    <li><a href="#bottom-nav"><span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="oat-bottom-nav-label">Capacity</span></a></li>
-                                    <li><a href="#bottom-nav"><span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span><span class="oat-bottom-nav-label">Team</span><span class="badge">2</span></a></li>
-                                    <li><a href="#bottom-nav" class="button oat-fab" aria-label="Add absence"><span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></a></li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="bottom-nav">
+<div class="showcase-phone">
+    <div class="showcase-phone-screen vstack gap-1"><strong>Today</strong><small class="text-light">4 of 6 in the office</small></div>
+    <nav aria-label="Example tab bar" class="oat-bottom-nav" data-always-visible="">
+    <ul>
+        <li>
+            <a href="#">
+                <span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></span>
+                <span class="oat-bottom-nav-label">Today</span>
+                
+            </a>
+        </li><li>
+            <a href="#">
+                <span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+                <span class="oat-bottom-nav-label">Capacity</span>
+                
+            </a>
+        </li><li>
+            <a href="#">
+                <span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+                <span class="oat-bottom-nav-label">Team</span>
+                <span class="badge">2</span>
+            </a>
+        </li><li>
+            <a href="#" class="button oat-fab" aria-label="Add absence">
+                <span class="oat-bottom-nav-icon" aria-hidden="true"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span>
+                
+                
+            </a>
+        </li>
+    </ul>
+</nav>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatBottomNav / OatMobileLayout</strong><code>BottomNavItem.of("Team", TeamPage.class).withIcon(Icon.sprite("team")).withBadge(() -&gt; open) &middot; .asPrimary()</code></div>
                 </div>
             </div>
@@ -861,107 +922,132 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
             <h3>Overlays</h3>
             <div class="showcase-grid">
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <button commandfor="demo-dialog" command="show-modal" class="outline">Open dialog</button>
-                        <dialog id="demo-dialog" closedby="any">
-                            <form method="dialog">
-                                <header><h3>Delete item?</h3></header>
-                                <div><p>This action cannot be undone.</p></div>
-                                <footer>
-                                    <button type="button" commandfor="demo-dialog" command="close" class="outline">Cancel</button>
-                                    <button type="button" commandfor="demo-dialog" command="close" data-variant="danger">Delete</button>
-                                </footer>
-                            </form>
-                        </dialog>
-                    </div>
+                    <div class="showcase-preview" data-preview="dialog">
+<div id="deleteac" class="oat-dialog">
+    <button type="button" command="show-modal" id="trigger2b" commandfor="dialog2a"><span>Open dialog</span></button>
+    <dialog id="dialog2a" closedby="any">
+        <form class="oat-dialog-form" id="form28" method="post" action="./showcase?0-1.-groups-2-scenarios-0-preview-delete-dialog-form"><div id="form28_hf_0" hidden="" class="hidden-fields"></div>
+            
+            <header>
+                <h3>Delete item?</h3>
+            </header>
+            <div>This action cannot be undone.</div>
+            <footer>
+                <button type="button" command="close" class="outline" commandfor="dialog2a"><span>Cancel</span></button>
+                <button type="submit" name="confirm" id="confirm29" data-variant="danger"><span>Delete</span></button>
+            </footer>
+        </form>
+    </dialog>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatDialog</strong><code>new OatDialog(id, header) &middot; dialog.open(target)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <ot-dropdown>
-                            <button popovertarget="demo-menu" class="outline">
-                                Options
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                            </button>
-                            <menu popover id="demo-menu">
-                                <button role="menuitem" class="ghost">Profile</button>
-                                <button role="menuitem" class="ghost">Settings</button>
-                                <hr>
-                                <button role="menuitem" class="ghost" data-variant="danger">Logout</button>
-                            </menu>
-                        </ot-dropdown>
-                    </div>
+                    <div class="showcase-preview" data-preview="dropdown">
+<ot-dropdown>
+        <button type="button" class="outline" aria-haspopup="menu" aria-expanded="false" popovertarget="menuae"><span>Options</span></button>
+        <menu popover="" role="menu" id="menuae">
+            <button type="button" role="menuitem" class="ghost" id="id02c"><span>Profile</span></button><button type="button" role="menuitem" class="ghost" id="id12d"><span>Settings</span></button><button type="button" role="menuitem" class="ghost" id="id22e"><span>Logout</span></button>
+        </menu>
+    </ot-dropdown>
+</div>
                     <div class="showcase-footer"><strong>OatDropdown</strong><code>OatDropdown.of(id, trigger, items, label, onClick)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <ot-tabs>
-                            <div role="tablist">
-                                <button role="tab">Account</button>
-                                <button role="tab">Password</button>
-                            </div>
-                            <div role="tabpanel"><p style="margin:0">Manage your account here.</p></div>
-                            <div role="tabpanel"><p style="margin:0">Change your password here.</p></div>
-                        </ot-tabs>
-                    </div>
-                    <div class="showcase-footer"><strong>OatTabbedPanel / OatTabs</strong><code>Oat.tab("Account", AccountPanel::new)</code></div>
+                    <div class="showcase-preview block" data-preview="tabs">
+<ot-tabs>
+    <div role="tablist">
+        <button type="button" role="tab"><span>Account</span></button><button type="button" role="tab"><span>Password</span></button>
+    </div>
+    <div role="tabpanel"><p>Manage your account here.</p></div><div role="tabpanel"><p>Change your password here.</p></div>
+</ot-tabs>
+</div>
+                    <div class="showcase-footer"><strong>OatTabbedPanel / OatTabs</strong><code>OatTabs.of(id, tabs, (item, tab) -&gt; ..., (item, tab) -&gt; ...)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <button commandfor="demo-confirm" command="show-modal" class="outline small" data-variant="danger">Delete INV-1042</button>
-                        <dialog id="demo-confirm" closedby="any">
-                            <form method="dialog">
-                                <header><h3>Delete INV-1042?</h3></header>
-                                <div>This can't be undone.</div>
-                                <footer>
-                                    <button type="button" commandfor="demo-confirm" command="close" class="outline">Cancel</button>
-                                    <button type="button" commandfor="demo-confirm" command="close" data-variant="danger">Confirm</button>
-                                </footer>
-                            </form>
-                        </dialog>
-                    </div>
+                    <div class="showcase-preview" data-preview="confirm-dialog">
+<button id="delete32" type="button" data-variant="danger" class="outline small">Delete INV-1042</button>
+<div id="confirmaf" class="oat-dialog">
+    
+    <dialog id="dialog31" closedby="any">
+        <form class="oat-dialog-form" id="form2f" method="post" action="./showcase?0-1.-groups-2-scenarios-3-preview-confirm-dialog-form"><div id="form2f_hf_0" hidden="" class="hidden-fields"></div>
+            
+            <header>
+                <h3></h3>
+            </header>
+            
+            <footer>
+                <button type="button" command="close" class="outline" commandfor="dialog31"><span>Cancel</span></button>
+                <button type="submit" name="confirm" id="confirm30" data-variant="danger"><span>Delete</span></button>
+            </footer>
+        </form>
+    </dialog>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatConfirmDialog</strong><code>confirm.ask(target, "Delete invoice?", detail, t -&gt; ...)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <ot-dropdown>
-                            <button popovertarget="demo-popover" class="outline">Quick note</button>
-                            <div popover id="demo-popover" class="oat-popover">
-                                <section data-field style="margin:0">
-                                    <label for="demo-note">Note</label>
-                                    <textarea id="demo-note" rows="3"></textarea>
-                                </section>
-                                <footer class="hstack justify-end mt-2">
-                                    <button type="button" popovertarget="demo-popover" popovertargetaction="hide">Save note</button>
-                                </footer>
-                            </div>
-                        </ot-dropdown>
-                    </div>
+                    <div class="showcase-preview" data-preview="popover">
+<ot-dropdown>
+        <button type="button" class="outline" popovertarget="popoverb0"><span>Quick note</span></button>
+        <div popover="" class="oat-popover" id="popoverb0"><div id="contentb1">
+    <form class="vstack gap-2" id="formb2" method="post" action="./showcase?0-1.-groups-2-scenarios-4-preview-note-popover-content-form"><div id="formb2_hf_0" hidden="" class="hidden-fields"></div>
+        <div id="textb3">
+    <section data-field="">
+        <label for="inputb4">Note</label>
+        <textarea name="text:input" id="inputb4" aria-describedby="feedbackb5" aria-invalid="false"></textarea>
+        <div role="status" id="feedbackb5" data-hint=""></div>
+    </section>
+</div>
+        <footer class="hstack justify-end"><button id="save33" type="button">Save note</button></footer>
+    </form>
+</div></div>
+    </ot-dropdown>
+</div>
                     <div class="showcase-footer"><strong>OatPopover</strong><code>new OatPopover(id, "Quick note", id -&gt; new NotePanel(id))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <button type="button" command="show-modal" commandfor="demo-drawer" class="outline">Filters</button>
-                        <dialog id="demo-drawer" closedby="any" class="oat-drawer" data-side="end">
-                            <form method="dialog" class="oat-dialog-form">
-                                <button type="button" command="close" commandfor="demo-drawer" class="ghost small icon oat-dialog-close" aria-label="Close"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-                                <header><h3>Filter orders</h3></header>
-                                <div>
-                                    <div class="vstack gap-4">
-                                        <section data-field>
-                                            <label for="demo-drawer-status">Status</label>
-                                            <select id="demo-drawer-status" autofocus><option>Open</option><option>Paid</option><option>Cancelled</option></select>
-                                        </section>
-                                        <div data-field><label><input type="checkbox" role="switch"> Overdue only</label></div>
-                                    </div>
-                                </div>
-                                <footer>
-                                    <button type="button" command="close" commandfor="demo-drawer" class="outline">Cancel</button>
-                                    <button type="button" command="close" commandfor="demo-drawer">Apply</button>
-                                </footer>
-                            </form>
-                        </dialog>
-                    </div>
+                    <div class="showcase-preview" data-preview="drawer">
+<div id="filtersb6" class="oat-dialog">
+    <button type="button" command="show-modal" id="trigger37" commandfor="dialog36"><span>Filters</span></button>
+    <dialog id="dialog36" closedby="any" class="oat-drawer" data-side="end">
+        <form class="oat-dialog-form" id="form34" method="post" action="./showcase?0-1.-groups-2-scenarios-5-preview-filters-dialog-form"><div id="form34_hf_0" hidden="" class="hidden-fields"></div>
+            <button type="button" command="close" class="ghost small icon oat-dialog-close" commandfor="dialog36" aria-label="Close"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            <header>
+                <h3>Filter orders</h3>
+            </header>
+            <div>
+    <div class="vstack gap-4">
+        <div id="statusb7">
+    <section data-field="">
+        <label for="inputb8">Status</label>
+        <select name="content:status:input" id="inputb8" aria-describedby="feedbackb9" aria-invalid="false">
+<option selected="selected" value="0">Open</option>
+<option value="1">Paid</option>
+<option value="2">Cancelled</option>
+</select>
+        <div role="status" id="feedbackb9" data-hint=""></div>
+    </section>
+</div>
+        <div id="overdueba">
+    <div data-field="">
+        <label>
+            <input type="checkbox" name="content:overdue:input" id="inputbb" role="switch" aria-describedby="feedbackbc" aria-invalid="false"/>
+            <span>Overdue only</span>
+        </label>
+        <div role="status" id="feedbackbc" data-hint=""></div>
+    </div>
+</div>
+    </div>
+</div>
+            <footer>
+                <button type="button" command="close" class="outline" commandfor="dialog36"><span>Cancel</span></button>
+                <button type="submit" name="confirm" id="confirm35"><span>Apply</span></button>
+            </footer>
+        </form>
+    </dialog>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatDrawer</strong><code>new OatDrawer(id, "Filters", "Filter orders").setSide(OatDrawer.Side.END)</code></div>
                 </div>
             </div>
@@ -971,300 +1057,668 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
             <h3>Data Display</h3>
             <div class="showcase-grid">
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <div class="table">
-                            <table class="w-100 align-left small">
-                                <thead><tr><th>Name</th><th>Status</th></tr></thead>
-                                <tbody>
-                                    <tr><td>Invoice #1042</td><td><span class="badge" data-variant="success">Paid</span></td></tr>
-                                    <tr><td>Invoice #1043</td><td><span class="badge" data-variant="warning">Due</span></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="data-table">
+<div id="tablebd">
+    <div class="oat-table-bar">
+        
+        
+    </div>
+    <div id="bulkActionsbe" hidden="" data-wicket-placeholder=""></div>
+    <div class="table">
+        <table class="w-100 align-left small" id="tablebf">
+
+
+<thead>
+    
+	<tr class="headers">
+		
+			<th class="wicket_orderUp" aria-sort="ascending" scope="col"><a href="#" id="orderByLink38"><span>Name</span></a></th>
+		
+			<th scope="col"><span>Status</span></th>
+		
+	</tr>
+
+</thead>
+
+    <tbody class="oat-row">
+        <tr>
+            <td><div>INV-1001</div></td><td><div class="badge" data-variant="secondary">Open</div></td>
+        </tr>
+        <tr id="detailsc0" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td><div>INV-1002</div></td><td><div class="badge" data-variant="success">Paid</div></td>
+        </tr>
+        <tr id="detailsc1" hidden="" data-wicket-placeholder=""></tr>
+    </tbody>
+
+
+</table>
+    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatDataTable</strong><code>new OatDataTable&lt;&gt;(id, columns, provider, rowsPerPage)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <progress value="60" max="100" style="width:100%"></progress>
-                        <meter value="0.8" min="0" max="1" style="width:100%; margin-top: var(--space-2)"></meter>
-                    </div>
+                    <div class="showcase-preview block" data-preview="progress-meter">
+<progress aria-label="Upload" class="w-100" value="60" max="100"></progress>
+<meter aria-label="Disk used" class="w-100 mt-2" value="0.8" min="0" max="1"></meter>
+</div>
                     <div class="showcase-footer"><strong>OatProgress / OatMeter</strong><code>new OatProgress(id, value)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <div aria-busy="true" data-spinner="small"></div>
-                        <div aria-busy="true"></div>
-                        <div role="status" class="skeleton line" style="width:6rem"></div>
-                    </div>
+                    <div class="showcase-preview" data-preview="spinner-skeleton">
+<span aria-busy="true" data-spinner="small"></span>
+<span aria-busy="true"></span>
+<div role="status" class="skeleton line"></div>
+</div>
                     <div class="showcase-footer"><strong>OatSpinner / OatSkeleton</strong><code>new OatSpinner(id)</code></div>
                 </div>
                 <div class="showcase-card wide">
-                    <div class="showcase-preview block">
-                        <div class="hstack oat-bulk-actions" data-demo-bulk>
-                            <span role="status" data-demo-count>2 selected</span>
-                            <button class="small">Mark as paid</button>
-                            <button class="small" data-variant="danger">Delete</button>
-                            <button class="small ghost" data-demo-clear>Clear selection</button>
-                        </div>
-                        <div class="table">
-                            <table class="w-100 align-left small" data-demo-selection>
-                                <thead><tr><th class="oat-select"><input type="checkbox" aria-label="Select all rows on this page"></th><th class="wicket_orderUp" aria-sort="ascending"><a href="#components">Number</a></th><th class="wicket_orderNone"><a href="#components">Customer</a></th><th>Status</th><th class="align-right">Total</th><th>Due</th><th></th></tr></thead>
-                                <tbody>
-                                    <tr><td class="oat-select"><input type="checkbox" aria-label="Select row" checked></td><td><a href="#components">INV-1001</a></td><td>Globex</td><td><span class="badge" data-variant="secondary">Open</span></td><td class="align-right">$137.50</td><td>Oct 4, 2026</td><td class="align-right"><ot-dropdown><button popovertarget="demo-row-0" class="ghost small icon" aria-label="Actions">&#8943;</button><menu popover id="demo-row-0"><button role="menuitem" class="ghost">Mark as paid</button><button role="menuitem" class="ghost" data-variant="danger">Delete</button></menu></ot-dropdown></td></tr>
-                                    <tr><td class="oat-select"><input type="checkbox" aria-label="Select row"></td><td><a href="#components">INV-1002</a></td><td>Initech</td><td><span class="badge" data-variant="success">Paid</span></td><td class="align-right">&pound;275.00</td><td>Oct 7, 2026</td><td class="align-right"><ot-dropdown><button popovertarget="demo-row-1" class="ghost small icon" aria-label="Actions">&#8943;</button><menu popover id="demo-row-1"><button role="menuitem" class="ghost">Mark as paid</button><button role="menuitem" class="ghost" data-variant="danger">Delete</button></menu></ot-dropdown></td></tr>
-                                    <tr><td class="oat-select"><input type="checkbox" aria-label="Select row" checked></td><td><a href="#components">INV-1005</a></td><td>Wayne Enterprises</td><td><span class="badge" data-variant="danger">Overdue</span></td><td class="align-right">&pound;687.50</td><td>Oct 16, 2026</td><td class="align-right"><ot-dropdown><button popovertarget="demo-row-2" class="ghost small icon" aria-label="Actions">&#8943;</button><menu popover id="demo-row-2"><button role="menuitem" class="ghost">Mark as paid</button><button role="menuitem" class="ghost" data-variant="danger">Delete</button></menu></ot-dropdown></td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="data-table-actions">
+<div id="tablec2">
+    <div class="oat-table-bar">
+        
+        
+    </div>
+    <div class="hstack oat-bulk-actions" id="bulkActionsc3">
+        <span role="status">2 selected</span>
+        <button id="action4a" type="button" class="small">Mark as paid</button><button id="action4b" type="button" data-variant="danger" class="small">Delete</button>
+        <button id="clear4c" type="button" class="ghost small">Clear selection</button>
+    </div>
+    <div class="table">
+        <table class="w-100 align-left small" id="tablec4">
+
+
+<thead>
+    
+	<tr class="headers">
+		
+			<th class="oat-select" scope="col"><span id="labelc5"><input type="checkbox" name="groups:3:scenarios:3:preview:table:table:topToolbars:toolbars:1:headers:1:header:label:check" id="check45" aria-label="Select all rows on this page"/></span></th>
+		
+			<th class="wicket_orderUp" aria-sort="ascending" scope="col"><a href="#" id="orderByLink46"><span>Number</span></a></th>
+		
+			<th class="wicket_orderNone" scope="col"><a href="#" id="orderByLink47"><span>Customer</span></a></th>
+		
+			<th class="wicket_orderNone" scope="col"><a href="#" id="orderByLink48"><span>Status</span></a></th>
+		
+			<th class="wicket_orderNone align-right" scope="col"><a href="#" id="orderByLink49"><span>Total</span></a></th>
+		
+			<th class="align-right" scope="col"><span></span></th>
+		
+	</tr>
+
+</thead>
+
+    <tbody class="oat-row">
+        <tr>
+            <td class="oat-select"><div id="cellc6"><input type="checkbox" checked="checked" name="groups:3:scenarios:3:preview:table:table:body:rows:1:cells:1:cell:check" id="check39" aria-label="Select row"/></div></td><td><div>INV-1001</div></td><td><div>Globex</div></td><td><div class="badge" data-variant="secondary">Open</div></td><td class="align-right"><div>€1,240.00</div></td><td id="id6c7" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggerc8" popovertarget="menuc9" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menuc9">
+            <button type="button" role="menuitem" class="ghost" id="id03a"><span>View</span></button><button type="button" role="menuitem" class="ghost" id="id13b" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailsca" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td class="oat-select"><div id="cellcb"><input type="checkbox" name="groups:3:scenarios:3:preview:table:table:body:rows:2:cells:1:cell:check" id="check3c" aria-label="Select row"/></div></td><td><div>INV-1002</div></td><td><div>Initech</div></td><td><div class="badge" data-variant="success">Paid</div></td><td class="align-right"><div>€980.50</div></td><td id="id6cc" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggercd" popovertarget="menuce" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menuce">
+            <button type="button" role="menuitem" class="ghost" id="id03d"><span>View</span></button><button type="button" role="menuitem" class="ghost" id="id13e" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailscf" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td class="oat-select"><div id="celld0"><input type="checkbox" checked="checked" name="groups:3:scenarios:3:preview:table:table:body:rows:3:cells:1:cell:check" id="check3f" aria-label="Select row"/></div></td><td><div>INV-1005</div></td><td><div>Wayne Enterprises</div></td><td><div class="badge" data-variant="danger">Overdue</div></td><td class="align-right"><div>€2,612.50</div></td><td id="id6d1" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggerd2" popovertarget="menud3" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menud3">
+            <button type="button" role="menuitem" class="ghost" id="id040"><span>View</span></button><button type="button" role="menuitem" class="ghost" id="id141" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailsd4" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td class="oat-select"><div id="celld5"><input type="checkbox" name="groups:3:scenarios:3:preview:table:table:body:rows:4:cells:1:cell:check" id="check42" aria-label="Select row"/></div></td><td><div>INV-1007</div></td><td><div>ACME GmbH</div></td><td><div class="badge" data-variant="success">Paid</div></td><td class="align-right"><div>€312.00</div></td><td id="id6d6" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggerd7" popovertarget="menud8" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menud8">
+            <button type="button" role="menuitem" class="ghost" id="id043"><span>View</span></button><button type="button" role="menuitem" class="ghost" id="id144" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailsd9" hidden="" data-wicket-placeholder=""></tr>
+    </tbody>
+
+
+</table>
+    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatDataTable: selection, bulk and row actions, Oat columns</strong><code>OatSelectionColumn &middot; OatBadgeColumn &middot; OatNumberColumn &middot; OatActionsColumn &middot; table.addBulkAction(label, (target, rows) -&gt; ...)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <dl class="oat-dl">
-                            <div class="oat-dl-item"><dt>VAT ID</dt><dd>ATU12345678</dd></div>
-                            <div class="oat-dl-item"><dt>Customer since</dt><dd>Mar 1, 2019</dd></div>
-                            <div class="oat-dl-item"><dt>Status</dt><dd><span class="badge" data-variant="success">Active</span></dd></div>
-                            <div class="oat-dl-item"><dt>Notes</dt><dd>&mdash;</dd></div>
-                        </dl>
-                    </div>
+                    <div class="showcase-preview block" data-preview="description-list">
+<dl class="oat-dl"><div class="oat-dl-item"><dt>VAT ID</dt><dd><span>ATU12345678</span></dd></div><div class="oat-dl-item"><dt>Customer since</dt><dd><span>Mar 1, 2019</span></dd></div><div class="oat-dl-item"><dt>Status</dt><dd><span class="badge" data-variant="success">Active</span></dd></div><div class="oat-dl-item"><dt>Notes</dt><dd><span>—</span></dd></div></dl>
+</div>
                     <div class="showcase-footer"><strong>OatDescriptionList</strong><code>new OatDescriptionList(id, model).addProperty("vatId")</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <ol class="unstyled oat-timeline">
-                            <li class="oat-timeline-event" data-variant="success"><div class="oat-timeline-heading"><strong>Payment received</strong><time class="text-light" datetime="2026-10-09T14:05">Oct 9, 2:05 PM</time></div><p class="text-light">INV-1019 &middot; &euro;2,612.50</p></li>
-                            <li class="oat-timeline-event"><div class="oat-timeline-heading"><strong>Invoice sent</strong><time class="text-light" datetime="2026-10-02T09:30">Oct 2, 9:30 AM</time></div></li>
-                            <li class="oat-timeline-event" data-variant="warning"><div class="oat-timeline-heading"><strong>Reminder sent</strong><time class="text-light" datetime="2026-09-28T08:00">Sep 28, 8:00 AM</time></div></li>
-                        </ol>
-                    </div>
+                    <div class="showcase-preview block" data-preview="timeline">
+<div>
+    <ol class="unstyled oat-timeline">
+        <li class="oat-timeline-event" data-variant="success">
+            <div class="oat-timeline-heading">
+                <strong>Payment received</strong>
+                <time class="text-light" datetime="2026-10-09T14:05">Oct 9, 2026, 2:05 PM</time>
+            </div>
+            
+        </li><li class="oat-timeline-event">
+            <div class="oat-timeline-heading">
+                <strong>Invoice sent</strong>
+                <time class="text-light" datetime="2026-10-02T09:30">Oct 2, 2026, 9:30 AM</time>
+            </div>
+            
+        </li><li class="oat-timeline-event" data-variant="warning">
+            <div class="oat-timeline-heading">
+                <strong>Reminder sent</strong>
+                <time class="text-light" datetime="2026-09-28T08:00">Sep 28, 2026, 8:00 AM</time>
+            </div>
+            
+        </li>
+    </ol>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatTimeline</strong><code>new OatTimeline&lt;&gt;(id, events, Event::title, Event::at)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <ol class="unstyled oat-messages">
-                            <li class="oat-message"><figure data-variant="avatar" class="small"><abbr title="JL">JL</abbr></figure><div class="oat-message-body"><div class="oat-message-heading"><strong>Jordan Lee</strong><time class="text-light" datetime="2026-10-02T09:30">Oct 2, 9:30 AM</time></div><p>Asked for the Q3 invoices as one PDF.</p></div></li>
-                            <li class="oat-message"><figure data-variant="avatar" class="small"><abbr title="AK">AK</abbr></figure><div class="oat-message-body"><div class="oat-message-heading"><strong>Alex Kim</strong><time class="text-light" datetime="2026-10-09T14:05">Oct 9, 2:05 PM</time></div><p>Paid INV-1019.</p></div></li>
-                        </ol>
-                        <form class="vstack gap-2 oat-message-input mt-4" onsubmit="return false">
-                            <textarea rows="2" aria-label="Message" placeholder="Write a message&hellip;"></textarea>
-                            <footer class="hstack justify-end"><button type="submit" class="small">Send</button></footer>
-                        </form>
-                    </div>
+                    <div class="showcase-preview block" data-preview="messages">
+<div id="messagesda">
+    <ol class="unstyled oat-messages">
+        <li class="oat-message">
+            
+    <figure data-variant="avatar" class="small">
+        
+        <abbr title="JL">JL</abbr>
+    </figure>
+
+            <div class="oat-message-body">
+                <div class="oat-message-heading">
+                    <strong>Jordan Lee</strong>
+                    <time class="text-light" datetime="2026-10-07T10:12">Oct 7, 2026, 10:12 AM</time>
+                </div>
+                <p>Called about the late payment; they&#039;ll pay on Friday.</p>
+            </div>
+        </li><li class="oat-message">
+            
+    <figure data-variant="avatar" class="small">
+        
+        <abbr title="AK">AK</abbr>
+    </figure>
+
+            <div class="oat-message-body">
+                <div class="oat-message-heading">
+                    <strong>Alex Kim</strong>
+                    <time class="text-light" datetime="2026-10-07T10:40">Oct 7, 2026, 10:40 AM</time>
+                </div>
+                <p>Thanks! I&#039;ll hold the reminder.</p>
+            </div>
+        </li>
+    </ol>
+</div>
+<div class="mt-4">
+    <form class="vstack gap-2 oat-message-input" id="form4d" method="post" action="./showcase?0-1.-groups-3-scenarios-6-preview-input-form"><div id="form4d_hf_0" hidden="" class="hidden-fields"></div>
+        <textarea rows="3" name="text" aria-label="Message" placeholder="Write a message…"></textarea>
+        <footer class="hstack justify-end"><button type="submit" name="send" id="send4e">Send</button></footer>
+    </form>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatMessageList / OatMessageInput</strong><code>new OatMessageInput(id, (target, text) -&gt; ...)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div role="status" class="skeleton line"></div>
-                        <div role="status" class="skeleton line"></div>
-                        <div role="status" class="skeleton line" style="width:60%"></div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="lazy-load">
+<div id="revenuedb"><div><div role="status" class="skeleton line"></div><div role="status" class="skeleton line"></div></div></div>
+</div>
                     <div class="showcase-footer"><strong>OatLazyLoadPanel</strong><code>OatLazyLoadPanel.of(id, id -&gt; new RevenuePanel(id))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-<figure class="oat-chart oat-column-chart">
+                    <div class="showcase-preview block" data-preview="column-chart">
+<div id="chartdc">
+    <figure class="oat-chart oat-column-chart">
         <figcaption class="oat-chart-title">Revenue per month</figcaption>
-        <ul class="unstyled hstack oat-chart-legend">
-        </ul>
+        
+        
     <div class="oat-xy" role="img" aria-label="Revenue per month">
         <div class="oat-xy-ticks"><span><span>150K</span></span><span><span>100K</span></span><span><span>50K</span></span><span><span>0</span></span></div>
-        <div class="oat-xy-plot"><svg class="oat-xy-svg" width="100%" height="192" aria-hidden="true"><line class="oat-chart-baseline" x1="0" x2="100%" y1="191.5" y2="191.5"/><line class="oat-chart-grid" x1="0" x2="100%" y1="128" y2="128"/><line class="oat-chart-grid" x1="0" x2="100%" y1="64" y2="64"/><line class="oat-chart-grid" x1="0" x2="100%" y1="0.5" y2="0.5"/><svg x="0%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="57.73" height="134.27" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="16.67%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="67.07" height="124.93" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="33.33%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="48.26" height="143.74" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="50%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="40.45" height="151.55" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="66.67%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="35.97" height="156.03" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="83.33%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="27.65" height="164.35" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/><text class="oat-chart-value" x="50%" y="19.65" text-anchor="end" dx="12">128,400</text></svg><rect class="oat-chart-hit" x="0%" y="0" width="16.67%" height="192"><title>Jul: 104,900</title></rect><rect class="oat-chart-hit" x="16.67%" y="0" width="16.67%" height="192"><title>Aug: 97,600</title></rect><rect class="oat-chart-hit" x="33.33%" y="0" width="16.67%" height="192"><title>Sep: 112,300</title></rect><rect class="oat-chart-hit" x="50%" y="0" width="16.67%" height="192"><title>Oct: 118,400</title></rect><rect class="oat-chart-hit" x="66.67%" y="0" width="16.67%" height="192"><title>Nov: 121,900</title></rect><rect class="oat-chart-hit" x="83.33%" y="0" width="16.67%" height="192"><title>Dec: 128,400</title></rect></svg></div>
+        <div class="oat-xy-plot"><svg class="oat-xy-svg" width="100%" height="192" aria-hidden="true"><line class="oat-chart-baseline" x1="0" x2="100%" y1="191.5" y2="191.5"/><line class="oat-chart-grid" x1="0" x2="100%" y1="128" y2="128"/><line class="oat-chart-grid" x1="0" x2="100%" y1="64" y2="64"/><line class="oat-chart-grid" x1="0" x2="100%" y1="0.5" y2="0.5"/><svg x="0%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="57.73" height="134.27" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="16.67%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="67.07" height="124.93" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="33.33%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="48.26" height="143.74" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="50%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="40.45" height="151.55" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="66.67%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="35.97" height="156.03" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/></svg><svg x="83.33%" width="16.67%" height="192" overflow="visible"><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="27.65" height="164.35" rx="4"/><rect class="oat-fill-1" x="50%" transform="translate(-12 0)" width="24" y="188" height="4"/><text class="oat-chart-value" x="50%" y="19.65" text-anchor="end" dx="12">€128,400</text></svg><rect class="oat-chart-hit" x="0%" y="0" width="16.67%" height="192"><title>Jul: €104,900</title></rect><rect class="oat-chart-hit" x="16.67%" y="0" width="16.67%" height="192"><title>Aug: €97,600</title></rect><rect class="oat-chart-hit" x="33.33%" y="0" width="16.67%" height="192"><title>Sep: €112,300</title></rect><rect class="oat-chart-hit" x="50%" y="0" width="16.67%" height="192"><title>Oct: €118,400</title></rect><rect class="oat-chart-hit" x="66.67%" y="0" width="16.67%" height="192"><title>Nov: €121,900</title></rect><rect class="oat-chart-hit" x="83.33%" y="0" width="16.67%" height="192"><title>Dec: €128,400</title></rect></svg></div>
         <div class="oat-xy-labels"><span><span>Jul</span></span><span><span>Aug</span></span><span><span>Sep</span></span><span><span>Oct</span></span><span><span>Nov</span></span><span><span>Dec</span></span></div>
     </div>
+
         <details class="oat-chart-data">
             <summary>Data</summary>
             <div class="table">
                 <table class="small">
-                    <thead><tr><th scope="col">Category</th><th scope="col" class="align-right"><span>Value</span></th></tr></thead>
-                    <tbody><tr><th scope="row">Jul</th><td class="align-right"><span>104,900</span></td></tr><tr><th scope="row">Aug</th><td class="align-right"><span>97,600</span></td></tr><tr><th scope="row">Sep</th><td class="align-right"><span>112,300</span></td></tr><tr><th scope="row">Oct</th><td class="align-right"><span>118,400</span></td></tr><tr><th scope="row">Nov</th><td class="align-right"><span>121,900</span></td></tr><tr><th scope="row">Dec</th><td class="align-right"><span>128,400</span></td></tr></tbody>
+                    <thead><tr><th scope="col">Month</th><th scope="col" class="align-right"><span>Value</span></th></tr></thead>
+                    <tbody><tr><th scope="row">Jul</th><td class="align-right"><span>€104,900</span></td></tr><tr><th scope="row">Aug</th><td class="align-right"><span>€97,600</span></td></tr><tr><th scope="row">Sep</th><td class="align-right"><span>€112,300</span></td></tr><tr><th scope="row">Oct</th><td class="align-right"><span>€118,400</span></td></tr><tr><th scope="row">Nov</th><td class="align-right"><span>€121,900</span></td></tr><tr><th scope="row">Dec</th><td class="align-right"><span>€128,400</span></td></tr></tbody>
                 </table>
             </div>
         </details>
     </figure>
-                    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatColumnChart</strong><code>columnChart(id, months, Month::label, Month::revenue)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-<figure class="oat-chart oat-line-chart">
-        <figcaption class="oat-chart-title">This year and last</figcaption>
+                    <div class="showcase-preview block" data-preview="line-chart">
+<div id="chartdd">
+    <figure class="oat-chart oat-line-chart">
+        <figcaption class="oat-chart-title">Revenue, this year and last</figcaption>
         <ul class="unstyled hstack oat-chart-legend">
             <li><span class="oat-chart-key oat-key-1"></span><span>2026</span></li><li><span class="oat-chart-key oat-key-2"></span><span>2025</span></li>
         </ul>
-    <div class="oat-xy" role="img" aria-label="This year and last">
+        
+    <div class="oat-xy" role="img" aria-label="Revenue, this year and last">
         <div class="oat-xy-ticks"><span><span>150K</span></span><span><span>100K</span></span><span><span>50K</span></span><span><span>0</span></span></div>
         <div class="oat-xy-plot"><div class="oat-xy-layers"><svg class="oat-xy-svg" width="100%" height="192" aria-hidden="true"><line class="oat-chart-baseline" x1="0" x2="100%" y1="191.5" y2="191.5"/><line class="oat-chart-grid" x1="0" x2="100%" y1="128" y2="128"/><line class="oat-chart-grid" x1="0" x2="100%" y1="64" y2="64"/><line class="oat-chart-grid" x1="0" x2="100%" y1="0.5" y2="0.5"/></svg><svg class="oat-xy-svg" viewBox="0 0 1000 192" preserveAspectRatio="none" width="100%" height="192" aria-hidden="true"><polyline class="oat-stroke-2" points="83.33,78.46 250,84.1 416.67,69.63 583.33,65.15 750,58.62 916.67,48.9" vector-effect="non-scaling-stroke"/><polyline class="oat-stroke-1" points="83.33,57.73 250,67.07 416.67,48.26 583.33,40.45 750,35.97 916.67,27.65" vector-effect="non-scaling-stroke"/></svg><svg class="oat-xy-svg" width="100%" height="192" aria-hidden="true"><circle class="oat-dot-2" cx="91.67%" cy="48.9" r="4"/><circle class="oat-dot-1" cx="91.67%" cy="27.65" r="4"/><rect class="oat-chart-hit" x="0%" y="0" width="16.67%" height="192"><title>Jul
-2026: 104,900
-2025: 88,700</title></rect><rect class="oat-chart-hit" x="16.67%" y="0" width="16.67%" height="192"><title>Aug
-2026: 97,600
-2025: 84,300</title></rect><rect class="oat-chart-hit" x="33.33%" y="0" width="16.67%" height="192"><title>Sep
-2026: 112,300
-2025: 95,600</title></rect><rect class="oat-chart-hit" x="50%" y="0" width="16.67%" height="192"><title>Oct
-2026: 118,400
-2025: 99,100</title></rect><rect class="oat-chart-hit" x="66.67%" y="0" width="16.67%" height="192"><title>Nov
-2026: 121,900
-2025: 104,200</title></rect><rect class="oat-chart-hit" x="83.33%" y="0" width="16.67%" height="192"><title>Dec
-2026: 128,400
-2025: 111,800</title></rect></svg></div></div>
+2026: €104,900
+2025: €88,700</title></rect><rect class="oat-chart-hit" x="16.67%" y="0" width="16.67%" height="192"><title>Aug
+2026: €97,600
+2025: €84,300</title></rect><rect class="oat-chart-hit" x="33.33%" y="0" width="16.67%" height="192"><title>Sep
+2026: €112,300
+2025: €95,600</title></rect><rect class="oat-chart-hit" x="50%" y="0" width="16.67%" height="192"><title>Oct
+2026: €118,400
+2025: €99,100</title></rect><rect class="oat-chart-hit" x="66.67%" y="0" width="16.67%" height="192"><title>Nov
+2026: €121,900
+2025: €104,200</title></rect><rect class="oat-chart-hit" x="83.33%" y="0" width="16.67%" height="192"><title>Dec
+2026: €128,400
+2025: €111,800</title></rect></svg></div></div>
         <div class="oat-xy-labels"><span><span>Jul</span></span><span><span>Aug</span></span><span><span>Sep</span></span><span><span>Oct</span></span><span><span>Nov</span></span><span><span>Dec</span></span></div>
     </div>
+
         <details class="oat-chart-data">
             <summary>Data</summary>
             <div class="table">
                 <table class="small">
-                    <thead><tr><th scope="col">Category</th><th scope="col" class="align-right"><span>2026</span></th><th scope="col" class="align-right"><span>2025</span></th></tr></thead>
-                    <tbody><tr><th scope="row">Jul</th><td class="align-right"><span>104,900</span></td><td class="align-right"><span>88,700</span></td></tr><tr><th scope="row">Aug</th><td class="align-right"><span>97,600</span></td><td class="align-right"><span>84,300</span></td></tr><tr><th scope="row">Sep</th><td class="align-right"><span>112,300</span></td><td class="align-right"><span>95,600</span></td></tr><tr><th scope="row">Oct</th><td class="align-right"><span>118,400</span></td><td class="align-right"><span>99,100</span></td></tr><tr><th scope="row">Nov</th><td class="align-right"><span>121,900</span></td><td class="align-right"><span>104,200</span></td></tr><tr><th scope="row">Dec</th><td class="align-right"><span>128,400</span></td><td class="align-right"><span>111,800</span></td></tr></tbody>
+                    <thead><tr><th scope="col">Month</th><th scope="col" class="align-right"><span>2026</span></th><th scope="col" class="align-right"><span>2025</span></th></tr></thead>
+                    <tbody><tr><th scope="row">Jul</th><td class="align-right"><span>€104,900</span></td><td class="align-right"><span>€88,700</span></td></tr><tr><th scope="row">Aug</th><td class="align-right"><span>€97,600</span></td><td class="align-right"><span>€84,300</span></td></tr><tr><th scope="row">Sep</th><td class="align-right"><span>€112,300</span></td><td class="align-right"><span>€95,600</span></td></tr><tr><th scope="row">Oct</th><td class="align-right"><span>€118,400</span></td><td class="align-right"><span>€99,100</span></td></tr><tr><th scope="row">Nov</th><td class="align-right"><span>€121,900</span></td><td class="align-right"><span>€104,200</span></td></tr><tr><th scope="row">Dec</th><td class="align-right"><span>€128,400</span></td><td class="align-right"><span>€111,800</span></td></tr></tbody>
                 </table>
             </div>
         </details>
     </figure>
-                    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatLineChart</strong><code>lineChart(id, months, Month::label).addSeries("2026", Month::revenue)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-<figure class="oat-chart oat-donut-chart">
+                    <div class="showcase-preview block" data-preview="donut-chart">
+<div id="chartde">
+    <figure class="oat-chart oat-donut-chart">
         <figcaption class="oat-chart-title">Revenue by region</figcaption>
-        <ul class="unstyled hstack oat-chart-legend">
-        </ul>
+        
+        
     <div class="oat-donut" role="img" aria-label="Revenue by region">
-        <div class="oat-donut-ring"><svg class="oat-donut-svg" viewBox="0 0 120 120" aria-hidden="true"><circle class="oat-donut-track" cx="60" cy="60" r="48" pathLength="100"/><circle class="oat-donut-segment oat-stroke-1" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="46.59 53.41" stroke-dashoffset="-0" transform="rotate(-90 60 60)"><title>DACH: 512 (47.2%)</title></circle><circle class="oat-donut-segment oat-stroke-2" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="21.7 78.3" stroke-dashoffset="-47.19" transform="rotate(-90 60 60)"><title>Benelux: 242 (22.3%)</title></circle><circle class="oat-donut-segment oat-stroke-3" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="17.65 82.35" stroke-dashoffset="-69.49" transform="rotate(-90 60 60)"><title>Nordics: 198 (18.2%)</title></circle><circle class="oat-donut-segment oat-stroke-4" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="11.66 88.34" stroke-dashoffset="-87.74" transform="rotate(-90 60 60)"><title>France: 133 (12.3%)</title></circle><text class="oat-donut-total" x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="18">1,085</text></svg></div>
+        <div class="oat-donut-ring"><svg class="oat-donut-svg" viewBox="0 0 120 120" aria-hidden="true"><circle class="oat-donut-track" cx="60" cy="60" r="48" pathLength="100"/><circle class="oat-donut-segment oat-stroke-1" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="46.61 53.39" stroke-dashoffset="-0" transform="rotate(-90 60 60)"><title>DACH: €512,300 (47.2%)</title></circle><circle class="oat-donut-segment oat-stroke-2" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="21.68 78.32" stroke-dashoffset="-47.21" transform="rotate(-90 60 60)"><title>Benelux: €241,800 (22.3%)</title></circle><circle class="oat-donut-segment oat-stroke-3" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="17.68 82.32" stroke-dashoffset="-69.5" transform="rotate(-90 60 60)"><title>Nordics: €198,400 (18.3%)</title></circle><circle class="oat-donut-segment oat-stroke-4" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="11.62 88.38" stroke-dashoffset="-87.78" transform="rotate(-90 60 60)"><title>France: €132,600 (12.2%)</title></circle><text class="oat-donut-total" x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="11.67">€1,085,100</text></svg></div>
         <ul class="unstyled oat-donut-legend">
-            <li><span class="oat-chart-key oat-key-1"></span><span class="oat-donut-name">DACH</span><span class="oat-donut-value">512</span><span class="oat-donut-share text-light">47.2%</span></li><li><span class="oat-chart-key oat-key-2"></span><span class="oat-donut-name">Benelux</span><span class="oat-donut-value">242</span><span class="oat-donut-share text-light">22.3%</span></li><li><span class="oat-chart-key oat-key-3"></span><span class="oat-donut-name">Nordics</span><span class="oat-donut-value">198</span><span class="oat-donut-share text-light">18.2%</span></li><li><span class="oat-chart-key oat-key-4"></span><span class="oat-donut-name">France</span><span class="oat-donut-value">133</span><span class="oat-donut-share text-light">12.3%</span></li>
+            <li><span class="oat-chart-key oat-key-1"></span><span class="oat-donut-name">DACH</span><span class="oat-donut-value">€512,300</span><span class="oat-donut-share text-light">47.2%</span></li><li><span class="oat-chart-key oat-key-2"></span><span class="oat-donut-name">Benelux</span><span class="oat-donut-value">€241,800</span><span class="oat-donut-share text-light">22.3%</span></li><li><span class="oat-chart-key oat-key-3"></span><span class="oat-donut-name">Nordics</span><span class="oat-donut-value">€198,400</span><span class="oat-donut-share text-light">18.3%</span></li><li><span class="oat-chart-key oat-key-4"></span><span class="oat-donut-name">France</span><span class="oat-donut-value">€132,600</span><span class="oat-donut-share text-light">12.2%</span></li>
         </ul>
     </div>
+
         <details class="oat-chart-data">
             <summary>Data</summary>
             <div class="table">
                 <table class="small">
-                    <thead><tr><th scope="col">Category</th><th scope="col" class="align-right"><span>Value</span></th></tr></thead>
-                    <tbody><tr><th scope="row">DACH</th><td class="align-right"><span>512</span></td></tr><tr><th scope="row">Benelux</th><td class="align-right"><span>242</span></td></tr><tr><th scope="row">Nordics</th><td class="align-right"><span>198</span></td></tr><tr><th scope="row">France</th><td class="align-right"><span>133</span></td></tr></tbody>
+                    <thead><tr><th scope="col">Region</th><th scope="col" class="align-right"><span>Value</span></th></tr></thead>
+                    <tbody><tr><th scope="row">DACH</th><td class="align-right"><span>€512,300</span></td></tr><tr><th scope="row">Benelux</th><td class="align-right"><span>€241,800</span></td></tr><tr><th scope="row">Nordics</th><td class="align-right"><span>€198,400</span></td></tr><tr><th scope="row">France</th><td class="align-right"><span>€132,600</span></td></tr></tbody>
                 </table>
             </div>
         </details>
     </figure>
-                    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatDonutChart</strong><code>donutChart(id, regions, Region::name, Region::revenue)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-<figure class="oat-chart oat-bar-chart">
+                    <div class="showcase-preview block" data-preview="bar-chart">
+<div id="chartdf">
+    <figure class="oat-chart oat-bar-chart">
         <figcaption class="oat-chart-title">Top customers</figcaption>
-        <ul class="unstyled hstack oat-chart-legend">
-        </ul>
+        
+        
     <div class="oat-bars" role="img" aria-label="Top customers">
-        <div class="oat-bar-row"><span class="oat-bar-label">ACME GmbH</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="100%"><title>ACME GmbH: 182,400</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>ACME GmbH: 182,400</title></rect></svg></span><span class="oat-bar-value">182,400</span></div><div class="oat-bar-row"><span class="oat-bar-label">Globex</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="83.28%"><title>Globex: 151,900</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>Globex: 151,900</title></rect></svg></span><span class="oat-bar-value">151,900</span></div><div class="oat-bar-row"><span class="oat-bar-label">Initech</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="64.86%"><title>Initech: 118,300</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>Initech: 118,300</title></rect></svg></span><span class="oat-bar-value">118,300</span></div>
+        <div class="oat-bar-row"><span class="oat-bar-label">ACME GmbH</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="100%"><title>ACME GmbH: €182,400</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>ACME GmbH: €182,400</title></rect></svg></span><span class="oat-bar-value">€182,400</span></div><div class="oat-bar-row"><span class="oat-bar-label">Globex</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="83.28%"><title>Globex: €151,900</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>Globex: €151,900</title></rect></svg></span><span class="oat-bar-value">€151,900</span></div><div class="oat-bar-row"><span class="oat-bar-label">Initech</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="64.86%"><title>Initech: €118,300</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>Initech: €118,300</title></rect></svg></span><span class="oat-bar-value">€118,300</span></div><div class="oat-bar-row"><span class="oat-bar-label">Umbrella Corporation</span><span class="oat-bar-track"><svg class="oat-bar-svg" width="100%" height="24" aria-hidden="true"><rect class="oat-fill-1" x="0" y="5" height="14" rx="4" width="53.02%"><title>Umbrella Corporation: €96,700</title></rect><rect class="oat-fill-1" x="0" y="5" height="14" width="4"><title>Umbrella Corporation: €96,700</title></rect></svg></span><span class="oat-bar-value">€96,700</span></div>
     </div>
+
         <details class="oat-chart-data">
             <summary>Data</summary>
             <div class="table">
                 <table class="small">
-                    <thead><tr><th scope="col">Category</th><th scope="col" class="align-right"><span>Value</span></th></tr></thead>
-                    <tbody><tr><th scope="row">ACME GmbH</th><td class="align-right"><span>182,400</span></td></tr><tr><th scope="row">Globex</th><td class="align-right"><span>151,900</span></td></tr><tr><th scope="row">Initech</th><td class="align-right"><span>118,300</span></td></tr></tbody>
+                    <thead><tr><th scope="col">Customer</th><th scope="col" class="align-right"><span>Value</span></th></tr></thead>
+                    <tbody><tr><th scope="row">ACME GmbH</th><td class="align-right"><span>€182,400</span></td></tr><tr><th scope="row">Globex</th><td class="align-right"><span>€151,900</span></td></tr><tr><th scope="row">Initech</th><td class="align-right"><span>€118,300</span></td></tr><tr><th scope="row">Umbrella Corporation</th><td class="align-right"><span>€96,700</span></td></tr></tbody>
                 </table>
             </div>
         </details>
     </figure>
-                    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatBarChart</strong><code>barChart(id, customers, Row::name, Row::revenue)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div class="oat-load-more-list" role="list" style="width:100%">
-                            <div role="listitem">Order #1001 has shipped</div>
-                            <div role="listitem">Meeting notes, week 1002</div>
-                            <div role="listitem">Quote Q-1003 approved</div>
-                        </div>
-                        <footer class="hstack justify-center oat-load-more"><button type="button" class="outline small">Load more (3 of 64)</button></footer>
-                    </div>
+                    <div class="showcase-preview block" data-preview="load-more">
+<div id="liste0">
+    <div role="list" class="oat-load-more-list" id="liste1">
+        <div class="oat-load-more-batch" id="id1e2"><div role="listitem">Message 1</div><div role="listitem">Message 2</div><div role="listitem">Message 3</div><div role="listitem">Message 4</div><div role="listitem">Message 5</div></div>
+    </div>
+    <footer class="hstack justify-center oat-load-more"><button type="button" id="more4f" class="outline"><span>Load more (5 of 30)</span></button></footer>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatLoadMoreList</strong><code>loadMoreList(id, provider, 20, (id, item) -&gt; row).setLoadOnScroll(true)</code></div>
                 </div>
-                <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div class="oat-table-bar"><div class="oat-table-toolbar"><div class="hstack oat-crud-toolbar"><input type="search" aria-label="Search products" placeholder="Search products" class="oat-crud-search"><button type="button" class="small">New</button></div></div></div>
-                        <div class="table" style="min-width:0"><table class="w-100 align-left small" style="min-width:0">
-                            <thead><tr class="headers"><th>Name</th><th class="align-right">Price</th><th></th></tr></thead>
-                            <tbody class="oat-row"><tr><td>Docking station</td><td class="align-right">&euro;189.00</td><td class="align-right"><button type="button" class="ghost small icon" aria-label="Actions">&ctdot;</button></td></tr></tbody>
-                            <tbody class="oat-row"><tr><td>Laptop 14&quot;</td><td class="align-right">&euro;1,299.00</td><td class="align-right"><button type="button" class="ghost small icon" aria-label="Actions">&ctdot;</button></td></tr></tbody>
-                        </table></div>
-                    </div>
+                <div class="showcase-card wide">
+                    <div class="showcase-preview block" data-preview="crud">
+<div id="crude3">
+    <div id="tablee4">
+    <div class="oat-table-bar">
+        <div class="oat-table-toolbar">
+    <div class="hstack oat-crud-toolbar">
+        
+        <button type="button" id="new5b">New</button>
+    </div>
+</div>
+        
+    </div>
+    <div id="bulkActionse5" hidden="" data-wicket-placeholder=""></div>
+    <div class="table">
+        <table class="w-100 align-left small" id="tablee6">
+
+
+<thead>
+    
+	<tr class="headers">
+		
+			<th class="wicket_orderUp" aria-sort="ascending" scope="col"><a href="#" id="orderByLink56"><span>Name</span></a></th>
+		
+			<th class="wicket_orderNone" scope="col"><a href="#" id="orderByLink57"><span>Category</span></a></th>
+		
+			<th class="align-right" scope="col"><span></span></th>
+		
+	</tr>
+
+</thead>
+
+    <tbody class="oat-row">
+        <tr>
+            <td><div>Docking station</div></td><td><div>Accessories</div></td><td id="id3e7" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggere8" popovertarget="menue9" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menue9">
+            <button type="button" role="menuitem" class="ghost" id="id050"><span>Edit</span></button><button type="button" role="menuitem" class="ghost" id="id151" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailsea" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td><div>Laptop 14&quot;</div></td><td><div>Hardware</div></td><td id="id3eb" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggerec" popovertarget="menued" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menued">
+            <button type="button" role="menuitem" class="ghost" id="id052"><span>Edit</span></button><button type="button" role="menuitem" class="ghost" id="id153" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailsee" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td><div>Office suite, yearly</div></td><td><div>Software</div></td><td id="id3ef" class="align-right">
+    <ot-dropdown>
+        <button type="button" class="ghost small icon" aria-haspopup="menu" aria-expanded="false" id="triggerf0" popovertarget="menuf1" aria-label="Actions"><span>⋯</span></button>
+        <menu popover="" role="menu" id="menuf1">
+            <button type="button" role="menuitem" class="ghost" id="id054"><span>Edit</span></button><button type="button" role="menuitem" class="ghost" id="id155" data-variant="danger"><span>Delete</span></button>
+        </menu>
+    </ot-dropdown>
+</td>
+        </tr>
+        <tr id="detailsf2" hidden="" data-wicket-placeholder=""></tr>
+    </tbody>
+
+<tfoot>
+    
+	<tr class="navigation">
+		<td colspan="3">
+			<div class="navigatorLabel"><div>Showing 1 to 3 of 4</div></div>
+			<div class="navigator"><div id="navigatorf3">
+    <nav aria-label="Pagination">
+        <menu class="buttons">
+            <li><a id="firstf4" disabled="disabled" class="button outline small" aria-disabled="true" title="Go to first page">&laquo;</a></li>
+            <li><a rel="prev" id="prevf5" disabled="disabled" class="button outline small" aria-disabled="true" title="Go to previous page">&lsaquo;</a></li>
+            <li><a id="pageLinkf6" disabled="disabled" class="button small" aria-current="page" title="Go to page 1"><span>1</span></a></li><li><a id="pageLink58" href="#" class="button outline small" title="Go to page 2"><span>2</span></a></li>
+            <li><a rel="next" id="next59" href="#" class="button outline small" title="Go to next page">&rsaquo;</a></li>
+            <li><a id="last5a" href="#" class="button outline small" title="Go to last page">&raquo;</a></li>
+        </menu>
+    </nav>
+</div></div>
+		</td>
+	</tr>
+
+</tfoot>
+</table>
+    </div>
+</div>
+    <div id="editorf7" class="oat-dialog">
+    
+    <dialog id="dialog5e" closedby="any">
+        <form class="oat-dialog-form" id="form5c" method="post" action="./showcase?0-1.-groups-3-scenarios-13-preview-crud-editor-dialog-form"><div id="form5c_hf_0" hidden="" class="hidden-fields"></div>
+            
+            <header>
+                <h3>New entry</h3>
+            </header>
+            <div></div>
+            <footer>
+                <button type="button" command="close" class="outline" commandfor="dialog5e"><span>Cancel</span></button>
+                <button type="submit" name="confirm" id="confirm5d"><span>Save</span></button>
+            </footer>
+        </form>
+    </dialog>
+</div>
+    <div id="confirmf8" class="oat-dialog">
+    
+    <dialog id="dialog61" closedby="any">
+        <form class="oat-dialog-form" id="form5f" method="post" action="./showcase?0-1.-groups-3-scenarios-13-preview-crud-confirm-dialog-form"><div id="form5f_hf_0" hidden="" class="hidden-fields"></div>
+            
+            <header>
+                <h3></h3>
+            </header>
+            
+            <footer>
+                <button type="button" command="close" class="outline" commandfor="dialog61"><span>Cancel</span></button>
+                <button type="submit" name="confirm" id="confirm60" data-variant="danger"><span>Delete</span></button>
+            </footer>
+        </form>
+    </dialog>
+</div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatCrud</strong><code>.setEditor((id, c) -&gt; new CustomerFields(id, c)).setOnSave(...).setOnDelete(...)</code></div>
                 </div>
-                <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div class="table" style="min-width:0"><table class="w-100 align-left small" style="min-width:0">
-                            <thead><tr class="headers"><th class="oat-details-toggle"></th><th>Product</th><th>Stock</th></tr></thead>
-                            <tbody class="oat-row"><tr><td class="oat-details-toggle"><button type="button" class="ghost small icon" aria-expanded="true" aria-label="Hide details"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td><td>Backup, 1 TB</td><td><button type="button" class="ghost small oat-editable" aria-label="Edit Stock: 500">500</button></td></tr>
-                                <tr class="oat-row-details"><td colspan="3"><p class="text-light small" style="margin:0">Encrypted off-site backup, billed monthly.</p></td></tr></tbody>
-                            <tbody class="oat-row"><tr><td class="oat-details-toggle"><button type="button" class="ghost small icon" aria-expanded="false" aria-label="Show details"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></td><td>Docking station</td><td><form class="oat-editing" onsubmit="return false"><div class="hstack gap-1"><input type="text" class="small" value="40" aria-label="Stock" style="width:4rem;flex-basis:4rem"><button type="submit" class="small icon" aria-label="Save"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="ghost small icon" aria-label="Cancel"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></form></td></tr></tbody>
-                        </table></div>
-                    </div>
+                <div class="showcase-card wide">
+                    <div class="showcase-preview block" data-preview="row-details">
+<div id="tablef9">
+    <div class="oat-table-bar">
+        
+        <div class="hstack oat-table-tools">
+            
+    <ot-dropdown>
+        <button type="button" class="outline small" popovertarget="popoverfa"><span>Columns</span></button>
+        <div popover="" class="oat-popover" id="popoverfa"><div id="contentfb">
+    <ul class="unstyled vstack gap-2 oat-column-chooser">
+        <li><label><input type="checkbox" checked="checked" name="groups:3:scenarios:14:preview:table:tools:columns:popover:content:column:0:check" id="check6d"/> <span>Name</span></label></li><li><label><input type="checkbox" checked="checked" name="groups:3:scenarios:14:preview:table:tools:columns:popover:content:column:1:check" id="check6e"/> <span>Price</span></label></li><li><label><input type="checkbox" checked="checked" name="groups:3:scenarios:14:preview:table:tools:columns:popover:content:column:2:check" id="check6f"/> <span>Stock</span></label></li>
+    </ul>
+</div></div>
+    </ot-dropdown>
+
+            <a href="#" class="button outline small">Export CSV</a>
+        </div>
+    </div>
+    <div id="bulkActionsfc" hidden="" data-wicket-placeholder=""></div>
+    <div class="table">
+        <table class="w-100 align-left small" id="tablefd">
+
+
+<thead>
+    
+	<tr class="headers">
+		
+			<th class="oat-details-toggle" scope="col"><span></span></th>
+		
+			<th class="wicket_orderUp" aria-sort="ascending" scope="col"><a href="#" id="orderByLink6a"><span>Name</span></a></th>
+		
+			<th class="wicket_orderNone align-right" scope="col"><a href="#" id="orderByLink6b"><span>Price</span></a></th>
+		
+			<th class="wicket_orderNone" scope="col"><a href="#" id="orderByLink6c"><span>Stock</span></a></th>
+		
+	</tr>
+
+</thead>
+
+    <tbody class="oat-row">
+        <tr>
+            <td class="oat-details-toggle"><div><button type="button" class="ghost small icon" id="toggle62" aria-expanded="false" aria-controls="detailsfe" aria-label="Show details"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div></td><td><div>Docking station</div></td><td class="align-right"><div>€189.00</div></td><td><div id="cellff"><div>
+    <button type="button" class="ghost small oat-editable" id="edit63" aria-label="Edit Stock: 40"><span>40</span></button>
+</div></div></td>
+        </tr>
+        <tr id="detailsfe" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td class="oat-details-toggle"><div><button type="button" class="ghost small icon" id="toggle64" aria-expanded="false" aria-controls="details100" aria-label="Show details"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div></td><td><div>Laptop 14&quot;</div></td><td class="align-right"><div>€1,299.00</div></td><td><div id="cell101"><div>
+    <button type="button" class="ghost small oat-editable" id="edit65" aria-label="Edit Stock: 12"><span>12</span></button>
+</div></div></td>
+        </tr>
+        <tr id="details100" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td class="oat-details-toggle"><div><button type="button" class="ghost small icon" id="toggle66" aria-expanded="false" aria-controls="details102" aria-label="Show details"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div></td><td><div>Office suite, yearly</div></td><td class="align-right"><div>€99.00</div></td><td><div id="cell103"><div>
+    <button type="button" class="ghost small oat-editable" id="edit67" aria-label="Edit Stock: 250"><span>250</span></button>
+</div></div></td>
+        </tr>
+        <tr id="details102" hidden="" data-wicket-placeholder=""></tr>
+    </tbody><tbody class="oat-row">
+        <tr>
+            <td class="oat-details-toggle"><div><button type="button" class="ghost small icon" id="toggle68" aria-expanded="false" aria-controls="details104" aria-label="Show details"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div></td><td><div>Wireless keyboard</div></td><td class="align-right"><div>€59.00</div></td><td><div id="cell105"><div>
+    <button type="button" class="ghost small oat-editable" id="edit69" aria-label="Edit Stock: 75"><span>75</span></button>
+</div></div></td>
+        </tr>
+        <tr id="details104" hidden="" data-wicket-placeholder=""></tr>
+    </tbody>
+
+
+</table>
+    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>Row details, editing in place, columns, CSV</strong><code>OatRowDetailsColumn &middot; OatEditableColumn &middot; table.setColumnChooser(true) &middot; setCsvExport("invoices.csv")</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <ul class="unstyled oat-list">
-                            <li class="oat-list-row">
-                                <div class="oat-list-leading"><span class="oat-indicator"><figure data-variant="avatar"><abbr title="Mira Novak">MN</abbr></figure><span class="oat-status oat-indicator-item" data-variant="success" role="img" aria-label="Online" data-corner="bottom-end"></span></span></div>
-                                <div class="oat-list-text">
-                                    <a class="unstyled oat-list-link" href="#components"><strong>Mira Novak</strong></a>
-                                    <small class="text-light">Product owner</small>
-                                </div>
-                                <div class="oat-list-trailing"><span class="badge" data-variant="success">In</span></div>
-                            </li>
-                            <li class="oat-list-row">
-                                <div class="oat-list-leading"><span class="oat-indicator"><figure data-variant="avatar"><abbr title="Jonas Berger">JB</abbr></figure><span class="oat-status oat-indicator-item" data-variant="secondary" role="img" aria-label="Away" data-corner="bottom-end"></span></span></div>
-                                <div class="oat-list-text">
-                                    <a class="unstyled oat-list-link" href="#components"><strong>Jonas Berger</strong></a>
-                                    <small class="text-light">Developer</small>
-                                </div>
-                                <div class="oat-list-trailing"><span class="badge" data-variant="secondary">Out</span></div>
-                            </li>
-                            <li class="oat-list-row">
-                                <div class="oat-list-leading"><span class="oat-indicator"><figure data-variant="avatar"><abbr title="Lea Hofer">LH</abbr></figure><span class="oat-status oat-indicator-item" data-variant="success" role="img" aria-label="Online" data-corner="bottom-end"></span></span></div>
-                                <div class="oat-list-text">
-                                    <a class="unstyled oat-list-link" href="#components"><strong>Lea Hofer</strong></a>
-                                    <small class="text-light">Designer</small>
-                                </div>
-                                <div class="oat-list-trailing"><span class="badge" data-variant="success">In</span></div>
-                            </li>
-                        </ul>
-                    </div>
+                    <div class="showcase-preview block" data-preview="list">
+<div id="people106">
+    <ul class="unstyled oat-list">
+        <li class="oat-list-row">
+            <div class="oat-list-leading">
+    <figure data-variant="avatar">
+        
+        <abbr title="JL">JL</abbr>
+    </figure>
+</div>
+            <div class="oat-list-text">
+                <a class="unstyled oat-list-link" id="link70" href="#"><strong>Jordan Lee</strong></a>
+                <small class="text-light">Account manager</small>
+            </div>
+            <div class="oat-list-trailing"><div class="badge" data-variant="success">In</div></div>
+        </li><li class="oat-list-row">
+            <div class="oat-list-leading">
+    <figure data-variant="avatar">
+        
+        <abbr title="AK">AK</abbr>
+    </figure>
+</div>
+            <div class="oat-list-text">
+                <a class="unstyled oat-list-link" id="link71" href="#"><strong>Alex Kim</strong></a>
+                <small class="text-light">Support</small>
+            </div>
+            <div class="oat-list-trailing"><div class="badge" data-variant="secondary">Out</div></div>
+        </li><li class="oat-list-row">
+            <div class="oat-list-leading">
+    <figure data-variant="avatar">
+        
+        <abbr title="SR">SR</abbr>
+    </figure>
+</div>
+            <div class="oat-list-text">
+                <a class="unstyled oat-list-link" id="link72" href="#"><strong>Sam Rivera</strong></a>
+                <small class="text-light">Finance</small>
+            </div>
+            <div class="oat-list-trailing"><div class="badge" data-variant="success">In</div></div>
+        </li>
+    </ul>
+    
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatList</strong><code>new OatList&lt;&gt;(id, people, Person::name).setSubtitle(Person::role).setLeading(...).setOnClick(...)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <p>Oat Granola <span class="oat-rating" role="img" aria-label="4.5 out of 5 stars"><span data-fill="full"></span><span data-fill="full"></span><span data-fill="full"></span><span data-fill="full"></span><span data-fill="half"></span></span><br><small class="text-light">4.3 from 128 reviews</small></p>
-                        <p class="mt-4">Oat Milk <span class="oat-rating" role="img" aria-label="Not rated yet"><span data-fill="empty"></span><span data-fill="empty"></span><span data-fill="empty"></span><span data-fill="empty"></span><span data-fill="empty"></span></span><br><small class="text-light">No reviews yet</small></p>
-                    </div>
+                    <div class="showcase-preview" data-preview="rating">
+<span class="oat-rating" role="img" aria-label="4.5 out of 5 stars"><span data-fill="full"></span><span data-fill="full"></span><span data-fill="full"></span><span data-fill="full"></span><span data-fill="half"></span></span>
+<span class="oat-rating" role="img" aria-label="Not rated yet"><span data-fill="empty"></span><span data-fill="empty"></span><span data-fill="empty"></span><span data-fill="empty"></span><span data-fill="empty"></span></span>
+</div>
                     <div class="showcase-footer"><strong>OatRating</strong><code>new OatRating(id, () -&gt; reviews.averageFor(product))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <div aria-label="Upload" class="oat-radial-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%">
-                            <svg class="oat-radial-progress-svg" viewBox="0 0 36 36" aria-hidden="true"><circle class="oat-radial-progress-track" cx="18" cy="18" r="15.5" pathLength="100"></circle><circle class="oat-radial-progress-bar" cx="18" cy="18" r="15.5" pathLength="100" transform="rotate(-90 18 18)" stroke-dasharray="60 100"></circle></svg>
-                            <span class="oat-radial-progress-text">60%</span>
-                        </div>
-                        <div aria-label="Profile filled in" class="oat-radial-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-valuetext="3/5" data-variant="secondary">
-                            <svg class="oat-radial-progress-svg" viewBox="0 0 36 36" aria-hidden="true"><circle class="oat-radial-progress-track" cx="18" cy="18" r="15.5" pathLength="100"></circle><circle class="oat-radial-progress-bar" cx="18" cy="18" r="15.5" pathLength="100" transform="rotate(-90 18 18)" stroke-dasharray="60 100"></circle></svg>
-                            <span class="oat-radial-progress-text">3/5</span>
-                        </div>
-                        <div aria-label="Disk used" class="oat-radial-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93" aria-valuetext="93%" data-variant="danger">
-                            <svg class="oat-radial-progress-svg" viewBox="0 0 36 36" aria-hidden="true"><circle class="oat-radial-progress-track" cx="18" cy="18" r="15.5" pathLength="100"></circle><circle class="oat-radial-progress-bar" cx="18" cy="18" r="15.5" pathLength="100" transform="rotate(-90 18 18)" stroke-dasharray="93 100"></circle></svg>
-                            <span class="oat-radial-progress-text">93%</span>
-                        </div>
-                    </div>
+                    <div class="showcase-preview" data-preview="radial-progress">
+<div aria-label="Upload" id="upload107" class="oat-radial-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-valuetext="60%">
+    <svg class="oat-radial-progress-svg" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="oat-radial-progress-track" cx="18" cy="18" r="15.5" pathLength="100"></circle>
+        <circle class="oat-radial-progress-bar" cx="18" cy="18" r="15.5" pathLength="100" transform="rotate(-90 18 18)" stroke-dasharray="60 100"></circle>
+    </svg>
+    <span class="oat-radial-progress-text">60%</span>
+</div>
+<div aria-label="Profile filled in" id="profile108" class="oat-radial-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-valuetext="3/5" data-variant="secondary">
+    <svg class="oat-radial-progress-svg" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="oat-radial-progress-track" cx="18" cy="18" r="15.5" pathLength="100"></circle>
+        <circle class="oat-radial-progress-bar" cx="18" cy="18" r="15.5" pathLength="100" transform="rotate(-90 18 18)" stroke-dasharray="60 100"></circle>
+    </svg>
+    <span class="oat-radial-progress-text">3/5</span>
+</div>
+<div aria-label="Disk used" id="disk109" class="oat-radial-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="93" aria-valuetext="93%" data-variant="danger">
+    <svg class="oat-radial-progress-svg" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="oat-radial-progress-track" cx="18" cy="18" r="15.5" pathLength="100"></circle>
+        <circle class="oat-radial-progress-bar" cx="18" cy="18" r="15.5" pathLength="100" transform="rotate(-90 18 18)" stroke-dasharray="93 100"></circle>
+    </svg>
+    <span class="oat-radial-progress-text">93%</span>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatRadialProgress</strong><code>new OatRadialProgress(id, used, quota).setVariant(OatVariant.DANGER) &middot; .setText(Model.of("3/5"))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <form>
-                            <fieldset class="oat-filter" aria-label="Status"><label class="oat-filter-chip"><input name="demo-filter" type="radio" value=""> All</label><label class="oat-filter-chip"><input name="demo-filter" type="radio" value="open" checked> Open</label><label class="oat-filter-chip"><input name="demo-filter" type="radio" value="paid"> Paid</label><label class="oat-filter-chip"><input name="demo-filter" type="radio" value="overdue"> Overdue</label></fieldset>
-                        </form>
-                        <p class="mt-4"><small class="text-light">Click a chip, or move between them with the arrow keys.</small></p>
-                    </div>
+                    <div class="showcase-preview block" data-preview="filter">
+<div id="status10a">
+    <form id="form10b" method="post" action="./showcase?0-1.-groups-3-scenarios-18-preview-status-form"><div id="form10b_hf_0" hidden="" class="hidden-fields"></div>
+        <fieldset class="oat-filter" id="choice73" aria-label="Status"><label class="oat-filter-chip"><input name="choice" type="radio" checked="checked" value="" id="choice73-"/> All</label><label class="oat-filter-chip"><input name="choice" type="radio" value="Open" id="choice73-Open"/> Open</label><label class="oat-filter-chip"><input name="choice" type="radio" value="Paid" id="choice73-Paid"/> Paid</label><label class="oat-filter-chip"><input name="choice" type="radio" value="Overdue" id="choice73-Overdue"/> Overdue</label>
+</fieldset>
+    </form>
+</div>
+<p class="mt-2">Showing: <strong id="showing10c">all orders</strong></p>
+</div>
                     <div class="showcase-footer"><strong>OatFilter</strong><code>OatFilter.onChange(id, status, statuses, target -&gt; target.add(orders)).setNullValid(true)</code></div>
                 </div>
             </div>
@@ -1274,176 +1728,330 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
             <h3>Forms</h3>
             <div class="showcase-grid">
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <section data-field data-required>
-                            <label for="demo-email">Email</label>
-                            <input id="demo-email" type="email" placeholder="you@example.com" aria-required="true">
-                            <div role="status" data-hint>We'll never share it.</div>
-                        </section>
-                    </div>
+                    <div class="showcase-preview block" data-preview="text-field">
+<form id="form10d" method="post" action="./showcase?0-1.-groups-4-scenarios-0-preview-form"><div id="form10d_hf_0" hidden="" class="hidden-fields"></div><div id="email10e">
+    <section data-field="" data-required="">
+        <label for="input10f">Email</label>
+        
+            
+            <input type="email" value="" name="email:input" id="input10f" aria-describedby="feedback110" aria-invalid="false" aria-required="true" placeholder="you@example.com"/>
+            
+        
+        
+        <div role="status" id="feedback110" data-hint="">We&#039;ll never share it.</div>
+    </section>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatTextField / OatEmailField / &hellip;</strong><code>new OatEmailField("email").setRequired(true)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <label><input type="checkbox" role="switch" checked> Email notifications</label>
-                    </div>
+                    <div class="showcase-preview" data-preview="switch">
+<form id="form111" method="post" action="./showcase?0-1.-groups-4-scenarios-1-preview-form"><div id="form111_hf_0" hidden="" class="hidden-fields"></div><div id="notify112">
+    <div data-field="">
+        <label>
+            <input type="checkbox" checked="checked" name="notify:input" id="input113" role="switch" aria-describedby="feedback114" aria-invalid="false"/>
+            <span>Email notifications</span>
+        </label>
+        <div role="status" id="feedback114" data-hint=""></div>
+    </div>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatSwitch</strong><code>new OatSwitch(id, label, model)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <ot-taginput value="apple, mango">
-                            <input placeholder="Add tags&hellip;" maxlength="20">
-                        </ot-taginput>
-                    </div>
+                    <div class="showcase-preview block" data-preview="tag-input">
+<form id="form115" method="post" action="./showcase?0-1.-groups-4-scenarios-2-preview-form"><div id="form115_hf_0" hidden="" class="hidden-fields"></div><div id="tags116">
+    <section data-field="">
+        <label for="text117">Tags</label>
+        <ot-taginput id="taginput74">
+            <input type="text" id="text117" placeholder="Add tags..." aria-describedby="feedback118" aria-invalid="false"/>
+        </ot-taginput>
+        <input type="hidden" value="apple,mango" name="tags:input" id="input75" aria-describedby="feedback118" aria-invalid="false"/>
+        <div role="status" id="feedback118" data-hint=""></div>
+    </section>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatTagInput</strong><code>new OatTagInput(id, label, listModel)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <fieldset data-field style="margin:0">
-                            <legend>Size</legend>
-                            <div class="hstack" role="radiogroup">
-                                <label><input type="radio" name="demo-size"> Small</label>
-                                <label><input type="radio" name="demo-size" checked> Medium</label>
-                                <label><input type="radio" name="demo-size"> Large</label>
-                            </div>
-                        </fieldset>
-                    </div>
+                    <div class="showcase-preview block" data-preview="radio-choice">
+<form id="form119" method="post" action="./showcase?0-1.-groups-4-scenarios-3-preview-form"><div id="form119_hf_0" hidden="" class="hidden-fields"></div><div id="size11a">
+    <fieldset data-field="">
+        <legend>Size</legend>
+        <div role="radiogroup" id="input11b" class="vstack gap-2" aria-describedby="feedback11c" aria-invalid="false"><label><input name="size:input" type="radio" value="0" id="input11b-0"/> Small</label><label><input name="size:input" type="radio" checked="checked" value="1" id="input11b-1"/> Medium</label><label><input name="size:input" type="radio" value="2" id="input11b-2"/> Large</label>
+</div>
+        <div role="status" id="feedback11c" data-hint=""></div>
+    </fieldset>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatRadioChoice / OatCheckBoxMultipleChoice</strong><code>new OatRadioChoice&lt;&gt;(id, label, model, choices)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <ot-upload>
-                            <div data-field class="vstack">
-                                <input type="file" multiple hidden>
-                                <button type="button" class="ghost" aria-label="Choose files">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M20 16v4H4v-4"/></svg>
-                                </button>
-                                <div data-files><small data-hint>Drop files or click to choose</small></div>
-                            </div>
-                        </ot-upload>
-                    </div>
+                    <div class="showcase-preview block" data-preview="file-dropzone">
+<form id="form11d" method="post" action="./showcase?0-1.-groups-4-scenarios-4-preview-form" enctype="multipart/form-data" accept-charset="UTF-8"><div id="form11d_hf_0" hidden="" class="hidden-fields"></div><div id="files11e">
+    <section data-field="">
+        <label for="input11f">Attachments</label>
+        <ot-upload>
+            <input hidden="" type="file" multiple="multiple" name="files:input" id="input11f" aria-describedby="feedback120" aria-invalid="false"/>
+            <button type="button" class="ghost" aria-label="Choose files">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M20 16v4H4v-4"/></svg>
+            </button>
+            <div data-files="">
+                <small data-hint="">Drop files here or click to choose</small>
+            </div>
+        </ot-upload>
+        <div role="status" id="feedback120" data-hint=""></div>
+    </section>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatFileDropzone</strong><code>new OatFileDropzone(id, label, model)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <section data-field>
-                            <label for="demo-price">Price</label>
-                            <fieldset class="group"><input id="demo-price" type="text" inputmode="decimal" value="1.234,50"><label for="demo-price">&euro;</label></fieldset>
-                        </section>
-                        <section data-field style="margin:0">
-                            <label for="demo-site">Website</label>
-                            <fieldset class="group"><label for="demo-site">https://</label><input id="demo-site" type="text" placeholder="example.com"></fieldset>
-                        </section>
-                    </div>
+                    <div class="showcase-preview block" data-preview="money-field">
+<form class="vstack gap-4" id="form121" method="post" action="./showcase?0-1.-groups-4-scenarios-5-preview-form"><div id="form121_hf_0" hidden="" class="hidden-fields"></div><div id="price122">
+    <section data-field="">
+        <label for="input123">Price</label>
+        <fieldset class="group">
+            <label for="input123">€</label>
+            <input type="text" inputmode="decimal" value="1,234.50" name="price:input" id="input123" aria-describedby="feedback124" aria-invalid="false"/>
+            
+        </fieldset>
+        
+        <div role="status" id="feedback124" data-hint=""></div>
+    </section>
+</div><div id="website125">
+    <section data-field="">
+        <label for="input126">Website</label>
+        <fieldset class="group">
+            <label for="input126">https://</label>
+            <input type="text" value="" name="website:input" id="input126" aria-describedby="feedback127" aria-invalid="false" placeholder="example.com"/>
+            
+        </fieldset>
+        
+        <div role="status" id="feedback127" data-hint=""></div>
+    </section>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatMoneyField / OatPercentField / addons</strong><code>new OatMoneyField(id).setCurrency(EUR) &middot; field.setPrefix("https://")</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <fieldset data-field class="oat-range-field" style="margin:0">
-                            <legend>Delivery window</legend>
-                            <fieldset class="group"><input type="date" aria-label="From" value="2026-11-02"><label aria-hidden="true">&ndash;</label><input type="date" aria-label="To" value="2026-11-06"></fieldset>
-                        </fieldset>
-                    </div>
+                    <div class="showcase-preview block" data-preview="date-range">
+<form id="form128" method="post" action="./showcase?0-1.-groups-4-scenarios-6-preview-form"><div id="form128_hf_0" hidden="" class="hidden-fields"></div><div id="delivery129">
+    <fieldset class="oat-range-field" data-field="" data-required="">
+        <legend>Delivery window</legend>
+        <div id="input12a">
+    <fieldset class="group oat-date-range">
+        <input type="date" value="2026-11-02" name="delivery:input:from" aria-label="From" aria-describedby="feedback12b" aria-invalid="false" aria-required="true"/>
+        <label aria-hidden="true">–</label>
+        <input type="date" value="2026-11-06" name="delivery:input:to" aria-label="To" aria-describedby="feedback12b" aria-invalid="false" aria-required="true"/>
+    </fieldset>
+</div>
+        <div role="status" id="feedback12b" data-hint=""></div>
+    </fieldset>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatDateRangeField</strong><code>new OatDateRangeField(id, label, rangeModel).setRequired(true)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <section data-field style="margin:0">
-                            <label for="demo-customer">Customer</label>
-                            <input id="demo-customer" type="text" value="ac" role="combobox" aria-expanded="true" aria-controls="demo-aa" autocomplete="off">
-                            <div id="demo-aa" class="wicket-aa-container oat-autocomplete demo-autocomplete"><div class="wicket-aa"><ul><li class="selected">ACME GmbH</li><li>Acme Logistics</li></ul></div></div>
-                        </section>
-                    </div>
+                    <div class="showcase-preview block" data-preview="autocomplete">
+<form id="form12c" method="post" action="./showcase?0-1.-groups-4-scenarios-7-preview-form"><div id="form12c_hf_0" hidden="" class="hidden-fields"></div><div id="customer12d">
+    <section data-field="">
+        <label for="input76">Customer</label>
+        
+            
+            <input type="text" value="" name="customer:input" id="input76" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="wicket-autocomplete-listbox-input76" aria-expanded="false" aria-describedby="feedback12e" aria-invalid="false"/>
+            
+        
+        
+        <div role="status" id="feedback12e" data-hint="">Type e.g. &quot;ac&quot;.</div>
+    </section>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatAutoCompleteField</strong><code>.setChoices(text -&gt; customers.search(text)).setDisplay(Customer::name)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <form class="vstack oat-login-form" onsubmit="return false">
-                            <div role="alert" data-variant="danger">Wrong username or password.</div>
-                            <section data-field data-required><label for="demo-user">Username</label><input id="demo-user" type="text" autocomplete="username" value="demo"></section>
-                            <section data-field data-required><label for="demo-pass">Password</label><input id="demo-pass" type="password" autocomplete="current-password"></section>
-                            <div class="hstack justify-between oat-login-options">
-                                <label><input type="checkbox"> Remember me</label>
-                                <a href="#components">Forgot your password?</a>
-                            </div>
-                            <button type="submit">Sign in</button>
-                        </form>
-                    </div>
+                    <div class="showcase-preview block" data-preview="login-form">
+<div>
+    <form class="vstack oat-login-form" id="form77" method="post" action="./showcase?0-1.-groups-4-scenarios-8-preview-login-form"><div id="form77_hf_0" hidden="" class="hidden-fields"></div>
+        
+        <div id="username12f">
+    <section data-field="" data-required="">
+        <label for="input130">Username</label>
+        
+            
+            <input type="text" value="" name="username:input" id="input130" aria-describedby="feedback131" aria-invalid="false" aria-required="true" autocomplete="username" autocapitalize="none" spellcheck="false"/>
+            
+        
+        
+        <div role="status" id="feedback131" data-hint=""></div>
+    </section>
+</div>
+        <div id="password132">
+    <section data-field="" data-required="">
+        <label for="input133">Password</label>
+        
+            
+            <input type="password" value="" name="password:input" id="input133" aria-describedby="feedback134" aria-invalid="false" aria-required="true" autocomplete="current-password"/>
+            
+        
+        
+        <div role="status" id="feedback134" data-hint=""></div>
+    </section>
+</div>
+        <div class="hstack justify-between oat-login-options">
+            
+            
+        </div>
+        <button type="submit" name="signIn" id="signIn78">Sign in</button>
+    </form>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatLoginForm</strong><code>protected boolean signIn(String user, String password, boolean rememberMe)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <fieldset data-field class="oat-range-field oat-custom-field" style="margin:0">
-                            <legend>Phone</legend>
-                            <fieldset class="group">
-                                <select aria-label="Country code" style="flex:0 0 6rem"><option>+43</option><option>+49</option><option>+41</option></select>
-                                <input type="tel" aria-label="Number" placeholder="1 234 5678">
-                            </fieldset>
-                        </fieldset>
-                    </div>
+                    <div class="showcase-preview block" data-preview="custom-field">
+<form id="form135" method="post" action="./showcase?0-1.-groups-4-scenarios-9-preview-form"><div id="form135_hf_0" hidden="" class="hidden-fields"></div><div id="phone136">
+    <fieldset class="oat-range-field oat-custom-field" data-field="">
+        <legend>Phone</legend>
+        <div id="input137">
+    <fieldset class="group">
+        <select aria-label="Country code" class="phone-code" name="phone:input:code" aria-describedby="feedback138" aria-invalid="false">
+<option selected="selected" value="0">+43</option>
+<option value="1">+49</option>
+<option value="2">+41</option>
+<option value="3">+44</option>
+<option value="4">+1</option>
+</select>
+        <input type="tel" autocomplete="tel-national" aria-label="Number" placeholder="1 234 5678" value="" name="phone:input:number" aria-describedby="feedback138" aria-invalid="false"/>
+    </fieldset>
+</div>
+        <div role="status" id="feedback138" data-hint=""></div>
+    </fieldset>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatCustomField</strong><code>new OatCustomField&lt;&gt;("phone", PhoneInput::new)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <section data-field style="margin:0">
-                            <label for="demo-type">Type</label>
-                            <input id="demo-type" list="demo-types" placeholder="Start typing&hellip;">
-                            <datalist id="demo-types"><option value="Call"><option value="Meeting"><option value="Email"><option value="Complaint"></datalist>
-                        </section>
-                    </div>
+                    <div class="showcase-preview block" data-preview="suggestions">
+<form id="form139" method="post" action="./showcase?0-1.-groups-4-scenarios-10-preview-form"><div id="form139_hf_0" hidden="" class="hidden-fields"></div><div id="type13a">
+    <section data-field="">
+        <label for="input13b">Type</label>
+        
+            
+            <input type="text" value="" name="type:input" id="input13b" aria-describedby="feedback13c" aria-invalid="false" placeholder="Start typing…" list="suggestions13d"/>
+            
+        
+        <datalist id="suggestions13d"><option value="Call"></option><option value="Meeting"></option><option value="Email"></option><option value="Complaint"></option></datalist>
+        <div role="status" id="feedback13c" data-hint=""></div>
+    </section>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>Suggestions</strong><code>field.setSuggestions(List.of("Call", "Meeting", "Email"))</code></div>
                 </div>
                 <div class="showcase-card wide">
-                    <div class="showcase-preview block">
-                        <fieldset class="row" style="margin:0">
-                            <legend>Billing address</legend>
-                            <section data-field class="col-8"><label for="demo-street">Street</label><input id="demo-street" type="text" value="Main Street 1"></section>
-                            <section data-field class="col-4"><label for="demo-city">City</label><input id="demo-city" type="text" value="Vienna"></section>
-                        </fieldset>
-                    </div>
-                    <div class="showcase-footer"><strong>OatFieldset + grid behaviors</strong><code>new OatFieldset("billing") &middot; field.add(Oat.Behaviors.col(8))</code></div>
+                    <div class="showcase-preview block" data-preview="fieldset">
+<form id="form13e" method="post" action="./showcase?0-1.-groups-4-scenarios-11-preview-form"><div id="form13e_hf_0" hidden="" class="hidden-fields"></div>
+    <fieldset class="row">
+    <legend>Billing address</legend>
+    
+    
+        <div id="street13f" class="col-8">
+    <section data-field="">
+        <label for="input140">Street</label>
+        
+            
+            <input type="text" value="Main Street 1" name="billing:billing_body:street:input" id="input140" aria-describedby="feedback141" aria-invalid="false"/>
+            
+        
+        
+        <div role="status" id="feedback141" data-hint=""></div>
+    </section>
+</div>
+        <div id="city142" class="col-4">
+    <section data-field="">
+        <label for="input143">City</label>
+        
+            
+            <input type="text" value="Vienna" name="billing:billing_body:city:input" id="input143" aria-describedby="feedback144" aria-invalid="false"/>
+            
+        
+        
+        <div role="status" id="feedback144" data-hint=""></div>
+    </section>
+</div>
+    
+</fieldset>
+</form>
+</div>
+                    <div class="showcase-footer"><strong>OatFieldset + grid behaviors</strong><code>fieldset.add(Oat.Behaviors.row()) &middot; field.add(Oat.Behaviors.col(8))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <fieldset class="oat-custom-field" style="width:100%;margin:0">
-                            <legend>Notify</legend>
-                            <div class="vstack gap-2 oat-multi-select">
-                                <ul class="unstyled hstack gap-2 oat-chips">
-                                    <li class="oat-chip"><span>Sam Rivera</span><button type="button" class="ghost small icon" aria-label="Remove Sam Rivera"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li>
-                                    <li class="oat-chip"><span>Robin Chen</span><button type="button" class="ghost small icon" aria-label="Remove Robin Chen"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li>
-                                </ul>
-                                <input type="text" aria-label="Notify" placeholder="Search...">
-                            </div>
-                        </fieldset>
-                    </div>
+                    <div class="showcase-preview block" data-preview="multi-select">
+<form id="form145" method="post" action="./showcase?0-1.-groups-4-scenarios-12-preview-form"><div id="form145_hf_0" hidden="" class="hidden-fields"></div><div id="notify146">
+    <fieldset class="oat-range-field oat-custom-field" data-field="">
+        <legend>Notify</legend>
+        <div id="input147">
+    <div class="vstack gap-2 oat-multi-select">
+        <ul class="unstyled hstack gap-2 oat-chips" id="chips148">
+            <li class="oat-chip"><span>Sam Rivera</span><button type="button" class="ghost small icon" id="remove79" aria-label="Remove Sam Rivera"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li><li class="oat-chip"><span>Robin Chen</span><button type="button" class="ghost small icon" id="remove7a" aria-label="Remove Robin Chen"><svg class="oat-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li>
+        </ul>
+        <input type="text" value="" name="notify:input:search" id="search7b" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="wicket-autocomplete-listbox-search7b" aria-expanded="false" aria-label="Notify" placeholder="Search..." aria-describedby="feedback149" aria-invalid="false"/>
+    </div>
+</div>
+        <div role="status" id="feedback149" data-hint=""></div>
+    </fieldset>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatMultiSelectField</strong><code>.setChoices(text -&gt; users.search(text)).setDisplay(User::name)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <fieldset data-field style="margin:0">
-                            <legend>How did we do?</legend>
-                            <div role="radiogroup" class="oat-rating-input"><input name="demo-rating" type="radio" value="1" id="demo-rating-1"><label for="demo-rating-1">1 star</label><input name="demo-rating" type="radio" value="2" id="demo-rating-2"><label for="demo-rating-2">2 stars</label><input name="demo-rating" type="radio" value="3" id="demo-rating-3"><label for="demo-rating-3">3 stars</label><input name="demo-rating" type="radio" value="4" id="demo-rating-4" checked><label for="demo-rating-4">4 stars</label><input name="demo-rating" type="radio" value="5" id="demo-rating-5"><label for="demo-rating-5">5 stars</label></div>
-                            <div role="status" data-hint>Click a star, or use the arrow keys.</div>
-                        </fieldset>
-                    </div>
+                    <div class="showcase-preview block" data-preview="rating-field">
+<form id="form14a" method="post" action="./showcase?0-1.-groups-4-scenarios-13-preview-form"><div id="form14a_hf_0" hidden="" class="hidden-fields"></div><div id="rating14b">
+    <fieldset data-field="" data-required="">
+        <legend>How did we do?</legend>
+        <div role="radiogroup" id="input14c" class="oat-rating-input" aria-describedby="feedback14d" aria-invalid="false" aria-required="true"><input name="rating:input" type="radio" value="1" id="input14c-1"/><label for="input14c-1">1 star</label><input name="rating:input" type="radio" value="2" id="input14c-2"/><label for="input14c-2">2 stars</label><input name="rating:input" type="radio" value="3" id="input14c-3"/><label for="input14c-3">3 stars</label><input name="rating:input" type="radio" value="4" id="input14c-4"/><label for="input14c-4">4 stars</label><input name="rating:input" type="radio" value="5" id="input14c-5"/><label for="input14c-5">5 stars</label>
+</div>
+        <div role="status" id="feedback14d" data-hint=""></div>
+    </fieldset>
+</div></form>
+</div>
                     <div class="showcase-footer"><strong>OatRatingField</strong><code>new OatRatingField("rating", "How did we do?", Model.of()).setRequired(true)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview block">
-                        <div class="vstack gap-4">
-                            <div class="oat-feedback"><div class="vstack gap-2"><div role="alert" data-variant="danger"><span>Please fix the errors in the form.</span></div></div></div>
-                            <section data-field="error" data-required>
-                                <label for="demo-fb-name">Full name</label>
-                                <input id="demo-fb-name" type="text" aria-describedby="demo-fb-name-msg" aria-invalid="true" aria-required="true">
-                                <div id="demo-fb-name-msg" role="status" data-hint>&#039;Full name&#039; is required.</div>
-                            </section>
-                            <section data-field data-required>
-                                <label for="demo-fb-email">Email</label>
-                                <input id="demo-fb-email" type="email" value="ada@example.com" aria-describedby="demo-fb-email-msg" aria-invalid="false" aria-required="true">
-                                <div id="demo-fb-email-msg" role="status" data-hint>Your ticket goes here.</div>
-                            </section>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="form-errors">
+<form class="vstack gap-4" id="form7c" method="post" action="./showcase?0-1.-groups-4-scenarios-14-preview-form"><div id="form7c_hf_0" hidden="" class="hidden-fields"></div>
+    <div id="formFeedback14e" class="oat-feedback">
+    <div class="vstack gap-2">
+        <div role="alert" data-variant="danger" class="feedbackPanelERROR"><span>Please fix the errors in the form.</span></div>
+    </div>
+</div>
+    <div id="fullName14f">
+    <section data-field="error" data-required="">
+        <label for="input150">Full name</label>
+        
+            
+            <input type="text" value="" name="fullName:input" id="input150" aria-describedby="feedback151" aria-invalid="true" aria-required="true"/>
+            
+        
+        
+        <div role="status" id="feedback151" data-hint="">&#039;Full name&#039; is required.</div>
+    </section>
+</div>
+    <div id="email152">
+    <section data-field="" data-required="">
+        <label for="input153">Email</label>
+        
+            
+            <input type="email" value="ada@example.com" name="email:input" id="input153" aria-describedby="feedback154" aria-invalid="false" aria-required="true"/>
+            
+        
+        
+        <div role="status" id="feedback154" data-hint="">Your ticket goes here.</div>
+    </section>
+</div>
+    <footer><button name="register" id="register7d">Register</button></footer>
+</form>
+</div>
                     <div class="showcase-footer"><strong>Form errors after any Ajax submit</strong><code>OatSubmitButton.onSubmit(id, label, onSubmit) &middot; new OatFeedbackPanel("formFeedback", form)</code></div>
                 </div>
             </div>
@@ -1453,32 +2061,33 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
             <h3>Feedback</h3>
             <div class="showcase-grid">
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <button onclick="ot.toast('Changes saved successfully', 'All good', {variant:'success'})">Success toast</button>
-                        <button class="outline" onclick="ot.toast('Something went wrong', 'Error', {variant:'danger'})" data-variant="danger">Danger toast</button>
-                    </div>
+                    <div class="showcase-preview" data-preview="toasts">
+<button id="success7e" type="button">Success toast</button>
+<button id="danger7f" type="button" data-variant="danger" class="outline">Danger toast</button>
+</div>
                     <div class="showcase-footer"><strong>Toasts</strong><code>success("Saved.") + Oat.Behaviors.feedbackToasts()</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview" style="display:block">
-                        <div class="vstack gap-2">
-                            <div role="alert" data-variant="success">Your changes were saved.</div>
-                            <div role="alert" data-variant="danger">The server could not be reached.</div>
-                        </div>
-                    </div>
+                    <div class="showcase-preview block" data-preview="feedback-panel">
+<div id="feedback155" class="oat-feedback">
+    <div class="vstack gap-2">
+        <div role="alert" data-variant="success" class="feedbackPanelSUCCESS"><span>Your changes were saved.</span></div><div role="alert" data-variant="danger" class="feedbackPanelERROR"><span>The server could not be reached.</span></div>
+    </div>
+</div>
+</div>
                     <div class="showcase-footer"><strong>OatFeedbackPanel</strong><code>add(new OatFeedbackPanel("feedback"))</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <button title="Saved to your account">Hover me</button>
-                        <button class="outline" title="Shown below" data-tooltip-placement="bottom">And me</button>
-                    </div>
+                    <div class="showcase-preview" data-preview="tooltip">
+<button type="button" title="Saved to your account">Hover me</button>
+<button type="button" class="outline" title="Shown below" data-tooltip-placement="bottom">And me</button>
+</div>
                     <div class="showcase-footer"><strong>TooltipBehavior</strong><code>Oat.Behaviors.tooltip(text)</code></div>
                 </div>
                 <div class="showcase-card">
-                    <div class="showcase-preview">
-                        <button data-demo-busy>Save (takes 2 seconds)</button>
-                    </div>
+                    <div class="showcase-preview" data-preview="busy-button">
+<button id="save80" type="button">Save (takes 2 seconds)</button>
+</div>
                     <div class="showcase-footer"><strong>Busy buttons</strong><code>button.setBusyIndicator(true) &middot; Oat.Behaviors.ajaxBusy()</code></div>
                 </div>
             </div>
@@ -1704,12 +2313,27 @@ form.add(Oat.Behaviors.density(OatDensity.DEFAULT));</code></pre>
     });
   }
 
-  // Showcase: the selectable table's bar, and a button busy for a while
-  document.querySelectorAll('[data-demo-selection]').forEach(function (table) {
-    var bar = table.closest('.showcase-preview').querySelector('[data-demo-bulk]');
-    var count = bar.querySelector('[data-demo-count]');
-    var all = table.querySelector('thead input');
-    var rows = Array.prototype.slice.call(table.querySelectorAll('tbody input'));
+  // Showcase: the cards' previews are what the library renders, but without the server
+  // behind them here. Their forms and "#" links stay on the page (a form in a dialog or
+  // popover closes it), and a few cards do here what the server would.
+  document.querySelectorAll('.showcase-preview').forEach(function (preview) {
+    preview.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var dialog = event.target.closest('dialog');
+      var popover = event.target.closest('[popover]');
+      if (dialog) dialog.close();
+      else if (popover) popover.hidePopover();
+    });
+    preview.addEventListener('click', function (event) {
+      if (event.target.closest('a[href="#"]')) event.preventDefault();
+    });
+  });
+  // The selectable table's bar: shown with the number of rows checked
+  document.querySelectorAll('.showcase-preview .oat-bulk-actions').forEach(function (bar) {
+    var preview = bar.closest('.showcase-preview');
+    var count = bar.querySelector('[role="status"]');
+    var all = preview.querySelector('thead .oat-select input');
+    var rows = Array.prototype.slice.call(preview.querySelectorAll('tbody .oat-select input'));
     function update() {
       var n = rows.filter(function (row) { return row.checked; }).length;
       count.textContent = n + ' selected';
@@ -1721,21 +2345,27 @@ form.add(Oat.Behaviors.density(OatDensity.DEFAULT));</code></pre>
       rows.forEach(function (row) { row.checked = all.checked; });
       update();
     });
-    bar.querySelector('[data-demo-clear]').addEventListener('click', function () {
+    bar.querySelector('button.ghost').addEventListener('click', function () {
       rows.forEach(function (row) { row.checked = false; });
       update();
     });
     update();
   });
-
-  document.querySelectorAll('[data-demo-busy]').forEach(function (button) {
+  // Toasts: what the card's feedback messages show
+  document.querySelectorAll('[data-preview="toasts"] button').forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      if (index === 0) ot.toast('Changes saved successfully.', '', { variant: 'success' });
+      else ot.toast('Something went wrong.', '', { variant: 'danger' });
+    });
+  });
+  // A button busy for the two seconds its action takes
+  document.querySelectorAll('[data-preview="busy-button"] button').forEach(function (button) {
     button.addEventListener('click', function () {
       if (button.getAttribute('aria-busy') === 'true') return;
       button.setAttribute('aria-busy', 'true');
       setTimeout(function () { button.removeAttribute('aria-busy'); }, 2000);
     });
   });
-
   // How it works: the step in the middle of the window sets what the stage shows
   (function () {
     var walk = document.querySelector('.walk');

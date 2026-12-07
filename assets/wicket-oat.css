@@ -302,6 +302,15 @@ fieldset.group:has(> [aria-invalid="true"]) > :is(label, legend) {
     border-color: var(--danger);
 }
 
+/*
+ * An addon's text, e.g. "€" or "https://": Oat draws it in --muted-foreground on --muted,
+ * 4.4:1 in the light theme, under WCAG AA's 4.5:1. Pulled a quarter of the way towards
+ * the theme's foreground, as for tinted badges.
+ */
+fieldset.group > :is(label, legend) {
+    color: color-mix(in oklab, var(--muted-foreground), var(--foreground) 25%);
+}
+
 /* OatFieldset's optional description, right under its legend (a full row of a grid) */
 .oat-fieldset-description {
     grid-column: 1 / -1;
@@ -505,6 +514,15 @@ tbody.oat-row > tr {
 
 tbody tr:has(> td.oat-select input:checked) {
     background-color: var(--accent);
+}
+
+/*
+ * A tinted badge on a selected row: its tint lies over the row's --accent, which in a
+ * dark theme lowers its contrast under 4.5:1 (4.0 to 4.4 in Dark, Midnight and Business
+ * Dark). Its text is pulled further towards the foreground there.
+ */
+tbody tr:has(> td.oat-select input:checked) .badge:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
+    color: color-mix(in oklab, var(--_variant-color), var(--foreground) 40%);
 }
 
 /* OatBooleanColumn's read-only checkbox: disabled, but not faded like an unavailable control */
@@ -752,10 +770,26 @@ figure[data-variant="avatar"] > abbr {
     text-decoration: none;
 }
 
+/* On a phone the button shows only the picture; the name stays for screen readers */
 @media (max-width: 768px) {
     .oat-user-menu-name {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
+}
+
+/* Text for screen readers only */
+.oat-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /*
@@ -1107,7 +1141,9 @@ fieldset.oat-range-field fieldset.group {
 /* OatMasterDetail: the list beside the selected item's details, one at a time on phones */
 .oat-master-detail {
     display: grid;
-    grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+    /* In a narrow box on a wide screen, e.g. a card or a dialog, the list gives up width
+       down to 40%, so the details keep room */
+    grid-template-columns: minmax(min(14rem, 40%), 1fr) minmax(0, 2fr);
     align-items: start;
     gap: var(--space-6);
 }
@@ -1816,6 +1852,15 @@ a.oat-tree-label[aria-current] {
     display: none;
 }
 
+/*
+ * OatTagInput: Oat shows a tag's "×" when it has the keyboard focus, but its all: unset
+ * leaves the button without a focus ring
+ */
+ot-taginput .badge > button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
 /* Not Oat's .badge, which hides buttons inside it and caps its width */
 /* A chip: a value chosen in OatMultiSelectField (.oat-chip), or a choice of OatFilter's */
 .oat-chip,
@@ -2277,6 +2322,15 @@ a.oat-tree-label[aria-current] {
     content: "";
     flex: 1;
     border-block-start: 1px solid var(--border);
+}
+
+/*
+ * Small buttons are at least 24 pixels wide and high, WCAG 2.2's minimum for a target
+ * (2.5.8): a "‹" or "2" in a row of paging buttons was 22 pixels wide.
+ */
+:is(button, .button).small {
+    min-inline-size: 24px;
+    min-block-size: 24px;
 }
 
 /*

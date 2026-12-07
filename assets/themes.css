@@ -77,8 +77,9 @@
     --muted-foreground: #94a3b8;
     --faint: #0f172a;
     --accent: #1e293b;
-    --danger-foreground: #f8fafc;
-    --success-foreground: #f8fafc;
+    /* Dark text: Oat's dark-scheme danger and success are light (2.4:1 and 2.1:1 with white) */
+    --danger-foreground: #020617;
+    --success-foreground: #020617;
     --warning-foreground: #020617;
     --border: #1e293b;
     --input: #1e293b;

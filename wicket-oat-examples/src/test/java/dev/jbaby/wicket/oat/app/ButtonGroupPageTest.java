@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
@@ -29,11 +30,11 @@ class ButtonGroupPageTest {
         tester.startPage(ButtonGroupPage.class);
         tester.assertRenderedPage(ButtonGroupPage.class);
 
-        // Check group container - must be a <menu class="buttons" role="group">
+        // Check group container - must be a <menu class="buttons">, a list for its <li>s
         TagTester group = tester.getTagByWicketId("group");
         assertEquals("menu", group.getName());
         assertTrue(group.getAttribute("class").contains("buttons"));
-        assertEquals("group", group.getAttribute("role"));
+        assertNull(group.getAttribute("role"));
 
         // Check each button is wrapped in an <li>, which Oat's CSS requires for
         // the connected/grouped button styling to apply

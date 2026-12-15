@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://danielbartl.github.io/wicket-oat/sitemap.xml
+Sitemap: https://wicket-oat.dev/sitemap.xml

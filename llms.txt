@@ -28,6 +28,6 @@ These docs describe Wicket Oat 0.7.0 (`dev.jbaby:wicket-oat-core:0.7.0`), for Ap
 
 ## Optional
 
-- [All docs in one file](https://danielbartl.github.io/wicket-oat/llms-full.txt): The user guide, the skill and its three references, in this order.
+- [All docs in one file](https://wicket-oat.dev/llms-full.txt): The user guide, the skill and its three references, in this order.
 - [Javadoc](https://javadoc.io/doc/dev.jbaby/wicket-oat-core/0.7.0): The API of every class.
 - [Examples app source](https://github.com/danielbartl/wicket-oat/tree/v0.7.0/wicket-oat-examples): Whole pages built with Wicket Oat: a CRUD table, a customer page, reports, an inbox, a wizard and a phone app. It runs as the [live demo](https://wicket-oat-production.up.railway.app/).

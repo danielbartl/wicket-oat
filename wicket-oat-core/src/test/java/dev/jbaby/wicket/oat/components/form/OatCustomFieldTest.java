@@ -7,7 +7,9 @@ import org.apache.wicket.markup.html.form.TextField;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.FormTester;
+import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
+import org.apache.wicket.validation.validator.PatternValidator;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -65,6 +67,25 @@ class OatCustomFieldTest {
         // then
         assertThat(tester.getTagByWicketId("width").getAttribute("aria-invalid")).isEqualTo("true");
         assertThat(tester.getTagByWicketId("container").getAttribute("data-field")).isEqualTo("error");
+    }
+
+    @Test
+    void givenAnInnerInputRequiredLabelledAndWithAPattern_whenRendered_thenTheBrowserIsLeftNoCheckOfItsOwnAndNoLabelPlaceholder() {
+        // given
+        OatCustomField<String> size = new OatCustomField<>("size", "Size", new Model<>(), (id, model) -> {
+            SizeInput input = new SizeInput(id, model);
+            input.width.setRequired(true).setLabel(Model.of("Width")).add(new PatternValidator("[0-9]+"));
+            return input;
+        });
+
+        // when
+        startInAForm(size);
+
+        // then
+        TagTester width = tester.getTagByWicketId("width");
+        assertThat(width.getAttribute("required")).isNull();
+        assertThat(width.getAttribute("pattern")).isNull();
+        assertThat(width.getAttribute("placeholder")).isNull();
     }
 
     @Test

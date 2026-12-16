@@ -2,6 +2,9 @@ package dev.jbaby.wicket.oat.components.form;
 
 import dev.jbaby.wicket.oat.util.SerializableBiFunction;
 import org.apache.wicket.AttributeModifier;
+import org.apache.wicket.Component;
+import org.apache.wicket.behavior.Behavior;
+import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.form.FormComponent;
 import org.apache.wicket.markup.html.form.FormComponentPanel;
 import org.apache.wicket.model.IModel;
@@ -24,6 +27,9 @@ import java.util.Objects;
  * gets {@code aria-describedby} pointing at the hint or error, {@code aria-invalid} and,
  * when the field is required, {@code aria-required},
  * so your inputs are as accessible as Oat's own; give each its own {@code aria-label}.
+ * They lose the {@code required}, {@code pattern} and label {@code placeholder} that
+ * Wicket writes on text inputs, so the browser leaves the validation to Wicket and the
+ * errors show inline.
  *
  * @param <T> the model object type
  */
@@ -78,6 +84,13 @@ public class OatCustomField<T> extends BaseOatField<T, FormComponent<T>, OatCust
             inner.add(AttributeModifier.replace("aria-invalid", (IModel<String>) () ->
                     field.hasErrorMessage() || ((FormComponent<?>) inner).hasErrorMessage() ? "true" : "false"));
             inner.add(AttributeModifier.replace("aria-required", (IModel<String>) () -> field.isRequired() ? "true" : null));
+            // The field shows the errors inline, so the browser must not check them first
+            inner.add(new Behavior() {
+                @Override
+                public void onComponentTag(Component component, ComponentTag tag) {
+                    removeNativeValidation((FormComponent<?>) component, tag);
+                }
+            });
         });
     }
 }

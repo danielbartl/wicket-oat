@@ -23,12 +23,13 @@ so needs Java 21, as Wicket 11 does. Its components render as they did on Wicket
 - Apache Wicket 11.1.0 (was 10.11.0) and Java 21 (was 17). The build runs on Java 21
   and 25.
 - The fields (`OatTextField`, `OatTextArea`, `OatEmailField`, `OatNumberField` and the
-  others built on `BaseOatField`, and `OatTagInput`'s hidden input) and
-  `OatEditableColumn`'s input remove the `required`, `pattern` and label `placeholder`
-  that Wicket 11 adds.
+  others built on `BaseOatField`, and `OatTagInput`'s hidden input), the inputs of your
+  own inside an `OatCustomField`, and `OatEditableColumn`'s input remove the `required`,
+  `pattern` and label `placeholder` that Wicket 11 adds.
 - `OatCookieConsent` always marks its cookie `SameSite=Lax`. Leaving it out on Servlet 5
   containers is gone with them.
-- The examples app runs on Spring Boot 4.2.0 (was 4.0.3).
+- The examples app runs on Spring Boot 4.2.0 (was 4.0.3) and Spring Modulith 2.2.0 (was
+  2.0.3).
 
 ## 0.7.0 (2026-12-07)
 

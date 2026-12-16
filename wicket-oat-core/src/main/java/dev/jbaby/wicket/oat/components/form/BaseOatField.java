@@ -162,7 +162,7 @@ public abstract class BaseOatField<T, C extends FormComponent<T>, F extends Base
                 @Override
                 public void onComponentTag(Component component, ComponentTag tag) {
                     super.onComponentTag(component, tag);
-                    removeNativeValidation(tag);
+                    removeNativeValidation(input, tag);
                     // Only on a control: the tag of an input made of several, such as a
                     // FormComponentPanel's <div>, has no role these attributes belong to, and
                     // its own inputs carry them
@@ -189,10 +189,10 @@ public abstract class BaseOatField<T, C extends FormComponent<T>, F extends Base
      * own message, before Wicket's validation could show one inline, and the label is shown
      * already. A placeholder of the field's own, from setPlaceholder, is added after this.
      */
-    private void removeNativeValidation(ComponentTag tag) {
+    static void removeNativeValidation(FormComponent<?> component, ComponentTag tag) {
         tag.remove("required");
         tag.remove("pattern");
-        IModel<String> label = input.getLabel();
+        IModel<String> label = component.getLabel();
         String placeholder = tag.getAttribute("placeholder");
         if (placeholder != null && label != null && placeholder.equals(label.getObject())) {
             tag.remove("placeholder");

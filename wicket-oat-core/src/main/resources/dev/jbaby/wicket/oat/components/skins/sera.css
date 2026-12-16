@@ -1,0 +1,51 @@
+/*
+ * Skin: sera, editorial: square corners, spaced capitals on buttons, labels and badges,
+ * underlined fields and roomy cards. Suits the Paper theme.
+ *
+ * The values follow shadcn/ui's Sera style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="sera"] {
+    --radius-small: 0;
+    --radius-medium: 0;
+    --radius-large: 0;
+    --skin-control-height: 2.5rem;
+    --skin-control-text: var(--text-8);
+    --skin-field-text: var(--text-6);
+    --skin-control-radius: 0;
+    --skin-button-padding: 1.5rem;
+    --skin-button-weight: var(--font-semibold);
+    --skin-button-transform: uppercase;
+    --skin-button-tracking: .1em;
+    --skin-field-padding: 0;
+    --skin-field-border-width: 0 0 1px 0;
+    --skin-field-focus: 0 1px 0 var(--ring);
+    --skin-ring-width: 2px;
+    --skin-ring-strength: 30%;
+    --skin-label-text: var(--text-8);
+    --skin-label-weight: var(--font-semibold);
+    --skin-label-transform: uppercase;
+    --skin-label-tracking: .025em;
+    --skin-card-radius: 0;
+    --skin-card-padding: 2rem;
+    --skin-card-border: color-mix(in oklab, var(--foreground) 5%, transparent);
+    --skin-card-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+    --skin-badge-radius: 0;
+    --skin-badge-text: .625rem;
+    --skin-badge-transform: uppercase;
+    --skin-badge-tracking: .1em;
+    --skin-check-radius: 0;
+    --skin-switch-radius: 0;
+    --skin-alert-radius: 0;
+    --skin-tabs-radius: 0;
+    --skin-tab-radius: 0;
+    --skin-tab-text: var(--text-8);
+}
+
+/* Card titles in spaced capitals */
+@layer components {
+    :where([data-skin="sera"]) .card :is(h1, h2, h3, h4, h5, h6, header) {
+        text-transform: uppercase;
+        letter-spacing: .05em;
+    }
+}

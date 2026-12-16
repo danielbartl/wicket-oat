@@ -23,14 +23,14 @@ public class WicketOatApplication {
         SpringApplication.run(WicketOatApplication.class, args);
     }
 
-    /** The demo's calendar, for its seasonal themes: Vienna time, wherever it runs. */
+    /** The demo's calendar: Vienna time, wherever it runs. */
     @Bean
     Clock clock() {
         return Clock.system(ZoneId.of("Europe/Vienna"));
     }
 
     @Bean
-    WebApplication wicketApp(ApplicationContext ctx, Clock clock) {
+    WebApplication wicketApp(ApplicationContext ctx) {
         return new WebApplication() {
             @Override
             public Class<? extends Page> getHomePage() {
@@ -64,7 +64,7 @@ public class WicketOatApplication {
                 mountPage("/table", TablePage.class);
                 mountPage("/data-table", DataTablePage.class);
                 mountPage("/components", ComponentsPage.class);
-                mountPage("/theme", ThemePage.class);
+                mountPage("/appearance", AppearancePage.class);
                 mountPage("/breadcrumb", BreadcrumbPage.class);
                 mountPage("/pagination", PaginationPage.class);
                 mountPage("/dialog", DialogPage.class);
@@ -80,14 +80,12 @@ public class WicketOatApplication {
                 getComponentInstantiationListeners().add(
                         new SpringComponentInjector(this, ctx));
 
-                // Built-in themes plus a custom one, whose CSS is in examples.css. The demo
-                // looks like a business app by default - Business, compact - except on
-                // Halloween and at Christmas, unless a visitor picked a theme.
+                // The built-in skins and themes plus a custom theme, whose CSS is in
+                // examples.css. Oat's own look by default, in the system's mode, and
+                // compact, as business apps often are.
                 WicketOats.install(this)
                         .addTheme(new OatTheme("ocean", "Ocean", "🌊"))
-                        .setDefaultTheme(OatTheme.BUSINESS)
-                        .setDensity(OatDensity.COMPACT)
-                        .setThemeStore(new SeasonalThemeStore(clock));
+                        .setDensity(OatDensity.COMPACT);
 
                 // The avatar demo loads photos from Unsplash; image hosts for an app's own
                 // content are the app's to allow, on top of Wicket's strict default CSP.

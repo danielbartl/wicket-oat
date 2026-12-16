@@ -1,6 +1,6 @@
 ---
 name: wicket-oat
-description: Support for the Wicket Oat UI library — a themeable Java/Apache Wicket component library (buttons, forms, cards, dialogs, drawers, tabs, toasts, badges, filter chips, a user menu, dark/light themes, etc.). Use whenever writing or modifying Apache Wicket pages/components in this project: adding UI elements, building forms, styling an existing Wicket component, showing toasts or alerts, or switching/defining themes — even if the user doesn't mention "Oat" by name. Covers the components (constructors, and lambda factories like OatButton.onClick for callback-driven ones) and Oat.Behaviors (Oat styling for any Wicket component), plus the full built-in theme list and how to switch or define custom themes.
+description: Support for the Wicket Oat UI library — a themeable Java/Apache Wicket component library (buttons, forms, cards, dialogs, drawers, tabs, toasts, badges, filter chips, a user menu, skins, themes and light/dark mode, etc.). Use whenever writing or modifying Apache Wicket pages/components in this project: adding UI elements, building forms, styling an existing Wicket component, showing toasts or alerts, or switching skins/themes/modes or defining themes — even if the user doesn't mention "Oat" by name. Covers the components (constructors, and lambda factories like OatButton.onClick for callback-driven ones) and Oat.Behaviors (Oat styling for any Wicket component), plus the built-in skins and themes and how to switch them or define custom themes.
 ---
 
 # Wicket Oat Support
@@ -54,7 +54,7 @@ No other sizes exist (no `gap-3`, `mt-5`, `px-4`, ...). For anything else, write
 
 - [COMPONENTS.md](references/components.md): Full list of available components and form fields.
 - [BEHAVIORS.md](references/behaviors.md): Detailed guide on styling via composition.
-- [THEMING.md](references/theming.md): How to switch and define themes.
+- [THEMING.md](references/theming.md): Skins, themes and modes: how to switch them and define themes.
 
 ## Common Tasks
 

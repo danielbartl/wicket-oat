@@ -20,7 +20,9 @@ Use `Oat.Behaviors` for the "Power Path" to style existing Wicket components via
 - `tooltip(text)`: Adds a styled tooltip (the `title` attribute). On an element with text it is the accessible description, read after the text; only on one without any text (an icon-only button) is it the accessible name. Text in `aria-hidden` counts as text, so an icon-font or "×" button still needs its own `aria-label`.
 - `spinner(size?)`: Adds a spinner overlay/logic.
 - `skeleton(shape?)`: Adds a skeleton loading effect.
-- `theme()`: Allows programmatic theme application to a component.
+- `theme()` / `theme(OatTheme)`: the current user's theme, or pins a component to a theme (`data-theme`, with its stylesheet).
+- `mode()` / `mode(OatMode)`: the current user's mode, or pins a component to light or dark (`data-mode`).
+- `skin()`: the current user's skin (`data-skin`, with its stylesheets); for the `<html>` tag.
 - `density()` / `density(OatDensity)`: Applies the configured or a given density (`data-density`), e.g. a compact table, or `DEFAULT` spacing for one part of a compact app.
 - `clientSideClick(javascript)`: Efficiently runs JS on click while maintaining CSP.
 - `feedbackToasts(filter?)`: Add to a page (or base page) to show `info()`/`success()`/`warn()`/`error()` feedback messages - including session messages - as Oat toasts, on full renders and during Ajax requests without touching the `AjaxRequestTarget`. By default leaves out errors Oat form fields already show inline, and the messages of a container that an `OatFeedbackPanel` with a fence shows.

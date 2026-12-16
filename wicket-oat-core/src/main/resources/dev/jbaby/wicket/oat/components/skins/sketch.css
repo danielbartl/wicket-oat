@@ -1,0 +1,87 @@
+/*
+ * Skin: sketch, a hand-drawn look for mockups and prototypes, after Balsamiq's wireframes:
+ * 2px pencil lines with uneven corners, a handwritten font and a hard offset shadow under
+ * what is raised. The pencil is the theme's --foreground; the sizes are Vega's. The skin
+ * sets the page's font, so it keeps its handwriting with every theme.
+ *
+ * Follows Shadleaf's and Shadwick's Sketch skin (Apache-2.0, see NOTICE). The rules that
+ * read these values are in skin.css, which comes before this file.
+ */
+
+/*
+ * Balsamiq Sans, Copyright 2011 The Balsamiq Sans Project Authors
+ * (https://github.com/balsamiq/balsamiqsans), under the SIL Open Font License 1.1
+ * (fonts/balsamiq-sans/OFL.txt). Latin only: other scripts fall back to the next font in
+ * the stack. Served from the application, so the Content-Security-Policy needs no change.
+ */
+@font-face {
+    font-family: "Balsamiq Sans";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/balsamiq-sans/balsamiq-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Balsamiq Sans";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/balsamiq-sans/balsamiq-sans-latin-700-normal.woff2") format("woff2");
+}
+
+/*
+ * The shapes: elliptical corners of uneven sizes, which the browser scales down to fit the
+ * box, so one shape wobbles differently on a wide button, a tall card and a square.
+ */
+[data-skin="sketch"] {
+    --font-sans: "Balsamiq Sans", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive;
+    --sketch-shape: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    --sketch-shape-alt: 15px 255px 15px 225px / 225px 15px 255px 15px;
+    --sketch-shape-small: 10px 3px 9px 3px / 3px 9px 3px 10px;
+    --sketch-shape-pill: 999px 850px 999px 900px / 850px 999px 900px 999px;
+    --sketch-pencil: color-mix(in oklab, var(--foreground) 80%, transparent);
+    --sketch-shadow: 2px 3px 0 color-mix(in oklab, var(--foreground) 18%, transparent);
+
+    --skin-control-radius: var(--sketch-shape);
+    --skin-button-padding: .75rem;
+    --skin-button-weight: var(--font-normal);
+    --skin-button-border-width: 2px;
+    --skin-field-border: var(--sketch-pencil);
+    --skin-field-border-width: 2px;
+    --skin-label-weight: var(--font-normal);
+    --skin-card-radius: var(--sketch-shape);
+    --skin-card-border: var(--sketch-pencil);
+    --skin-card-border-width: 2px;
+    --skin-card-shadow: var(--sketch-shadow);
+    --skin-dialog-radius: var(--sketch-shape-alt);
+    --skin-badge-radius: var(--sketch-shape-pill);
+    --skin-check-radius: var(--sketch-shape-small);
+    --skin-check-border: var(--sketch-pencil);
+    --skin-check-border-width: 2px;
+    --skin-switch-radius: var(--sketch-shape-pill);
+    --skin-alert-radius: var(--sketch-shape-alt);
+    --skin-alert-border-width: 2px;
+    --skin-tabs-radius: var(--sketch-shape);
+    --skin-tab-radius: var(--sketch-shape-small);
+}
+
+@layer components {
+    /* An outlined button is drawn in pencil and raised */
+    :where([data-skin="sketch"]) :is(button, [type=submit], [type=reset], [type=button], a.button).outline {
+        border-color: var(--sketch-pencil);
+        box-shadow: var(--sketch-shadow);
+    }
+
+    /* Dialogs and dropdowns are raised further */
+    :where([data-skin="sketch"]) :is(dialog, [popover]) {
+        border: 2px solid var(--sketch-pencil);
+        box-shadow: 4px 5px 0 color-mix(in oklab, var(--foreground) 18%, transparent);
+    }
+
+    /* A rule is a pencil line */
+    :where([data-skin="sketch"]) hr {
+        border-top: 2px solid color-mix(in oklab, var(--foreground) 40%, transparent);
+        border-radius: var(--radius-full);
+    }
+}

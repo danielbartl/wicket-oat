@@ -216,20 +216,20 @@ dialog.oat-drawer > .oat-dialog-form > footer {
     border-block-start: 1px solid var(--border);
 }
 
-.oat-theme-switcher {
+.oat-switcher {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-2);
 }
 
-.oat-theme-switcher a {
+.oat-switcher a {
     text-decoration: none;
     padding: var(--space-1);
     border-radius: var(--radius-small);
 }
 
-.oat-theme-switcher a[aria-current="true"] {
+.oat-switcher a[aria-current="true"] {
     outline: 1px solid var(--border);
 }
 
@@ -243,6 +243,21 @@ dialog.oat-drawer > .oat-dialog-form > footer {
 /* Oat draws a dropdown arrow on every <select>; a multi-select (OatListMultipleChoice) has none */
 select[multiple] {
     background-image: none;
+}
+
+/*
+ * Corners: a theme sets --oat-radius, the radius of large parts such as cards (Oat's .5rem
+ * by default), and the medium (buttons, fields) and small ones (badges, checkboxes) follow
+ * from it as in Oat. Declared again on every element with a theme or a skin, so that a
+ * part pinned to one gets its corners; a skin's stylesheet, which comes later, can set
+ * the three radii itself.
+ */
+:root,
+[data-theme],
+[data-skin] {
+    --radius-large: var(--oat-radius, .5rem);
+    --radius-medium: calc(var(--oat-radius, .5rem) / 2);
+    --radius-small: calc(var(--oat-radius, .5rem) / 4);
 }
 
 /*
@@ -518,8 +533,8 @@ tbody tr:has(> td.oat-select input:checked) {
 
 /*
  * A tinted badge on a selected row: its tint lies over the row's --accent, which in a
- * dark theme lowers its contrast under 4.5:1 (4.0 to 4.4 in Dark, Midnight and Business
- * Dark). Its text is pulled further towards the foreground there.
+ * dark mode lowers its contrast under 4.5:1 (4.0 to 4.4 with Oat's own dark colours). Its
+ * text is pulled further towards the foreground there.
  */
 tbody tr:has(> td.oat-select input:checked) .badge:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
     color: color-mix(in oklab, var(--_variant-color), var(--foreground) 40%);
@@ -1394,7 +1409,7 @@ fieldset.oat-range-field fieldset.group {
 /*
  * Charts (OatBarChart, OatColumnChart, OatLineChart, OatDonutChart, OatSparkline).
  * A fixed categorical palette, validated for colorblind separation, stepped for light
- * and dark, used in order; light-dark() follows the theme's color-scheme. Override the
+ * and dark, used in order; light-dark() follows the mode (color-scheme). Override the
  * --oat-chart-N variables to use your brand's colors. Marks wear these colors; text
  * stays in the theme's text colors.
  */
@@ -2312,7 +2327,7 @@ ot-taginput .badge > button:focus-visible {
 /*
  * Tinted badges and alerts (success, warning, danger): Oat draws their text in the
  * variant's color over a tint of it, which falls under WCAG AA's 4.5:1 for small text
- * (4.0 to 4.4 in the light and dark themes). The text is pulled a quarter of the way
+ * (4.0 to 4.4 in light and dark mode). The text is pulled a quarter of the way
  * towards the theme's foreground, darker in a light theme and lighter in a dark one, so
  * the contrast rises and the hue stays.
  */
@@ -2323,9 +2338,9 @@ ot-taginput .badge > button:focus-visible {
 }
 
 /*
- * A tinted badge's and alert's background in a dark theme: Oat's 30% and 20% of the variant's
- * color, unless the theme sets --oat-status-tint. Themes with dark cards that aren't near-black
- * set less, as the tinted text can't meet 4.5:1 on Oat's stronger tints there.
+ * A tinted badge's and alert's background in dark mode: Oat's 30% and 20% of the variant's
+ * color, unless the theme sets --oat-status-tint. A theme with dark cards that aren't
+ * near-black sets less, as the tinted text can't meet 4.5:1 on Oat's stronger tints there.
  */
 .badge:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
     background-color: light-dark(color-mix(in srgb, var(--_variant-color) 10%, transparent),
@@ -2342,8 +2357,8 @@ ot-taginput .badge > button:focus-visible {
  * sidebar, skip link, bottom tab bar) and what floats over the page (toasts, the cookie
  * banner, a context menu) stay off the paper, and so does anything with the
  * oat-screen-only class, for an app's own screen-only parts. Scrolling areas print in
- * full: the layout's main area, and split panes one below the other. The dark themes
- * print in the light palette (themes.css).
+ * full: the layout's main area, and split panes one below the other. Pages print in
+ * light mode (themes.css).
  */
 @media print {
     [data-sidebar-layout] > :is(header, nav)[data-topnav],

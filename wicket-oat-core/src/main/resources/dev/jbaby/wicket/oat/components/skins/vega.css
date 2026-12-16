@@ -1,0 +1,10 @@
+/*
+ * Skin: vega, shadcn/ui's classic look: medium corners, 36px controls, a soft focus ring and cards
+ * with a faint frame and shadow. Mostly skin.css's own values.
+ *
+ * The values follow shadcn/ui's Vega style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="vega"] {
+    --skin-field-shadow: 0 1px 2px rgb(0 0 0 / .05);
+}

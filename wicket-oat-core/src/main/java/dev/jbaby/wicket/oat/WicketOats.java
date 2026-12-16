@@ -31,7 +31,7 @@ public class WicketOats {
      * components that need it render it themselves; it isn't added to every page.
      */
     public static final JavaScriptResourceReference WICKET_OAT_JS = new JavaScriptResourceReference(OatAppLayout.class, "wicket-oat.js");
-    /** The built-in themes beyond Oat's light/dark default. */
+    /** The modes (light, dark, system) and the Default theme; each other theme has its own stylesheet. */
     public static final CssResourceReference THEMES_CSS = new CssResourceReference(OatAppLayout.class, "themes.css");
     /** Wicket Oat's own component rules. */
     public static final CssResourceReference WICKET_OAT_CSS = new CssResourceReference(OatAppLayout.class, "wicket-oat.css");

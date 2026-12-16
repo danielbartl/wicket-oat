@@ -1,0 +1,156 @@
+/*
+ * What every skin but OAT shares: the rules that give Oat's controls, cards and alerts a
+ * skin's shapes, read from the --skin-* variables a skin sets on [data-skin="<name>"].
+ * Each variable falls back to Vega's value, shadcn/ui's classic look. OatSkin adds this
+ * file before the skin's own; with the OAT skin neither is on the page, so Oat looks as
+ * it always has.
+ *
+ * The rules are in Oat's components layer, after Oat's own, so they win over Oat's base
+ * rules for the same elements, while Oat's more specific ones (button sizes, tabs, a
+ * badge's button) and Wicket Oat's own, which are not in a layer, still win over them.
+ *
+ * The shapes follow shadcn/ui's styles, through Shadleaf's and Shadwick's skins
+ * (Apache-2.0, see NOTICE).
+ */
+@layer theme, base, components, animations, utilities;
+
+@layer components {
+
+    /*
+     * Buttons, the file button included: shape and type. Not a badge's own button, the
+     * sidebar toggle, tabs, menu items or switches, which have shapes of their own.
+     */
+    :where([data-skin]:not([data-skin="oat"])) :is(button, [type=submit], [type=reset], [type=button], a.button):where(:not(.badge > button, [data-sidebar-toggle], [role=tab], [role=menuitem], [role=option], [role=switch])),
+    :where([data-skin]:not([data-skin="oat"])) ::file-selector-button {
+        border-radius: var(--skin-button-radius, var(--skin-control-radius, calc(var(--radius-large) - 2px)));
+        font-weight: var(--skin-button-weight, var(--font-medium));
+        text-transform: var(--skin-button-transform, none);
+        letter-spacing: var(--skin-button-tracking, normal);
+        border-width: var(--skin-button-border-width, 1px);
+        box-shadow: var(--skin-button-shadow, none);
+    }
+
+    /* A button's size, unless Oat's small or large one */
+    :where([data-skin]:not([data-skin="oat"])) :is(button, [type=submit], [type=reset], [type=button], a.button):where(:not(.badge > button, [data-sidebar-toggle], [role=tab], [role=menuitem], [role=option], [role=switch], .small, .large)) {
+        min-height: var(--skin-control-height, 2.25rem);
+        padding-block: 0;
+        padding-inline: var(--skin-button-padding, .625rem);
+        font-size: var(--skin-control-text, var(--text-7));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) :is(button, [type=submit], [type=reset], [type=button], a.button):focus-visible {
+        outline: var(--skin-ring-width, 3px) solid color-mix(in oklab, var(--ring) var(--skin-ring-strength, 50%), transparent);
+        outline-offset: 0;
+    }
+
+    /* Text fields and selects; a textarea keeps its own height, a select the room for its arrow */
+    :where([data-skin]:not([data-skin="oat"])) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button]), textarea, select) {
+        padding-inline-start: var(--skin-field-padding, .625rem);
+        font-size: var(--skin-field-text, var(--skin-control-text, var(--text-7)));
+        background-color: var(--skin-field-background, transparent);
+        border-color: var(--skin-field-border, var(--input));
+        border-width: var(--skin-field-border-width, 1px);
+        border-radius: var(--skin-field-radius, var(--skin-control-radius, calc(var(--radius-large) - 2px)));
+        box-shadow: var(--skin-field-shadow, none);
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button]), textarea) {
+        padding-inline-end: var(--skin-field-padding, .625rem);
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button]), select) {
+        min-height: var(--skin-control-height, 2.25rem);
+        padding-block: 0;
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button]), textarea, select):focus {
+        border-color: var(--ring);
+        box-shadow: var(--skin-field-focus, 0 0 0 var(--skin-ring-width, 3px) color-mix(in oklab, var(--ring) var(--skin-ring-strength, 50%), transparent));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=submit], [type=reset], [type=button]), textarea, select):is([aria-invalid=true], :user-invalid) {
+        border-color: var(--danger);
+    }
+
+    /* Labels: a field's label, not one around a checkbox, which keeps its normal weight */
+    :where([data-skin]:not([data-skin="oat"])) label {
+        font-size: var(--skin-label-text, var(--text-7));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) label:not(:has(input:where([type=checkbox], [type=radio]))) {
+        font-weight: var(--skin-label-weight, var(--font-medium));
+        text-transform: var(--skin-label-transform, none);
+        letter-spacing: var(--skin-label-tracking, normal);
+    }
+
+    /*
+     * A checkbox's or radio button's label stays at least 24px tall, so a stack of them in
+     * a skin with small type keeps WCAG's minimum target spacing
+     */
+    :where([data-skin]:not([data-skin="oat"])) label:has(> input:where([type=checkbox], [type=radio])) {
+        min-block-size: 1.5rem;
+    }
+
+    /* Checkboxes, radio buttons keep their circle, and switches keep their pill unless the skin squares them */
+    :where([data-skin]:not([data-skin="oat"])) input[type=checkbox]:not([role=switch]) {
+        border-radius: var(--skin-check-radius, 4px);
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) :is(input[type=checkbox]:not([role=switch]), input[type=radio]) {
+        border-width: var(--skin-check-border-width, 1px);
+        border-color: var(--skin-check-border, var(--input));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) input[type=checkbox][role=switch] {
+        border-radius: var(--skin-switch-radius, var(--radius-full));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) input[type=checkbox][role=switch]::before {
+        border-radius: var(--skin-switch-radius, var(--radius-full));
+    }
+
+    /* Cards and dialogs: shape, frame, shadow, padding and type size */
+    :where([data-skin]:not([data-skin="oat"])) .card {
+        padding: var(--skin-card-padding, 1.5rem);
+        font-size: var(--skin-card-text, var(--text-7));
+        border-width: var(--skin-card-border-width, 1px);
+        border-color: var(--skin-card-border, color-mix(in oklab, var(--foreground) 10%, transparent));
+        border-radius: var(--skin-card-radius, calc(var(--radius-large) + 4px));
+        box-shadow: var(--skin-card-shadow, 0 1px 2px rgb(0 0 0 / .05));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) dialog {
+        border-width: var(--skin-card-border-width, 1px);
+        border-color: var(--skin-card-border, color-mix(in oklab, var(--foreground) 10%, transparent));
+        border-radius: var(--skin-dialog-radius, var(--skin-card-radius, calc(var(--radius-large) + 4px)));
+    }
+
+    /* Alerts keep Oat's bar at the start; the skin gives them its corners */
+    :where([data-skin]:not([data-skin="oat"])) [role=alert] {
+        border-radius: var(--skin-alert-radius, var(--radius-large));
+        border-top-width: var(--skin-alert-border-width, 1px);
+        border-right-width: var(--skin-alert-border-width, 1px);
+        border-bottom-width: var(--skin-alert-border-width, 1px);
+        font-size: var(--skin-alert-text, var(--text-7));
+    }
+
+    /* Badges */
+    :where([data-skin]:not([data-skin="oat"])) .badge {
+        border-radius: var(--skin-badge-radius, var(--radius-full));
+        font-size: var(--skin-badge-text, var(--text-8));
+        text-transform: var(--skin-badge-transform, none);
+        letter-spacing: var(--skin-badge-tracking, normal);
+    }
+
+    /* Tabs */
+    :where([data-skin]:not([data-skin="oat"])) [role=tablist] {
+        border-radius: var(--skin-tabs-radius, var(--radius-large));
+    }
+
+    :where([data-skin]:not([data-skin="oat"])) [role=tab] {
+        border-radius: var(--skin-tab-radius, calc(var(--radius-large) - 2px));
+        font-size: var(--skin-tab-text, var(--text-7));
+        text-transform: var(--skin-button-transform, none);
+        letter-spacing: var(--skin-button-tracking, normal);
+    }
+}

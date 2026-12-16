@@ -12,7 +12,7 @@ This builds both `wicket-oat-core` (the library) and `wicket-oat-examples`
 ## The showcase and the browser checks
 
 The examples app's `/showcase` page shows every component as the website's component
-showcase does, rendered by the library: `/showcase?theme=nord` in one theme,
+showcase does, rendered by the library: `/showcase?skin=lyra&theme=console&mode=dark` in one skin, theme and mode,
 `?density=compact` compact, `?scenario=button,badge` only those. Its scenarios are in
 `Scenarios` (in `wicket-oat-examples`): markup with `wicket:id`s and the components that
 fill it.
@@ -25,10 +25,10 @@ Two kinds of test use it:
   also puts each preview into the website's card with the same `data-preview` attribute;
   without it, that spec is skipped.
 - `ShowcaseBrowserTest` opens the page in Chromium with Playwright. It fails on any
-  WCAG 2.2 AA violation axe-core finds, in every built-in theme, on any console error
-  (such as a style or script the Content Security Policy blocked), and on a control
-  that shows no focus when tabbed to, in the light and dark themes and with forced
-  colors. It runs in CI, or with
+  WCAG 2.2 AA violation axe-core finds, with every built-in skin and every built-in theme
+  in light and dark mode, on any console error (such as a style or script the Content
+  Security Policy blocked), and on a control that shows no focus when tabbed to, in light
+  and dark mode, with forced colors and in every skin. It runs in CI, or with
 
   ```bash
   ./mvnw install -DskipTests -pl wicket-oat-core -am

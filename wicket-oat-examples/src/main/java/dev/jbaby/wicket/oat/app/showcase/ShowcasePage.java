@@ -1,9 +1,13 @@
 package dev.jbaby.wicket.oat.app.showcase;
 
 import dev.jbaby.wicket.oat.OatDensity;
+import dev.jbaby.wicket.oat.OatMode;
 import dev.jbaby.wicket.oat.OatSettings;
+import dev.jbaby.wicket.oat.OatSkin;
 import dev.jbaby.wicket.oat.OatTheme;
 import dev.jbaby.wicket.oat.behaviors.OatDensityBehavior;
+import dev.jbaby.wicket.oat.behaviors.OatModeBehavior;
+import dev.jbaby.wicket.oat.behaviors.OatSkinBehavior;
 import dev.jbaby.wicket.oat.behaviors.OatThemeBehavior;
 import dev.jbaby.wicket.oat.components.OatHtml;
 import org.apache.wicket.AttributeModifier;
@@ -23,8 +27,9 @@ import java.util.Set;
 /**
  * Every scenario on one bare page, with nothing but the library's CSS and the cards': what
  * the website's previews are made from, and what the browser checks run over.
- * {@code ?theme=nord} shows it in one theme without storing the choice,
- * {@code ?density=compact} compact, and {@code ?scenario=button,badge} only those scenarios.
+ * {@code ?skin=lyra}, {@code ?theme=paper} and {@code ?mode=dark} show it in one skin, theme
+ * or mode without storing the choice, {@code ?density=compact} compact, and
+ * {@code ?scenario=button,badge} only those scenarios.
  */
 public class ShowcasePage extends WebPage {
 
@@ -33,10 +38,13 @@ public class ShowcasePage extends WebPage {
     public ShowcasePage(PageParameters parameters) {
         super(parameters);
 
+        OatSkin skin = OatSettings.get().findSkin(parameters.get("skin").toOptionalString());
         OatTheme theme = OatSettings.get().findTheme(parameters.get("theme").toOptionalString());
+        OatMode mode = OatMode.fromValue(parameters.get("mode").toOptionalString());
         OatDensity density = Arrays.stream(OatDensity.values())
                 .filter(d -> d.name().equalsIgnoreCase(parameters.get("density").toString(""))).findFirst().orElse(null);
-        add(new OatHtml("html").add(new OatThemeBehavior(theme), new OatDensityBehavior(density)));
+        add(new OatHtml("html").add(new OatSkinBehavior(skin), new OatThemeBehavior(theme), new OatModeBehavior(mode),
+                new OatDensityBehavior(density)));
 
         Set<String> only = Set.of(parameters.get("scenario").toString("").split(","));
         List<Scenarios.Group> groups = Scenarios.ALL.stream()

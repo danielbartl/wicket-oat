@@ -1,0 +1,52 @@
+/*
+  Console: a monospace font from the visitor's system and a green accent, then a few rules of
+  its own: capital labels on buttons and badges, square badges, a heavier frame around cards
+  and a bar at the start of each alert.
+
+  Ported from Shadwick's example theme (shadcn/ui's tokens) to Oat's: each colour is
+  light-dark(<light>, <dark>), so it follows the mode (OatMode). The chart colours stay
+  Oat's colourblind-safe ones, and the status colours Oat's, unless set here.
+*/
+[data-theme="console"] {
+    --font-sans: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+    --oat-radius: 0.375rem;
+    --background: light-dark(oklch(0.985 0.004 150), oklch(0.16 0.012 160));
+    --foreground: light-dark(oklch(0.2 0.02 160), oklch(0.93 0.03 150));
+    --card: light-dark(oklch(1 0 0), oklch(0.2 0.014 160));
+    --card-foreground: light-dark(oklch(0.2 0.02 160), oklch(0.93 0.03 150));
+    --primary: light-dark(oklch(0.44 0.12 152), oklch(0.82 0.17 152));
+    --primary-foreground: light-dark(oklch(0.985 0.01 150), oklch(0.18 0.03 160));
+    --secondary: light-dark(oklch(0.95 0.012 150), oklch(0.27 0.02 160));
+    --secondary-foreground: light-dark(oklch(0.26 0.04 155), oklch(0.93 0.03 150));
+    --muted: light-dark(oklch(0.955 0.01 150), oklch(0.26 0.016 160));
+    --muted-foreground: light-dark(oklch(0.47 0.03 160), oklch(0.74 0.04 150));
+    --accent: light-dark(oklch(0.93 0.035 150), oklch(0.3 0.04 152));
+    --border: light-dark(oklch(0.88 0.014 150), oklch(0.85 0.1 150 / 16%));
+    --input: light-dark(oklch(0.85 0.016 150), oklch(0.85 0.1 150 / 20%));
+    --ring: light-dark(oklch(0.6 0.14 152), oklch(0.7 0.15 152));
+    /* A lighter tint under tinted badges and alerts in dark mode, so their text keeps 4.5:1 on these cards */
+    --oat-status-tint: 15%;
+    --faint: color-mix(in oklch, var(--muted) 50%, var(--background));
+    --faint-foreground: color-mix(in oklch, var(--muted-foreground) 70%, var(--background));
+}
+
+/* Capital labels, as on a terminal's status line */
+[data-theme="console"] :is(button, [type=submit], [type=reset], [type=button], a.button, .badge) {
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* Square badges */
+[data-theme="console"] .badge {
+    border-radius: 0;
+}
+
+/* A heavier frame around cards, in place of the skin's border and shadow */
+[data-theme="console"] .card {
+    box-shadow: 0 0 0 2px var(--border);
+}
+
+/* A bar at the start of every alert, in the colour of its text */
+[data-theme="console"] [role=alert] {
+    border-inline-start: 4px solid currentColor;
+}

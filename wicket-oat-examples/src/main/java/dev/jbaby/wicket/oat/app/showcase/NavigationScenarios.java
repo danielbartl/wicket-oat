@@ -10,7 +10,7 @@ import dev.jbaby.wicket.oat.app.MobileAddAbsencePage;
 import dev.jbaby.wicket.oat.app.MobileCapacityPage;
 import dev.jbaby.wicket.oat.app.MobileTeamPage;
 import dev.jbaby.wicket.oat.app.MobileTodayPage;
-import dev.jbaby.wicket.oat.app.ThemePage;
+import dev.jbaby.wicket.oat.app.AppearancePage;
 import dev.jbaby.wicket.oat.behaviors.ButtonBehavior;
 import dev.jbaby.wicket.oat.components.BottomNavItem;
 import dev.jbaby.wicket.oat.components.MenuItem;
@@ -95,7 +95,7 @@ final class NavigationScenarios {
                     OatUserMenu user = new OatUserMenu("user", Model.of("Grace Hopper"))
                             .setDetail(Model.of("grace@example.com"));
                     user.addLink("Inbox", InboxPage.class).setIcon("mail");
-                    user.addLink("Settings", ThemePage.class).setIcon("settings");
+                    user.addLink("Settings", AppearancePage.class).setIcon("settings");
                     c.add(user);
                 }),
 

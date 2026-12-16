@@ -75,6 +75,7 @@
 				<directory>${project.basedir}/..</directory>
 				<includes>
 					<include>LICENSE</include>
+					<include>NOTICE</include>
 				</includes>
 				<targetPath>META-INF</targetPath>
 			</resource>

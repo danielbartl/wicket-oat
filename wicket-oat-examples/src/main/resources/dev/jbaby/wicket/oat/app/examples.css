@@ -32,21 +32,21 @@
 /* A custom theme, registered in WicketOatApplication with
    WicketOats.install(this).addTheme(new OatTheme("ocean", "Ocean", "🌊")) */
 [data-theme="ocean"] {
-    color-scheme: dark;
-    --background: #0b1d2e;
-    --foreground: #d6e9f8;
-    --card: #10283f;
-    --card-foreground: #d6e9f8;
-    --primary: #2fb3c9;
-    --primary-foreground: #0b1d2e;
-    --secondary: #173552;
-    --secondary-foreground: #d6e9f8;
-    --muted: #1c3d5c;
-    --muted-foreground: #8fb3cf;
-    --faint: #10283f;
-    --border: #1c3d5c;
-    --input: #1c3d5c;
-    --ring: #2fb3c9;
+    --background: light-dark(#f2f8fc, #0b1d2e);
+    --foreground: light-dark(#0b2a42, #d6e9f8);
+    --card: light-dark(#fff, #10283f);
+    --card-foreground: light-dark(#0b2a42, #d6e9f8);
+    --primary: light-dark(#0e7490, #2fb3c9);
+    --primary-foreground: light-dark(#fff, #0b1d2e);
+    --secondary: light-dark(#dcecf7, #173552);
+    --secondary-foreground: light-dark(#0b2a42, #d6e9f8);
+    --muted: light-dark(#e3eff8, #1c3d5c);
+    --muted-foreground: light-dark(#3d6584, #8fb3cf);
+    --faint: light-dark(#eef5fb, #10283f);
+    --accent: light-dark(#dcecf7, #173552);
+    --border: light-dark(#c4dbeb, #1c3d5c);
+    --input: light-dark(#b3cfe3, #1c3d5c);
+    --ring: light-dark(#0e7490, #2fb3c9);
 }
 
 /* Sign-in demo: a narrow card in the middle */

@@ -14,16 +14,16 @@ class OatThemeBehaviorTest {
     private final WicketTester tester = new WicketTester();
 
     @Test
-    void givenNordAsTheCurrentTheme_whenATagWithTheBehaviorRenders_thenItHasTheNordTheme() {
+    void givenPaperAsTheCurrentTheme_whenATagWithTheBehaviorRenders_thenItHasThePaperTheme() {
         // given
         WebMarkupContainer container = new WebMarkupContainer("id");
         container.add(new OatThemeBehavior());
-        OatTheme.setCurrent(OatTheme.NORD);
+        OatTheme.setCurrent(OatTheme.PAPER);
 
         // when
         tester.startComponentInPage(container, Markup.of("<div wicket:id=\"id\"></div>"));
 
         // then
-        assertThat(tester.getTagByWicketId("id").getAttribute("data-theme")).isEqualTo("nord");
+        assertThat(tester.getTagByWicketId("id").getAttribute("data-theme")).isEqualTo("paper");
     }
 }

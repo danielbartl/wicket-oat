@@ -14,7 +14,9 @@ import java.util.Objects;
  *
  * <pre>
  * WicketOats.install(this)
- *         .setDefaultTheme(OatTheme.LIGHT)
+ *         .setDefaultTheme(OatTheme.HARBOR)
+ *         .setDefaultMode(OatMode.LIGHT)
+ *         .setDefaultSkin(OatSkin.VEGA)
  *         .addTheme(new OatTheme("brand", "Brand"));
  * </pre>
  */
@@ -22,9 +24,14 @@ public class OatSettings implements Serializable {
 
     private static final MetaDataKey<OatSettings> KEY = new MetaDataKey<>() {};
 
-    private OatTheme defaultTheme = OatTheme.DARK;
+    private OatTheme defaultTheme = OatTheme.DEFAULT;
     private final List<OatTheme> themes = new ArrayList<>(OatTheme.builtIns());
-    private OatThemeStore themeStore = new CookieThemeStore();
+    private OatPreferenceStore themeStore = new CookiePreferenceStore("oat-theme");
+    private OatMode defaultMode = OatMode.SYSTEM;
+    private OatPreferenceStore modeStore = new CookiePreferenceStore("oat-mode");
+    private OatSkin defaultSkin = OatSkin.OAT;
+    private final List<OatSkin> skins = new ArrayList<>(OatSkin.builtIns());
+    private OatPreferenceStore skinStore = new CookiePreferenceStore("oat-skin");
     private OatDensity density = OatDensity.DEFAULT;
     private boolean addResources = true;
     private boolean accessibilityChecks;
@@ -48,12 +55,9 @@ public class OatSettings implements Serializable {
         return defaultTheme;
     }
 
-    /**
-     * The theme for users who haven't chosen one; {@code DARK} by default. {@code null}
-     * sets no {@code data-theme}, so Oat follows the browser's light/dark preference.
-     */
+    /** The theme for users who haven't chosen one; {@link OatTheme#DEFAULT} by default. */
     public OatSettings setDefaultTheme(OatTheme defaultTheme) {
-        this.defaultTheme = defaultTheme;
+        this.defaultTheme = Objects.requireNonNull(defaultTheme);
         return this;
     }
 
@@ -62,14 +66,14 @@ public class OatSettings implements Serializable {
         return Collections.unmodifiableList(themes);
     }
 
-    /** Makes a theme defined in your own CSS selectable. */
+    /** Makes a theme of your own selectable; one with the same value is replaced. */
     public OatSettings addTheme(OatTheme theme) {
         themes.removeIf(t -> t.value().equals(theme.value()));
         themes.add(Objects.requireNonNull(theme));
         return this;
     }
 
-    /** Replaces the selectable themes, e.g. to offer only light and dark. */
+    /** Replaces the selectable themes, e.g. to offer only your own. */
     public OatSettings setThemes(List<OatTheme> themes) {
         this.themes.clear();
         this.themes.addAll(themes);
@@ -79,6 +83,52 @@ public class OatSettings implements Serializable {
     /** The selectable theme with the given {@code data-theme} value, or {@code null}. */
     public OatTheme findTheme(String value) {
         return value == null ? null : themes.stream().filter(t -> t.value().equals(value)).findFirst().orElse(null);
+    }
+
+    public OatSkin getDefaultSkin() {
+        return defaultSkin;
+    }
+
+    /** The skin for users who haven't chosen one; {@link OatSkin#OAT}, Oat's own look, by default. */
+    public OatSettings setDefaultSkin(OatSkin defaultSkin) {
+        this.defaultSkin = Objects.requireNonNull(defaultSkin);
+        return this;
+    }
+
+    public List<OatSkin> getSkins() {
+        return Collections.unmodifiableList(skins);
+    }
+
+    /** Makes a skin of your own selectable; one with the same value is replaced. */
+    public OatSettings addSkin(OatSkin skin) {
+        skins.removeIf(s -> s.value().equals(skin.value()));
+        skins.add(Objects.requireNonNull(skin));
+        return this;
+    }
+
+    /** Replaces the selectable skins, e.g. to offer only a few. */
+    public OatSettings setSkins(List<OatSkin> skins) {
+        this.skins.clear();
+        this.skins.addAll(skins);
+        return this;
+    }
+
+    /** The selectable skin with the given {@code data-skin} value, or {@code null}. */
+    public OatSkin findSkin(String value) {
+        return value == null ? null : skins.stream().filter(s -> s.value().equals(value)).findFirst().orElse(null);
+    }
+
+    public OatMode getDefaultMode() {
+        return defaultMode;
+    }
+
+    /**
+     * The mode for users who haven't chosen one: {@link OatMode#SYSTEM} by default, which
+     * follows the operating system's light or dark appearance.
+     */
+    public OatSettings setDefaultMode(OatMode defaultMode) {
+        this.defaultMode = Objects.requireNonNull(defaultMode);
+        return this;
     }
 
     public OatDensity getDensity() {
@@ -122,17 +172,37 @@ public class OatSettings implements Serializable {
         return this;
     }
 
-    public OatThemeStore getThemeStore() {
+    public OatPreferenceStore getThemeStore() {
         return themeStore;
     }
 
     /**
-     * Where each user's theme is kept: a cookie, cached in the session, by default
-     * ({@link CookieThemeStore}); {@link SessionThemeStore} for the session only, or
-     * your own, e.g. backed by a user profile.
+     * Where each user's theme is kept: an {@code oat-theme} cookie, cached in the session,
+     * by default ({@link CookiePreferenceStore}); {@link SessionPreferenceStore} for the
+     * session only, or your own, e.g. backed by a user profile.
      */
-    public OatSettings setThemeStore(OatThemeStore themeStore) {
+    public OatSettings setThemeStore(OatPreferenceStore themeStore) {
         this.themeStore = Objects.requireNonNull(themeStore);
+        return this;
+    }
+
+    public OatPreferenceStore getModeStore() {
+        return modeStore;
+    }
+
+    /** Where each user's mode is kept: an {@code oat-mode} cookie by default, as for the theme. */
+    public OatSettings setModeStore(OatPreferenceStore modeStore) {
+        this.modeStore = Objects.requireNonNull(modeStore);
+        return this;
+    }
+
+    public OatPreferenceStore getSkinStore() {
+        return skinStore;
+    }
+
+    /** Where each user's skin is kept: an {@code oat-skin} cookie by default, as for the theme. */
+    public OatSettings setSkinStore(OatPreferenceStore skinStore) {
+        this.skinStore = Objects.requireNonNull(skinStore);
         return this;
     }
 }

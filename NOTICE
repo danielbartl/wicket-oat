@@ -1,0 +1,60 @@
+Wicket Oat
+Copyright (c) 2026 Daniel Bartl
+
+This product is licensed under the MIT License (see LICENSE).
+
+It includes CSS, fonts and design values from third-party projects:
+
+- Oat UI (https://github.com/knadh/oat), by Kailash Nadh.
+  Licensed under the MIT License (META-INF/LICENSE-oat.txt in the jar).
+  Vendored unmodified as oat.min.css and oat.min.js.
+
+- shadcn/ui (https://ui.shadcn.com), Copyright (c) 2023 shadcn.
+  Licensed under the MIT License.
+  The skins (Vega, Lyra, Nova, Maia, Mira, Luma, Rhea and Sera) follow shadcn/ui's
+  styles of the same names.
+
+- Basecoat (https://basecoatui.com), Copyright (c) 2025 Ronan Berder.
+  Licensed under the MIT License.
+  Shadleaf's skins, which the skins' values follow, follow Basecoat's.
+
+- Shadleaf (https://github.com/wimdeblauwe/shadleaf), shadcn/ui for Thymeleaf.
+  Licensed under the Apache License, Version 2.0.
+  The skins' values, the Sketch skin's shapes and its font set-up come from
+  Shadleaf's skins, through Shadwick's. Wicket Oat's skins are written anew for
+  Oat UI's markup; they are not affiliated with or endorsed by Shadleaf.
+
+- Shadwick, Copyright 2026 Daniel Bartl.
+  Licensed under the Apache License, Version 2.0.
+  The Harbor, Paper and Console themes' colours and fonts come from Shadwick's
+  example themes.
+
+- Balsamiq Sans (https://github.com/balsamiq/balsamiqsans).
+  Copyright 2011 The Balsamiq Sans Project Authors.
+  Licensed under the SIL Open Font License, Version 1.1.
+  The Sketch skin includes the unmodified Latin regular and bold WOFF2 files.
+  The full license ships beside them at
+  dev/jbaby/wicket/oat/components/fonts/balsamiq-sans/OFL.txt.
+
+The MIT License (shadcn/ui, Basecoat):
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+A copy of the Apache License, Version 2.0 (Shadleaf, Shadwick) is at
+https://www.apache.org/licenses/LICENSE-2.0.

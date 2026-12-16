@@ -21,24 +21,24 @@ class OatThemeSwitcherTest {
     private final WicketTester tester = new WicketTester();
 
     @Test
-    void givenLightDarkAndAThemeOfItsOwnWithDarkCurrent_whenRendered_thenEachIsALinkNamedByItsLabelAndDarkIsMarked() {
+    void givenDefaultHarborAndAThemeOfItsOwnWithHarborCurrent_whenRendered_thenEachIsALinkNamedByItsLabelAndHarborIsMarked() {
         // given
-        lightDarkAndBrand();
-        OatTheme.setCurrent(OatTheme.DARK);
+        defaultHarborAndBrand();
+        OatTheme.setCurrent(OatTheme.HARBOR);
 
         // when
         tester.startComponentInPage(new OatThemeSwitcher("switcher"));
 
         // then
         List<TagTester> links = TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "link", false);
-        assertThat(links).extracting(link -> link.getAttribute("title")).containsExactly("Light", "Dark", "Brand");
+        assertThat(links).extracting(link -> link.getAttribute("title")).containsExactly("Default", "Harbor", "Brand");
         assertThat(links).extracting(link -> link.getAttribute("aria-current")).containsExactly(null, "true", null);
     }
 
     @Test
     void givenAThemeWithoutAnIcon_whenRendered_thenItsLinkShowsItsLabel() {
         // given
-        lightDarkAndBrand();
+        defaultHarborAndBrand();
 
         // when
         tester.startComponentInPage(new OatThemeSwitcher("switcher"));
@@ -48,17 +48,17 @@ class OatThemeSwitcherTest {
     }
 
     @Test
-    void givenDarkCurrent_whenLightIsChosen_thenThePageIsShownInLight() {
+    void givenHarborCurrent_whenDefaultIsChosen_thenThePageIsShownInDefault() {
         // given
-        lightDarkAndBrand();
-        OatTheme.setCurrent(OatTheme.DARK);
+        defaultHarborAndBrand();
+        OatTheme.setCurrent(OatTheme.HARBOR);
         tester.startPage(SwitcherPage.class);
 
         // when
-        tester.clickLink("switcher:themes:0:link");
+        tester.clickLink("switcher:choices:0:link");
 
         // then
-        assertThat(TagTester.createTagByName(tester.getLastResponseAsString(), "html").getAttribute("data-theme")).isEqualTo("light");
+        assertThat(TagTester.createTagByName(tester.getLastResponseAsString(), "html").getAttribute("data-theme")).isEqualTo("default");
     }
 
     @Test
@@ -74,19 +74,19 @@ class OatThemeSwitcherTest {
     }
 
     @Test
-    void givenAStatelessPageWithTheSwitcher_whenNordIsChosen_thenThePageIsShownInNord() {
-        // given: Nord, the fourth of the built-in themes
+    void givenAStatelessPageWithTheSwitcher_whenConsoleIsChosen_thenThePageIsShownInConsole() {
+        // given: Console, the fourth of the built-in themes
         tester.startPage(SwitcherPage.class);
 
         // when
-        tester.clickLink("switcher:themes:3:link");
+        tester.clickLink("switcher:choices:3:link");
 
         // then
-        assertThat(TagTester.createTagByName(tester.getLastResponseAsString(), "html").getAttribute("data-theme")).isEqualTo("nord");
+        assertThat(TagTester.createTagByName(tester.getLastResponseAsString(), "html").getAttribute("data-theme")).isEqualTo("console");
     }
 
-    private void lightDarkAndBrand() {
-        OatSettings.get(tester.getApplication()).setThemes(List.of(OatTheme.LIGHT, OatTheme.DARK)).addTheme(new OatTheme("brand", "Brand"));
+    private void defaultHarborAndBrand() {
+        OatSettings.get(tester.getApplication()).setThemes(List.of(OatTheme.DEFAULT, OatTheme.HARBOR)).addTheme(new OatTheme("brand", "Brand"));
     }
 
     /** A page with nothing stateful but the theme switcher. */

@@ -72,7 +72,7 @@ class WicketOatsTest {
 
         // then
         assertThat(tester.getLastResponseAsString())
-                .contains("oat-app-main").contains("oat-breadcrumb").contains("title=\"Midnight\"")
+                .contains("oat-app-main").contains("oat-breadcrumb").contains("title=\"Harbor\"")
                 .doesNotContain("style=");
     }
 

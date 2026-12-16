@@ -2,8 +2,17 @@
 
 ## 0.8.0 (unreleased)
 
-A release for Apache Wicket 11. Wicket Oat is built and tested on Wicket 11.1.0 now, and
-so needs Java 21, as Wicket 11 does. Its components render as they did on Wicket 10.
+A release for Apache Wicket 11, and a new way to choose how an app looks. Wicket Oat is
+built and tested on Wicket 11.1.0 now, and so needs Java 21, as Wicket 11 does. Its
+components render as they did on Wicket 10.
+
+The 19 themes make way for three choices made apart from each other, as in Shadwick: the
+**skin** sets the shapes (corners, control heights, type sizes, borders, shadows, the
+focus ring), the **theme** the colours and the font, and the **mode** light, dark or the
+system's. Ten skins - Oat's own look, the default, and nine after shadcn/ui's styles -
+and four themes, every combination meeting WCAG AA in both modes. An app that chooses
+nothing looks exactly as it did in 0.7.0's Light or Dark theme, and now follows the
+operating system's light or dark setting.
 
 ### Upgrading from 0.7.x
 
@@ -17,8 +26,50 @@ so needs Java 21, as Wicket 11 does. Its components render as they did on Wicket
   placeholder you set with `setPlaceholder` stays. Plain Wicket fields styled with
   `Oat.Behaviors` keep what Wicket 11 renders, so a required one is now checked by the
   browser before the form is sent.
+- The themes `LIGHT`, `DARK`, `MIDNIGHT`, `NORD`, `EVERFOREST`, `TOKYO_NIGHT`,
+  `ROSE_PINE_DAWN`, `ROYAL`, `CLAY`, `CATPPUCCIN_MOCHA`, `CATPPUCCIN_LATTE`, `MATERIAL`,
+  `DAISY`, `ULTRAVIOLET`, `HALLOWEEN`, `XMAS`, `WIREFRAME`, `BUSINESS` and `BUSINESS_DARK`
+  are gone. Light and dark are a mode now: `setDefaultTheme(OatTheme.LIGHT)` becomes
+  `setDefaultMode(OatMode.LIGHT)`, `Oat.Behaviors.theme(OatTheme.DARK)` becomes
+  `Oat.Behaviors.mode(OatMode.DARK)`, and `setDefaultTheme(null)` (follow the browser) is
+  the default mode, `OatMode.SYSTEM`. The default theme is `OatTheme.DEFAULT`, Oat's own
+  colours. To keep one of the other palettes, copy its block from 0.7.0's `themes.css`
+  into your own CSS, turn each `color-scheme: dark` palette's colours into the dark half
+  of `light-dark(<light>, <dark>)` (or keep `color-scheme` in it for a dark-only theme),
+  and register it with `addTheme(new OatTheme("nord", "Nord"))`.
+- A custom theme that sets `color-scheme` (`light` or `dark`) keeps looking as it did, in
+  either mode. One that doesn't should set it, or better, write its colours as
+  `light-dark()` pairs so it follows the mode.
+- `OatThemeStore`, `SessionThemeStore` and `CookieThemeStore` are now
+  `OatPreferenceStore`, `SessionPreferenceStore("oat-theme")` and
+  `CookiePreferenceStore("oat-theme")`, one store each for the skin, the theme and the
+  mode (`setSkinStore`, `setThemeStore`, `setModeStore`).
+- A user's stored 0.7.x theme that no longer exists falls back to the default theme.
+- `OatThemeSwitcher`'s links are under `choices` instead of `themes`
+  (`switcher:choices:0:link` in a WicketTester test), and its CSS class is `oat-switcher`.
 
 ### Changes
+
+- Skins: `OatSkin` with `OAT` (Oat UI's own look, the default) and `VEGA`, `LYRA`, `NOVA`,
+  `MAIA`, `MIRA`, `LUMA`, `RHEA`, `SERA` and `SKETCH` after shadcn/ui's styles, through
+  Shadleaf's and Shadwick's skins. Sketch bundles the Balsamiq Sans font (SIL Open Font
+  License), served by the app so the Content Security Policy needn't change. Set with
+  `setDefaultSkin`, chosen with `OatSkin.setCurrent` or an `OatSkinSwitcher`, kept in an
+  `oat-skin` cookie, applied by `OatHtml` as `data-skin` with the skin's stylesheets. A
+  page with the `OAT` skin loads no skin stylesheet.
+- Themes: `OatTheme` has `DEFAULT`, `HARBOR`, `PAPER` and `CONSOLE`, with their colours
+  from Shadwick's example themes, and takes a stylesheet, which `OatThemeBehavior` adds
+  to the pages that use the theme. A theme sets `--oat-radius`, the corners its parts
+  follow, and may set `--font-sans`.
+- Modes: `OatMode` (`LIGHT`, `DARK`, `SYSTEM`), set with `setDefaultMode`, chosen with
+  `OatMode.setCurrent` or an `OatModeSwitcher` (labels in all eight languages), kept in an
+  `oat-mode` cookie and applied as `data-mode`. `Oat.Behaviors.mode(OatMode.LIGHT)` pins a
+  part of a page to a mode.
+- Printed pages are light in every theme and mode.
+- A `NOTICE` file credits shadcn/ui, Basecoat, Shadleaf, Shadwick and Balsamiq Sans.
+- The examples app has an Appearance page in place of the Theme page, the mode and theme
+  switchers in its sidebar, a custom Ocean theme in `light-dark()`, and no seasonal themes.
+  `/showcase` takes `?skin=`, `?theme=` and `?mode=`.
 
 - Apache Wicket 11.1.0 (was 10.11.0) and Java 21 (was 17). The build runs on Java 21
   and 25.

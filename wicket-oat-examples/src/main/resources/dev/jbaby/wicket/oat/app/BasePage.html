@@ -5,8 +5,14 @@
     <wicket:child/>
     <wicket:fragment wicket:id="topBar">
         <div class="hstack gap-2">
-            <div wicket:id="theme"></div>
+            <div wicket:id="appearance"></div>
             <div wicket:id="user"></div>
+        </div>
+    </wicket:fragment>
+    <wicket:fragment wicket:id="appearance">
+        <div class="vstack gap-2">
+            <div wicket:id="modes"></div>
+            <div wicket:id="themes"></div>
         </div>
     </wicket:fragment>
 </wicket:extend>

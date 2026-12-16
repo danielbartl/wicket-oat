@@ -8,15 +8,15 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 
 <table>
   <tr>
-    <td width="77%"><a href="docs/screenshots/customer.png"><img src="docs/screenshots/customer.png" alt="A customer page in the Business theme: a page header with a breadcrumb and a split button, key figures, the customer's details and a timeline of recent activity"></a><br><sub>A detail page: header, key figures, details and a timeline (Business theme)</sub></td>
+    <td width="77%"><a href="docs/screenshots/customer.png"><img src="docs/screenshots/customer.png" alt="A customer page with the Vega skin and the Harbor theme: a page header with a breadcrumb and a split button, key figures, the customer's details and a timeline of recent activity"></a><br><sub>A detail page: header, key figures, details and a timeline (Vega skin, Harbor theme)</sub></td>
     <td width="23%"><a href="docs/screenshots/phone.png"><img src="docs/screenshots/phone.png" alt="A phone app listing who is out today and who is away soon, with a bottom tab bar"></a><br><sub>A phone app with a bottom tab bar</sub></td>
   </tr>
 </table>
 <table>
   <tr>
     <td width="33%"><a href="docs/screenshots/reports.png"><img src="docs/screenshots/reports.png" alt="A reports page with stat cards and sparklines, a bar chart and a line chart"></a><br><sub>Charts and key figures, rendered on the server</sub></td>
-    <td width="33%"><a href="docs/screenshots/products-dark.png"><img src="docs/screenshots/products-dark.png" alt="A products table in the Business Dark theme with search, New, Columns and Export CSV, sortable columns, expandable rows and paging"></a><br><sub>A CRUD data table (Business Dark theme)</sub></td>
-    <td width="33%"><a href="docs/screenshots/inbox-midnight.png"><img src="docs/screenshots/inbox-midnight.png" alt="An inbox in the Midnight theme with a menu bar, a list of messages and the open message beside it"></a><br><sub>A menu bar and a split layout (Midnight theme)</sub></td>
+    <td width="33%"><a href="docs/screenshots/products-dark.png"><img src="docs/screenshots/products-dark.png" alt="A products table with the Nova skin in dark mode, with search, New, Columns and Export CSV, sortable columns, expandable rows and paging"></a><br><sub>A CRUD data table (Nova skin, dark mode)</sub></td>
+    <td width="33%"><a href="docs/screenshots/inbox-console.png"><img src="docs/screenshots/inbox-console.png" alt="An inbox with the Lyra skin and the Console theme in dark mode, with a menu bar, a list of messages and the open message beside it"></a><br><sub>A menu bar and a split layout (Lyra skin, Console theme, dark)</sub></td>
   </tr>
 </table>
 
@@ -26,7 +26,7 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 
 - **Wicket-Style API:** Plain Wicket components, created with `new` and bound to models. Components driven by a callback also have lambda factories, like Wicket's own `AjaxLink.onClick(...)`: `OatButton.onClick("save", "Save", target -> ...)`.
 - **Modern Design:** Beautifully designed components like Buttons, Cards, Modals, and more.
-- **Themeable:** Built-in support for multiple themes (Light, Dark, Midnight, Nord, etc.) that can be switched dynamically.
+- **Skins, themes and modes:** Ten skins (Oat's own look and nine after shadcn/ui's styles), four themes and light, dark or the system's mode, each chosen apart from the others and switched per user.
 - **Wicket 11:** Built for Apache Wicket 11, on Java 21 or newer.
 - **Spring Boot Integration:** Seamless integration with Spring Boot applications.
 - **Comprehensive Component Set:** Includes everything from basic buttons to complex data tables.
@@ -292,8 +292,7 @@ over the page (toasts, the cookie banner, a context menu). The main area and
 table row isn't split across two sheets. Put what the paper needs, such as a title or
 a date, in the page itself rather than in the top bar.
 
-Paper is white, so the dark themes print in the light palette (see
-[Custom themes](#theming) for a dark theme of your own). Hide your own screen-only
+Paper is white, so pages print in light mode, whatever the user chose. Hide your own screen-only
 parts, such as a row of buttons above an invoice, with the `oat-screen-only` class:
 
 ```html
@@ -1219,44 +1218,80 @@ and `oat-divider` draws a line across with a word in the middle:
 Anything beyond that belongs in your own stylesheet, using Oat's CSS variables
 (`var(--space-4)`, `var(--primary)`, ...) so it follows the current theme.
 
-## Theming
+## Appearance
 
-Wicket Oat ships 19 themes, and `OatAppLayout` applies the current user's theme
-as the `data-theme` attribute on `<html>`. The choice is kept in a cookie
-(cached in the session), so it survives the session and works with any session
-class:
+Three choices make up how a page looks, each made apart from the others, and every
+combination works:
+
+- the **skin**, the shapes: corners, control heights, type sizes, borders, shadows,
+  the focus ring and label style. `OatSkin.OAT`, Oat UI's own look, is the default;
+  nine more follow shadcn/ui's styles: `VEGA` (its classic look), `LYRA` (boxy and
+  sharp), `NOVA` (compact), `MAIA` (soft and rounded), `MIRA` (dense), `LUMA` (round
+  and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals,
+  underlined fields) and `SKETCH` (hand-drawn, for mockups, with the Balsamiq Sans font).
+- the **theme**, the colours and the font: `OatTheme.DEFAULT` (Oat's own neutral
+  colours), `HARBOR` (navy and slate, rounder corners), `PAPER` (warm paper and a serif
+  font) and `CONSOLE` (a monospace font, a green accent, capital labels).
+- the **mode**: `OatMode.LIGHT`, `DARK`, or `SYSTEM`, the default, which follows the
+  operating system's setting, also when it changes, without a script.
+
+`OatAppLayout` applies the current user's choices as `data-skin`, `data-theme` and
+`data-mode` on `<html>`, and adds the skin's and the theme's stylesheets to the page;
+with Oat's own look and colours there are none to add. The choices are kept in cookies
+(`oat-skin`, `oat-theme` and `oat-mode`, cached in the session), so they survive the
+session and work with any session class:
 
 ```java
-// In WebApplication.init(): defaults, and custom themes defined in your CSS
+// In WebApplication.init(): defaults, and a custom theme
 WicketOats.install(this)
-        .setDefaultTheme(OatTheme.LIGHT)                 // or null to follow the browser
-        .addTheme(new OatTheme("brand", "Brand", "🏷️"));
+        .setDefaultSkin(OatSkin.VEGA)
+        .setDefaultTheme(OatTheme.HARBOR)
+        .setDefaultMode(OatMode.SYSTEM)
+        .addTheme(new OatTheme("brand", "Brand", "🏷️",
+                new CssResourceReference(App.class, "brand.css")));
 
 // Anywhere during a request
-OatTheme.setCurrent(OatTheme.NORD);
+OatSkin.setCurrent(OatSkin.SERA);
+OatTheme.setCurrent(OatTheme.PAPER);
+OatMode.setCurrent(OatMode.DARK);
 OatTheme theme = OatTheme.current();
 
-// A picker for all registered themes, and a component pinned to one theme
-add(new OatThemeSwitcher("themes"));
-card.add(Oat.Behaviors.theme(OatTheme.LIGHT));
+// Pickers for each choice, and parts pinned to a theme or a mode
+add(new OatSkinSwitcher("skins"), new OatThemeSwitcher("themes"), new OatModeSwitcher("modes"));
+card.add(Oat.Behaviors.theme(OatTheme.HARBOR));
+preview.add(Oat.Behaviors.mode(OatMode.LIGHT));
 ```
 
-A custom theme is a `[data-theme="brand"] { --background: ...; --primary: ...; }`
-block overriding Oat's CSS variables. The built-in dark themes print in Oat's light
-palette, because paper is white; give a dark theme of your own the same treatment
-with an `@media print { [data-theme="brand"] { color-scheme: light; --background: #fff; --foreground: #262626; ... } }`
-rule (`themes.css` has the full palette to copy). To keep the choice somewhere else - only in
-the session, or in a user profile - pass an `OatThemeStore` to
-`setThemeStore(...)` (`SessionThemeStore` is built in).
+A custom theme sets Oat's colour variables for its `data-theme` value, each with its
+light and its dark colour in `light-dark()`, so it follows the mode:
 
-The built-in themes meet WCAG AA's 4.5:1 contrast. For a dark theme of your own whose cards
+```css
+[data-theme="brand"] {
+    --background: light-dark(#ffffff, #0b1d2e);
+    --foreground: light-dark(#0b2a42, #d6e9f8);
+    --primary: light-dark(#0e7490, #2fb3c9);
+    --primary-foreground: light-dark(#ffffff, #0b1d2e);
+    --oat-radius: .75rem;   /* optional: the corners of cards, from which the others follow */
+    --font-sans: "Inter", system-ui, sans-serif;   /* optional */
+}
+```
+
+Register it with its stylesheet, as above, and Oat adds it to the pages that use it, or
+without one (`new OatTheme("brand", "Brand")`) when the rules are in a stylesheet your
+pages have anyway. Printed pages are light in every theme and mode, because paper is
+white. To keep the choices somewhere else - only in the session, or in a user profile -
+pass an `OatPreferenceStore` to `setSkinStore(...)`, `setThemeStore(...)` or
+`setModeStore(...)` (`SessionPreferenceStore` is built in).
+
+The built-in skins and themes meet WCAG AA in light and dark mode: the browser checks run
+axe-core over every component with each of them. For a theme of your own whose dark cards
 aren't near-black, the success, warning and danger badges and alerts may need a lighter
 tint of their color behind their text: set it with `--oat-status-tint: 15%;` (Oat's default
 is 30% for badges and 20% for alerts).
 
 Without `OatAppLayout`, e.g. in a base page of your own, put an `OatHtml` on the
-`<html>` tag. It sets the theme, the density and the page's language, as the
-layouts do:
+`<html>` tag. It sets the skin, the theme, the mode, the density and the page's language,
+as the layouts do:
 
 ```java
 public abstract class BasePage extends WebPage {
@@ -1266,22 +1301,14 @@ public abstract class BasePage extends WebPage {
 }
 ```
 
-### Built-in Themes:
-`DARK`, `LIGHT`, `MIDNIGHT`, `NORD`, `EVERFOREST`, `TOKYO_NIGHT`, `ROSE_PINE_DAWN`, `ROYAL`, `CLAY`, `CATPPUCCIN_MOCHA`, `CATPPUCCIN_LATTE`, `MATERIAL`, `DAISY`, `ULTRAVIOLET`, `HALLOWEEN`, `XMAS`, `WIREFRAME`, `BUSINESS`, `BUSINESS_DARK`.
-
-`BUSINESS` and `BUSINESS_DARK` are a sober light/dark pair for line-of-business
-apps: neutral surfaces, a corporate-blue primary, status colors that meet WCAG AA
-contrast, tighter corner radii, and tabular figures in tables.
-
 ### Density
 
-Independent of the theme, `OatDensity.COMPACT` tightens Oat's spacing scale and
+Independent of the skin and the theme, `OatDensity.COMPACT` tightens Oat's spacing scale and
 uses smaller body text, for data-heavy apps with many forms and tables.
 `OatAppLayout` applies it as `data-density` on `<html>`:
 
 ```java
 WicketOats.install(this)
-        .setDefaultTheme(OatTheme.BUSINESS)
         .setDensity(OatDensity.COMPACT);
 
 // Or only for one component, e.g. a large table on an otherwise default page
@@ -1291,7 +1318,7 @@ form.add(Oat.Behaviors.density(OatDensity.DEFAULT));
 ```
 
 Without `OatAppLayout`, the `OatHtml` on your `<html>` tag applies it (see
-[Theming](#theming)).
+[Appearance](#appearance)).
 
 ## Running the Examples
 
@@ -1312,7 +1339,7 @@ The project includes an examples module `wicket-oat-examples`, which also runs a
 4. Access the demo at `http://localhost:8080/`.
 
 `http://localhost:8080/showcase` shows every component on one page, as the website does,
-and `?theme=nord` in any theme. The browser checks run over it (see
+and `?skin=lyra&theme=console&mode=dark` in any skin, theme and mode. The browser checks run over it (see
 [CONTRIBUTING.md](CONTRIBUTING.md#the-showcase-and-the-browser-checks)).
 
 ### Deploying the Examples
@@ -1371,3 +1398,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 It bundles [Oat UI](https://github.com/knadh/oat) by Kailash Nadh, also MIT
 licensed - see [LICENSE-oat.txt](wicket-oat-core/src/main/resources/META-INF/LICENSE-oat.txt).
+The skins and themes follow shadcn/ui's styles through Shadleaf and Shadwick, and the
+Sketch skin bundles the Balsamiq Sans font (SIL Open Font License) - see [NOTICE](NOTICE).

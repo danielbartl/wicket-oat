@@ -2,6 +2,7 @@ package dev.jbaby.wicket.oat.app;
 
 import dev.jbaby.wicket.oat.components.MenuItem;
 import dev.jbaby.wicket.oat.components.OatAppLayout;
+import dev.jbaby.wicket.oat.components.OatModeSwitcher;
 import dev.jbaby.wicket.oat.components.OatThemeSwitcher;
 import dev.jbaby.wicket.oat.components.OatUserMenu;
 import org.apache.wicket.Component;
@@ -34,18 +35,21 @@ public class BasePage extends OatAppLayout {
 
     @Override
     protected Component newSidebarFooter(String id) {
-        return new OatThemeSwitcher(id);
+        Fragment appearance = new Fragment(id, "appearance", this);
+        // The skins have names rather than icons; the appearance page lists them
+        appearance.add(new OatModeSwitcher("modes"), new OatThemeSwitcher("themes"));
+        return appearance;
     }
 
     @Override
     protected Component newTopNavExtra(String id) {
         Fragment topBar = new Fragment(id, "topBar", this);
-        topBar.add(new CurrentThemeLink("theme"));
+        topBar.add(new CurrentAppearanceLink("appearance"));
         // "Sign in" until you sign in as demo / demo, then Ada's menu
         userMenu = new OatUserMenu("user", DemoUser::name);
         userMenu.setDetail(Model.of(DemoUser.EMAIL));
         userMenu.addLink("Inbox", InboxPage.class).setIcon("mail");
-        userMenu.addLink("Theme", ThemePage.class).setIcon("settings");
+        userMenu.addLink("Appearance", AppearancePage.class).setIcon("settings");
         userMenu.setSignInPage(SignInPage.class);
         topBar.add(userMenu);
         return topBar;
@@ -93,7 +97,7 @@ public class BasePage extends OatAppLayout {
                         MenuItem.of("Upload", UploadPage.class),
                         MenuItem.of("Table (Simple)", TablePage.class),
                         MenuItem.of("Data Table (Advanced)", DataTablePage.class)),
-                MenuItem.of("Theme", ThemePage.class)
+                MenuItem.of("Appearance", AppearancePage.class)
         ));
     }
 }

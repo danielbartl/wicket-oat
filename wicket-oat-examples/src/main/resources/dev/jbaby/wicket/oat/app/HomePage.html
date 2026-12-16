@@ -44,25 +44,27 @@ protected void init() {
         </div>
 
         <div class="mt-6">
-            <h3>Theming System</h3>
-            <p>Wicket Oat features a dynamic theming system based on the <code>data-theme</code> attribute. It supports both built-in and custom themes.</p>
-            
+            <h3>Skins, themes and modes</h3>
+            <p>Three choices, each made apart from the others: the skin sets the shapes, the theme the colours and the font, and the mode light, dark or the system's. They are the <code>data-skin</code>, <code>data-theme</code> and <code>data-mode</code> attributes on <code>&lt;html&gt;</code>; try them on the <a href="appearance">Appearance</a> page.</p>
+
             <h4>Programmatic Switching</h4>
-            <p>The current user's theme is kept in a cookie (cached in the session), so any session class works. Switch it from any Wicket component:</p>
+            <p>The current user's choices are kept in cookies (cached in the session), so any session class works. Switch them from any Wicket component:</p>
             <pre><code>// Java
-OatTheme.setCurrent(OatTheme.MIDNIGHT);</code></pre>
+OatSkin.setCurrent(OatSkin.SERA);
+OatTheme.setCurrent(OatTheme.PAPER);
+OatMode.setCurrent(OatMode.DARK);</code></pre>
 
             <h4>Custom Theme Definition</h4>
-            <p>Themes are defined in CSS using variable overrides, then registered so users can choose them:</p>
-            <pre><code>/* themes.css */
+            <p>A theme sets Oat's colour variables, each with its light and its dark value, and is registered so users can choose it:</p>
+            <pre><code>/* brand.css */
 [data-theme="my-custom-theme"] {
-    color-scheme: dark;
-    --background: #123456;
-    --primary: #ffcc00;
+    --background: light-dark(#ffffff, #123456);
+    --primary: light-dark(#8a5a00, #ffcc00);
 }
 
 // Java - in WebApplication.init()
-WicketOats.install(this).addTheme(new OatTheme("my-custom-theme", "My Theme"));</code></pre>
+WicketOats.install(this).addTheme(new OatTheme("my-custom-theme", "My Theme", null,
+        new CssResourceReference(App.class, "brand.css")));</code></pre>
         </div>
 
         <div class="mt-6">

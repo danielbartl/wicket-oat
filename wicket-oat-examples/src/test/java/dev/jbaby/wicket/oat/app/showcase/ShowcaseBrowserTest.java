@@ -12,6 +12,7 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.ForcedColors;
 import com.microsoft.playwright.options.WaitForSelectorState;
+import dev.jbaby.wicket.oat.OatSkin;
 import dev.jbaby.wicket.oat.OatTheme;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -37,9 +38,10 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * The showcase page in a real browser: no accessibility violations axe-core can find, in
- * every built-in theme and with each overlay, row editor, toast and suggestion list open; a
- * visible focus on every control, light, dark and with Windows' forced colors; and no errors
+ * The showcase page in a real browser: no accessibility violations axe-core can find, with
+ * every built-in skin and every built-in theme in light and dark mode, and with each overlay,
+ * row editor, toast and suggestion list open; a visible focus on every control, in every
+ * skin, light, dark and with Windows' forced colors; and no errors
  * in the console, such as a style or script the strict Content Security Policy blocked. Run with {@code ./mvnw test -pl wicket-oat-examples -Pbrowser}.
  * Playwright downloads its Chromium the first time; {@code BROWSER_EXECUTABLE} points it at
  * another one instead.
@@ -127,31 +129,31 @@ class ShowcaseBrowserTest {
         wicketApp.getMarkupSettings().setStripWicketTags(false);
     }
 
-    @ParameterizedTest
-    @MethodSource("themes")
-    void givenABuiltInTheme_whenTheShowcaseIsOpenedInIt_thenAxeFindsNoWcagViolationsAndTheConsoleNoErrors(String theme) {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("looks")
+    void givenABuiltInSkinOrTheme_whenTheShowcaseIsOpenedInItLightOrDark_thenAxeFindsNoWcagViolationsAndTheConsoleNoErrors(String look) {
         // given
         Page page = aPage(new Browser.NewContextOptions());
         List<String> errors = consoleErrorsOf(page);
 
         // when
-        page.navigate(url("theme=" + theme));
+        page.navigate(url(look));
         finishAnimations(page);
 
         // then
-        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations in " + theme).isEmpty();
-        assertThat(errors).as("console errors in " + theme).isEmpty();
+        assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations in " + look).isEmpty();
+        assertThat(errors).as("console errors in " + look).isEmpty();
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {"light", "dark", "light, forced colors"})
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("focusLooks")
     void givenTheShowcaseInALook_whenEveryControlIsTabbedTo_thenEachShowsItsFocus(String look) {
         // given: the test's own style needs a policy that allows it
         Page page = aPage(new Browser.NewContextOptions().setBypassCSP(true));
         if (look.endsWith("forced colors")) {
             page.emulateMedia(new Page.EmulateMediaOptions().setForcedColors(ForcedColors.ACTIVE));
         }
-        page.navigate(url("theme=" + look.split(",")[0]));
+        page.navigate(url(look.split(",")[0]));
         page.addStyleTag(new Page.AddStyleTagOptions().setContent(NO_TRANSITIONS));
         page.evaluate(RECORD_RESTING);
 
@@ -182,7 +184,7 @@ class ShowcaseBrowserTest {
     void givenARowsDetailsShown_whenItsStockIsEdited_thenTheEditorHasTheFocusAndAxeFindsNoWcagViolations(String theme) {
         // given
         Page page = aPage(new Browser.NewContextOptions());
-        page.navigate(url("scenario=row-details&theme=" + theme));
+        page.navigate(url("scenario=row-details&mode=" + theme));
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Show details")).first().click();
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Hide details")).first().waitFor();
 
@@ -203,7 +205,7 @@ class ShowcaseBrowserTest {
         // given
         Page page = aPage(new Browser.NewContextOptions());
         List<String> errors = consoleErrorsOf(page);
-        page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+        page.navigate(url("scenario=" + scenario + "&mode=" + theme));
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true)).focus();
 
         // when
@@ -224,7 +226,7 @@ class ShowcaseBrowserTest {
         // given
         Page page = aPage(new Browser.NewContextOptions());
         List<String> errors = consoleErrorsOf(page);
-        page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+        page.navigate(url("scenario=" + scenario + "&mode=" + theme));
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(trigger).setExact(true)).focus();
         page.keyboard().press("Enter");
         page.locator(open).first().waitFor();
@@ -243,7 +245,7 @@ class ShowcaseBrowserTest {
     void givenTheToastsScenario_whenASuccessAndADangerToastAreShown_thenAxeFindsNoWcagViolationsInTheStack(String theme) {
         // given
         Page page = aPage(new Browser.NewContextOptions());
-        page.navigate(url("scenario=toasts&theme=" + theme));
+        page.navigate(url("scenario=toasts&mode=" + theme));
 
         // when
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Success toast")).click();
@@ -277,7 +279,7 @@ class ShowcaseBrowserTest {
             String theme, String scenario, String field) {
         // given
         Page page = aPage(new Browser.NewContextOptions());
-        page.navigate(url("scenario=" + scenario + "&theme=" + theme));
+        page.navigate(url("scenario=" + scenario + "&mode=" + theme));
         Locator input = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName(field));
 
         // when
@@ -289,8 +291,18 @@ class ShowcaseBrowserTest {
         assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
     }
 
-    static Stream<String> themes() {
-        return OatTheme.builtIns().stream().map(OatTheme::value);
+    // Each skin with Oat's own colours, and each theme with Oat's own shapes, light and dark
+    static Stream<String> looks() {
+        return Stream.concat(
+                OatSkin.builtIns().stream().map(skin -> "skin=" + skin.value()),
+                OatTheme.builtIns().stream().filter(theme -> theme != OatTheme.DEFAULT).map(theme -> "theme=" + theme.value()))
+                .flatMap(look -> Stream.of(look + "&mode=light", look + "&mode=dark"));
+    }
+
+    // Oat's own look light, dark and with forced colors, and each other skin
+    static Stream<String> focusLooks() {
+        return Stream.concat(Stream.of("mode=light", "mode=dark", "mode=light, forced colors"),
+                OatSkin.builtIns().stream().filter(skin -> skin != OatSkin.OAT).map(skin -> "skin=" + skin.value() + "&mode=light"));
     }
 
     // Each overlay's trigger, and what shows once it opens

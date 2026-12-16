@@ -177,6 +177,21 @@ public final class Oat {
             return new OatThemeBehavior(theme);
         }
 
+        /** Applies the current user's mode ({@code data-mode}); put it on the {@code <html>} tag. */
+        public static OatModeBehavior mode() {
+            return new OatModeBehavior();
+        }
+
+        /** Pins a component to the given mode, e.g. a light card on a dark page. */
+        public static OatModeBehavior mode(OatMode mode) {
+            return new OatModeBehavior(mode);
+        }
+
+        /** Applies the current user's skin ({@code data-skin}); put it on the {@code <html>} tag. */
+        public static OatSkinBehavior skin() {
+            return new OatSkinBehavior();
+        }
+
         /** Applies the configured density ({@code data-density}); put it on the {@code <html>} tag. */
         public static OatDensityBehavior density() {
             return new OatDensityBehavior();

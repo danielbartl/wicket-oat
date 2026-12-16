@@ -1,0 +1,114 @@
+<!doctype html>
+<html xmlns:wicket="http://wicket.apache.org">
+<body>
+<wicket:extend>
+    <section>
+        <h1>Appearance</h1>
+        <p>Three choices, each made apart from the others, and every combination works: the <strong>skin</strong> sets the shapes (corners, control heights, type sizes, borders, shadows, the focus ring), the <strong>theme</strong> the colours and the font, and the <strong>mode</strong> light, dark or the system's. <code>OatAppLayout</code> puts them on <code>&lt;html&gt;</code> as <code>data-skin</code>, <code>data-theme</code> and <code>data-mode</code>, from the current user's choices, which are kept in cookies (cached in the session) &mdash; no special session class needed.</p>
+
+        <div class="card mt-4">
+            <p>Skin: <strong wicket:id="currentSkin"></strong> &middot; Theme: <strong wicket:id="currentTheme"></strong> &middot; Mode: <strong wicket:id="currentMode"></strong></p>
+            <h4>Skin</h4>
+            <div wicket:id="skins"></div>
+            <h4 class="mt-4">Theme</h4>
+            <div wicket:id="themes"></div>
+            <h4 class="mt-4">Mode</h4>
+            <div wicket:id="modes"></div>
+            <div class="hstack gap-2 mt-4">
+                <a wicket:id="useSera">Sera on Paper</a>
+                <a wicket:id="useLyra">Lyra on Console, dark</a>
+                <a wicket:id="useOcean">The custom Ocean theme</a>
+                <a wicket:id="useDefault">Back to the defaults</a>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <article class="card col-6" wicket:id="lightCard">
+                <header><h3>Pinned to light mode</h3></header>
+                <p>This card carries <code>Oat.Behaviors.mode(OatMode.LIGHT)</code>, so it stays light in dark mode, in the page's theme.</p>
+                <label>Name <input type="text" placeholder="Ada Lovelace"></label>
+                <button type="button" class="mt-2">Save</button>
+            </article>
+            <article class="card col-6" wicket:id="harborCard">
+                <header><h3>Pinned to Harbor</h3></header>
+                <p>This card carries <code>Oat.Behaviors.theme(OatTheme.HARBOR)</code>, so it keeps Harbor's colours in the page's mode.</p>
+                <label>Name <input type="text" placeholder="Ada Lovelace"></label>
+                <button type="button" class="mt-2">Save</button>
+            </article>
+        </div>
+
+        <div class="row mt-4">
+            <article class="card col-6" wicket:id="defaultTable">
+                <header><h3>Default density</h3></header>
+                <p>This demo is compact app-wide (<code>WicketOats.install(this).setDensity(OatDensity.COMPACT)</code>); this card is pinned to Oat's own spacing with <code>Oat.Behaviors.density(OatDensity.DEFAULT)</code>.</p>
+                <table>
+                    <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th></tr></thead>
+                    <tbody>
+                    <tr><td>INV-1041</td><td>Acme Corp</td><td>1,180.00</td></tr>
+                    <tr><td>INV-1042</td><td>Globex</td><td>94.50</td></tr>
+                    <tr><td>INV-1043</td><td>Initech</td><td>12,007.25</td></tr>
+                    </tbody>
+                </table>
+                <label>Reference <input type="text" placeholder="PO number"></label>
+                <button type="button" class="mt-2">Approve</button>
+            </article>
+            <article class="card col-6" wicket:id="compactTable">
+                <header><h3>Compact density</h3></header>
+                <p>Pinned with <code>Oat.Behaviors.density(OatDensity.COMPACT)</code>, as on an otherwise default page. Compact works with every skin and theme.</p>
+                <table>
+                    <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th></tr></thead>
+                    <tbody>
+                    <tr><td>INV-1041</td><td>Acme Corp</td><td>1,180.00</td></tr>
+                    <tr><td>INV-1042</td><td>Globex</td><td>94.50</td></tr>
+                    <tr><td>INV-1043</td><td>Initech</td><td>12,007.25</td></tr>
+                    </tbody>
+                </table>
+                <label>Reference <input type="text" placeholder="PO number"></label>
+                <button type="button" class="mt-2">Approve</button>
+            </article>
+        </div>
+
+        <div class="mt-6">
+            <h3>How to use skins, themes and modes</h3>
+
+            <h4>1. Configure</h4>
+            <pre><code>// Java - in WebApplication.init()
+WicketOats.install(this)
+        .setDefaultSkin(OatSkin.VEGA)                    // Oat's own look (OatSkin.OAT) by default
+        .setDefaultTheme(OatTheme.HARBOR)                // Default, Harbor, Paper or Console
+        .setDefaultMode(OatMode.SYSTEM)                  // the default: follows the operating system
+        .addTheme(new OatTheme("ocean", "Ocean", "🌊")); // a custom theme from your CSS</code></pre>
+
+            <h4>2. Define a custom theme</h4>
+            <pre><code>/* CSS - Oat's colour variables, each with its light and its dark value */
+[data-theme="ocean"] {
+    --background: light-dark(#f2f8fc, #0b1d2e);
+    --foreground: light-dark(#0b2a42, #d6e9f8);
+    --primary: light-dark(#0e7490, #2fb3c9);
+    --card: light-dark(#fff, #10283f);
+}</code></pre>
+
+            <h4>3. Let users choose</h4>
+            <pre><code>// Java - switchers for each choice
+add(new OatSkinSwitcher("skins"));
+add(new OatThemeSwitcher("themes"));
+add(new OatModeSwitcher("modes"));
+
+// Or from any component, e.g. in a Link's onClick()
+OatSkin.setCurrent(OatSkin.SERA);
+OatTheme.setCurrent(OatTheme.PAPER);
+OatMode.setCurrent(OatMode.DARK);</code></pre>
+
+            <h4>4. Apply them</h4>
+            <p><code>OatAppLayout</code> does this for you. With your own base page, put an <code>OatHtml</code> on the <code>&lt;html&gt;</code> tag; it adds the skin's and the theme's stylesheets, and sets the density and the page's language:</p>
+            <pre><code>// Java
+add(new OatHtml("html"));</code></pre>
+            <pre><code>&lt;!-- HTML --&gt;
+&lt;html wicket:id="html"&gt;
+    &lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+    </section>
+</wicket:extend>
+</body>
+</html>

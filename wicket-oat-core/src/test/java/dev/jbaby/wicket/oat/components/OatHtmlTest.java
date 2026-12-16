@@ -2,6 +2,7 @@ package dev.jbaby.wicket.oat.components;
 
 import dev.jbaby.wicket.oat.OatDensity;
 import dev.jbaby.wicket.oat.OatSettings;
+import dev.jbaby.wicket.oat.OatMode;
 import dev.jbaby.wicket.oat.OatTheme;
 import org.apache.wicket.MarkupContainer;
 import org.apache.wicket.markup.IMarkupResourceStreamProvider;
@@ -17,15 +18,15 @@ import java.util.Locale;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** OatHtml: the html tag of a base page of your own, given the theme, density and language Oat layouts have. */
+/** OatHtml: the html tag of a base page of your own, given the theme, mode, density and language Oat layouts have. */
 class OatHtmlTest {
 
     private final WicketTester tester = new WicketTester();
 
     @Test
-    void givenABusinessThemeCompactDensityAndAGermanUser_whenAnOwnBasePageRenders_thenItsHtmlTagHasThem() {
+    void givenTheHarborThemeDarkModeCompactDensityAndAGermanUser_whenAnOwnBasePageRenders_thenItsHtmlTagHasThem() {
         // given
-        OatSettings.get(tester.getApplication()).setDefaultTheme(OatTheme.BUSINESS).setDensity(OatDensity.COMPACT);
+        OatSettings.get(tester.getApplication()).setDefaultTheme(OatTheme.HARBOR).setDefaultMode(OatMode.DARK).setDensity(OatDensity.COMPACT);
         tester.getSession().setLocale(Locale.GERMANY);
 
         // when
@@ -33,7 +34,8 @@ class OatHtmlTest {
 
         // then
         TagTester html = TagTester.createTagByName(tester.getLastResponseAsString(), "html");
-        assertThat(html.getAttribute("data-theme")).isEqualTo("business");
+        assertThat(html.getAttribute("data-theme")).isEqualTo("harbor");
+        assertThat(html.getAttribute("data-mode")).isEqualTo("dark");
         assertThat(html.getAttribute("data-density")).isEqualTo("compact");
         assertThat(html.getAttribute("lang")).isEqualTo("de-DE");
     }

@@ -87,7 +87,7 @@ class OatDensityTest {
         // then
         TagTester html = TagTester.createTagByName(tester.getLastResponseAsString(), "html");
         assertThat(html.getAttribute("data-density")).isEqualTo("compact");
-        assertThat(html.getAttribute("data-theme")).isEqualTo("dark");
+        assertThat(html.getAttribute("data-theme")).isEqualTo("default");
     }
 
     /** Renders a tag with the behavior and returns its data-density. */

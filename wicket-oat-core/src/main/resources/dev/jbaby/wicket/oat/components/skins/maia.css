@@ -1,0 +1,17 @@
+/*
+ * Skin: maia, soft and rounded: pill buttons and fields on a light fill, and round cards.
+ *
+ * The values follow shadcn/ui's Maia style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="maia"] {
+    --skin-control-radius: 2rem;
+    --skin-button-padding: .75rem;
+    --skin-field-padding: .75rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 30%, transparent);
+    --skin-card-radius: 1rem;
+    --skin-card-shadow: none;
+    --skin-check-radius: 6px;
+    --skin-tabs-radius: 2rem;
+    --skin-tab-radius: calc(var(--radius-large) + 4px);
+}

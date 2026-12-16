@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Wicket Oat",
-  "description": "A themeable UI component library for Apache Wicket 10 (Java 17+), built on the Oat CSS library: buttons, forms, data tables, dialogs, charts, an app shell and 19 themes, as plain Wicket components rendered on the server.",
+  "description": "A themeable UI component library for Apache Wicket 11 (Java 21+), built on the Oat CSS library: buttons, forms, data tables, dialogs, charts, an app shell and 19 themes, as plain Wicket components rendered on the server.",
   "excludeFolders": ["wicket-oat-core/src", "wicket-oat-examples", "docs"],
   "excludeFiles": ["CONTRIBUTING.md"],
   "previousVersions": ["v0.7.0", "v0.6.0"],

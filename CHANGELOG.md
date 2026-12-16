@@ -2,6 +2,34 @@
 
 ## 0.8.0 (unreleased)
 
+A release for Apache Wicket 11. Wicket Oat is built and tested on Wicket 11.1.0 now, and
+so needs Java 21, as Wicket 11 does. Its components render as they did on Wicket 10.
+
+### Upgrading from 0.7.x
+
+- Move your application to Wicket 11 and Java 21. Wicket Oat 0.8.0 needs Wicket 11.1.0
+  or newer; for Wicket 10 and Java 17, stay on 0.7.x. Wicket 11 also needs a Servlet 6.1
+  container, such as Tomcat 11 or Jetty 12.1, which Spring Boot 4 brings.
+- Wicket 11 writes `required`, `pattern` (from a `PatternValidator`) and the label as
+  `placeholder` on every text input. Wicket Oat's fields leave them out, as before: they
+  mark a required input with `aria-required` and show Wicket's validation errors inline,
+  which the browser's own checks would block, and their label shows already. A
+  placeholder you set with `setPlaceholder` stays. Plain Wicket fields styled with
+  `Oat.Behaviors` keep what Wicket 11 renders, so a required one is now checked by the
+  browser before the form is sent.
+
+### Changes
+
+- Apache Wicket 11.1.0 (was 10.11.0) and Java 21 (was 17). The build runs on Java 21
+  and 25.
+- The fields (`OatTextField`, `OatTextArea`, `OatEmailField`, `OatNumberField` and the
+  others built on `BaseOatField`, and `OatTagInput`'s hidden input) and
+  `OatEditableColumn`'s input remove the `required`, `pattern` and label `placeholder`
+  that Wicket 11 adds.
+- `OatCookieConsent` always marks its cookie `SameSite=Lax`. Leaving it out on Servlet 5
+  containers is gone with them.
+- The examples app runs on Spring Boot 4.2.0 (was 4.0.3).
+
 ## 0.7.0 (2026-12-07)
 
 A release about accessibility, checked in a real browser now. Every built-in theme meets

@@ -27,7 +27,7 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 - **Wicket-Style API:** Plain Wicket components, created with `new` and bound to models. Components driven by a callback also have lambda factories, like Wicket's own `AjaxLink.onClick(...)`: `OatButton.onClick("save", "Save", target -> ...)`.
 - **Modern Design:** Beautifully designed components like Buttons, Cards, Modals, and more.
 - **Themeable:** Built-in support for multiple themes (Light, Dark, Midnight, Nord, etc.) that can be switched dynamically.
-- **Wicket 10+:** Fully compatible with Apache Wicket 10, on Java 17 or newer.
+- **Wicket 11:** Built for Apache Wicket 11, on Java 21 or newer.
 - **Spring Boot Integration:** Seamless integration with Spring Boot applications.
 - **Comprehensive Component Set:** Includes everything from basic buttons to complex data tables.
 - **Accessibility Checks:** In development mode, a button without an accessible name (such as an icon-only button without an `aria-label`) fails to render, with a message saying how to fix it, so tests and local runs catch it before your users do.
@@ -1361,8 +1361,8 @@ library to [Context7](https://context7.com).
 
 ## Requirements
 
-- Java 17 or higher
-- Apache Wicket 10.11.0+
+- Java 21 or higher
+- Apache Wicket 11.1.0+
 - Maven
 
 ## License

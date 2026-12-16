@@ -9,6 +9,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.util.tester.FormTester;
 import org.apache.wicket.util.tester.TagTester;
 import org.apache.wicket.util.tester.WicketTester;
+import org.apache.wicket.validation.validator.PatternValidator;
 import org.apache.wicket.validation.validator.StringValidator;
 import org.junit.jupiter.api.Test;
 
@@ -180,6 +181,37 @@ class OatFieldTest {
     }
 
     @Test
+    void givenAFieldWithAPatternValidator_whenRendered_thenTheBrowserIsLeftNoPatternToCheck() {
+        // given
+        OatTextField<String> field = new OatTextField<>("id", "Code", Model.of(""));
+        field.addValidator(new PatternValidator("[A-Z]{3}"));
+
+        // when
+        tester.startComponentInPage(field);
+
+        // then
+        assertThat(tester.getTagByWicketId("input").getAttribute("pattern")).isNull();
+    }
+
+    @Test
+    void givenAFieldWithAPatternValidator_whenAValueNotMatchingIsSubmitted_thenTheFieldShowsTheError() {
+        // given
+        Model<String> name = Model.of("");
+        OatTextField<String> field = new OatTextField<>("name", "Code", name);
+        field.addValidator(new PatternValidator("[A-Z]{3}"));
+        FormTester form = inAForm(field);
+        form.setValue("name:input", "abc");
+
+        // when
+        form.submit();
+
+        // then
+        assertThat(tester.getTagByWicketId("container").getAttribute("data-field")).isEqualTo("error");
+        assertThat(tester.getTagByWicketId("feedback").getValue()).contains("Code");
+        assertThat(name.getObject()).isEmpty();
+    }
+
+    @Test
     void givenAnOptionalField_whenRendered_thenItIsNotMarkedRequired() {
         // given
         OatTextField<String> field = new OatTextField<>("id", "Label", Model.of(""));
@@ -341,6 +373,30 @@ class OatFieldTest {
         // then
         assertThat(tester.getTagByWicketId("id").getAttribute("class")).isEqualTo("wide");
         assertThat(tester.getTagByWicketId("input").getAttributeContains("class", "wide")).isFalse();
+    }
+
+    @Test
+    void givenAFieldWithALabelAndNoPlaceholder_whenRendered_thenTheLabelIsNotRepeatedAsThePlaceholder() {
+        // given
+        OatTextField<String> field = new OatTextField<>("id", "Email", Model.of(""));
+
+        // when
+        tester.startComponentInPage(field);
+
+        // then
+        assertThat(tester.getTagByWicketId("input").getAttribute("placeholder")).isNull();
+    }
+
+    @Test
+    void givenAPlaceholderTheSameAsTheLabel_whenRendered_thenTheInputHasIt() {
+        // given
+        OatTextField<String> field = new OatTextField<String>("id", "Email", Model.of("")).setPlaceholder("Email");
+
+        // when
+        tester.startComponentInPage(field);
+
+        // then
+        assertThat(tester.getTagByWicketId("input").getAttribute("placeholder")).isEqualTo("Email");
     }
 
     @Test

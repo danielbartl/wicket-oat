@@ -45,6 +45,20 @@ class OatEditableColumnTest {
     }
 
     @Test
+    void givenTheRequiredQuantity_whenItsInputShows_thenTheBrowserIsLeftNoCheckOfItsOwnAndTheHeaderIsNoPlaceholder() {
+        // given
+        tester.startPage(LinesPage.class);
+
+        // when
+        browser.click(gadget());
+
+        // then
+        TagTester input = TagTester.createTagByAttribute(tester.getLastResponseAsString(), "aria-label", "Quantity");
+        assertThat(input.getAttribute("required")).isNull();
+        assertThat(input.getAttribute("placeholder")).isNull();
+    }
+
+    @Test
     void givenGadgetsQuantityEdited_whenZeroIsSaved_thenTheCellShowsTheErrorAndNothingIsSaved() {
         // given
         LinesPage page = tester.startPage(LinesPage.class);

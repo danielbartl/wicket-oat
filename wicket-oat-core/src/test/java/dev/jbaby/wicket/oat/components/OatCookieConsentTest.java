@@ -1,8 +1,6 @@
 package dev.jbaby.wicket.oat.components;
 
 import jakarta.servlet.http.Cookie;
-import org.apache.wicket.mock.MockApplication;
-import org.apache.wicket.protocol.http.mock.MockServletContext;
 import org.apache.wicket.util.tester.WicketTester;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -17,7 +15,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** OatCookieConsent: asks whether the user accepts cookies, until they answer; the answer is kept in a cookie. */
 class OatCookieConsentTest {
 
-    private WicketTester tester = new WicketTester();
+    private final WicketTester tester = new WicketTester();
 
     @BeforeEach
     void inEnglish() {
@@ -69,33 +67,6 @@ class OatCookieConsentTest {
         assertThat(cookie.getMaxAge()).isEqualTo(365 * 24 * 3600);
         assertThat(cookie.isHttpOnly()).isTrue();
         assertThat(cookie.getAttribute("SameSite")).isEqualTo("Lax");
-    }
-
-    @Test
-    void givenAServlet5ContainerWhoseCookiesHaveNoAttributes_whenAccepted_thenTheCookieKeepsTheAnswerWithoutSameSite() {
-        // given: Tomcat 10.0 or Jetty 11
-        tester.destroy();
-        MockApplication application = new MockApplication();
-        tester = new WicketTester(application, new MockServletContext(application, null) {
-            @Override
-            public int getMajorVersion() {
-                return 5;
-            }
-
-            @Override
-            public int getEffectiveMajorVersion() {
-                return 5;
-            }
-        });
-        tester.startComponentInPage(new OatCookieConsent("cookies"));
-
-        // when
-        tester.clickLink("cookies:accept");
-
-        // then
-        Cookie cookie = consentCookie();
-        assertThat(cookie.getValue()).isEqualTo("accepted");
-        assertThat(cookie.getAttribute("SameSite")).isNull();
     }
 
     @Test

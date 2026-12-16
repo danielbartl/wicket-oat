@@ -164,7 +164,7 @@ public class OatEditableColumn<T, S, V> extends LambdaColumn<T, S> {
             form.add(AttributeModifier.replace("data-oat-escape", "cancel"));
             editor.add(form);
 
-            TextField<V> input = new TextField<>("input", new IModel<>() {
+            TextField<V> input = new TextField<V>("input", new IModel<V>() {
                 @Override
                 public V getObject() {
                     return getter.apply(row.getObject());
@@ -174,7 +174,18 @@ public class OatEditableColumn<T, S, V> extends LambdaColumn<T, S> {
                 public void setObject(V value) {
                     setter.accept(row.getObject(), value);
                 }
-            }, type);
+            }, type) {
+                @Override
+                protected void onComponentTag(ComponentTag tag) {
+                    super.onComponentTag(tag);
+                    // Since Wicket 11 a text field writes these by itself: the browser would
+                    // block the save with its own message before the cell's error could
+                    // show, and the column header is no placeholder
+                    tag.remove("required");
+                    tag.remove("pattern");
+                    tag.remove("placeholder");
+                }
+            };
             input.setOutputMarkupId(true);
             input.setRequired(required);
             input.setLabel(getDisplayModel());

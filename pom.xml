@@ -44,13 +44,13 @@
 	</modules>
 
 	<properties>
-		<maven.compiler.release>17</maven.compiler.release>
+		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-		<wicket.version>10.11.0</wicket.version>
+		<wicket.version>11.1.0</wicket.version>
 		<!-- Only used by wicket-oat-examples; the library itself doesn't depend on Spring -->
-		<spring-boot.version>4.0.3</spring-boot.version>
+		<spring-boot.version>4.2.0</spring-boot.version>
 		<spring-modulith.version>2.0.3</spring-modulith.version>
 		<!-- Version of the vendored Oat UI CSS/JS (https://github.com/knadh/oat) in
 		     wicket-oat-core/src/main/resources/.../components/{oat.min.css,oat.min.js}.

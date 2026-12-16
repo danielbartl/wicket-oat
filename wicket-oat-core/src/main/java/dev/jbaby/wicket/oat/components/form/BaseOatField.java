@@ -162,6 +162,7 @@ public abstract class BaseOatField<T, C extends FormComponent<T>, F extends Base
                 @Override
                 public void onComponentTag(Component component, ComponentTag tag) {
                     super.onComponentTag(component, tag);
+                    removeNativeValidation(tag);
                     // Only on a control: the tag of an input made of several, such as a
                     // FormComponentPanel's <div>, has no role these attributes belong to, and
                     // its own inputs carry them
@@ -180,6 +181,22 @@ public abstract class BaseOatField<T, C extends FormComponent<T>, F extends Base
             add(input);
         }
         return input;
+    }
+
+    /*
+     * Since Wicket 11 a text component writes "required", "pattern" and its label as
+     * "placeholder" by itself. The first two would make the browser block the submit with its
+     * own message, before Wicket's validation could show one inline, and the label is shown
+     * already. A placeholder of the field's own, from setPlaceholder, is added after this.
+     */
+    private void removeNativeValidation(ComponentTag tag) {
+        tag.remove("required");
+        tag.remove("pattern");
+        IModel<String> label = input.getLabel();
+        String placeholder = tag.getAttribute("placeholder");
+        if (placeholder != null && label != null && placeholder.equals(label.getObject())) {
+            tag.remove("placeholder");
+        }
     }
 
     // An element that takes a value: a form control, or one with a role such as radiogroup

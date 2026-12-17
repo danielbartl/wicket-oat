@@ -1068,6 +1068,9 @@ WicketOats.install(this).setAddResources(false);
 WicketOats.renderResources(response);
 ```
 
+A theme's or a skin's stylesheet is then added on its own, and Oat's CSS has to come
+before it in the page's head.
+
 ## Forms
 
 Oat form fields (`OatTextField`, `OatDropdownChoice`, `OatSwitch`, ...) wrap a
@@ -1278,8 +1281,9 @@ light and its dark colour in `light-dark()`, so it follows the mode:
 
 Register it with its stylesheet, as above, and Oat adds it to the pages that use it, or
 without one (`new OatTheme("brand", "Brand")`) when the rules are in a stylesheet your
-pages have anyway. Printed pages are light in every theme and mode, because paper is
-white. To keep the choices somewhere else - only in the session, or in a user profile -
+pages have anyway. What a theme leaves out is Oat's, also in a part pinned to it on a
+page in another theme, and the page's skin shapes that part too. Printed pages are light
+in every theme and mode, because paper is white. To keep the choices somewhere else - only in the session, or in a user profile -
 pass an `OatPreferenceStore` to `setSkinStore(...)`, `setThemeStore(...)` or
 `setModeStore(...)` (`SessionPreferenceStore` is built in).
 

@@ -4,7 +4,8 @@
  * The values follow shadcn/ui's Nova style, through Shadleaf's and Shadwick's skins (Apache-2.0,
  * see NOTICE). The rules that read them are in skin.css, which comes before this file.
  */
-[data-skin="nova"] {
+[data-skin="nova"],
+[data-skin="nova"] [data-theme] {
     --skin-control-height: 2rem;
     --skin-control-radius: var(--radius-large);
     --skin-card-padding: 1rem;

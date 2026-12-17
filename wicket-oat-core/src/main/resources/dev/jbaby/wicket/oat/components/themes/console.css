@@ -1,7 +1,8 @@
 /*
   Console: a monospace font from the visitor's system and a green accent, then a few rules of
   its own: capital labels on buttons and badges, square badges, a heavier frame around cards
-  and a bar at the start of each alert.
+  and a bar at the start of each alert. The rules stop at a part pinned to another theme
+  (the :where() at their end, which adds nothing to their weight).
 
   Ported from Shadwick's example theme (shadcn/ui's tokens) to Oat's: each colour is
   light-dark(<light>, <dark>), so it follows the mode (OatMode). The chart colours stay
@@ -31,22 +32,22 @@
 }
 
 /* Capital labels, as on a terminal's status line */
-[data-theme="console"] :is(button, [type=submit], [type=reset], [type=button], a.button, .badge) {
+[data-theme="console"] :is(button, [type=submit], [type=reset], [type=button], a.button, .badge):where(:not([data-theme]:not([data-theme="console"]), [data-theme]:not([data-theme="console"]) *)) {
     text-transform: uppercase;
     letter-spacing: .06em;
 }
 
 /* Square badges */
-[data-theme="console"] .badge {
+[data-theme="console"] .badge:where(:not([data-theme]:not([data-theme="console"]), [data-theme]:not([data-theme="console"]) *)) {
     border-radius: 0;
 }
 
 /* A heavier frame around cards, in place of the skin's border and shadow */
-[data-theme="console"] .card {
+[data-theme="console"] .card:where(:not([data-theme]:not([data-theme="console"]), [data-theme]:not([data-theme="console"]) *)) {
     box-shadow: 0 0 0 2px var(--border);
 }
 
 /* A bar at the start of every alert, in the colour of its text */
-[data-theme="console"] [role=alert] {
+[data-theme="console"] [role=alert]:where(:not([data-theme]:not([data-theme="console"]), [data-theme]:not([data-theme="console"]) *)) {
     border-inline-start: 4px solid currentColor;
 }

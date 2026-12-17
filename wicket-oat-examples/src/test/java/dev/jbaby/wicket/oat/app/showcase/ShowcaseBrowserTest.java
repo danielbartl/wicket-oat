@@ -10,6 +10,7 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.Cookie;
 import com.microsoft.playwright.options.ForcedColors;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import dev.jbaby.wicket.oat.OatSkin;
@@ -18,6 +19,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -163,6 +165,29 @@ class ShowcaseBrowserTest {
         // then
         assertThat(tabbing.controls()).as("controls tabbed through").isPositive();
         assertThat(tabbing.withoutAVisibleFocus()).as("controls without a visible focus (" + look + ")").isEmpty();
+    }
+
+    @Test
+    void givenThePageInLyraOnConsoleDark_whenTheAppearancePageIsOpened_thenTheCardPinnedToHarborHasHarborsLookInLyrasShapes() {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        context.addCookies(List.of(
+                new Cookie("oat-skin", "lyra").setUrl(origin()),
+                new Cookie("oat-theme", "console").setUrl(origin()),
+                new Cookie("oat-mode", "dark").setUrl(origin())));
+
+        // when
+        page.navigate(origin() + "/appearance");
+        Locator harbor = page.locator(".card[data-theme=harbor]");
+        Locator lightCard = page.locator(".card[data-mode=light]");
+
+        // then: Console's font and rules stay outside the card, and Lyra's square corners inside it
+        assertThat(lightCard.locator("button").evaluate("el => getComputedStyle(el).textTransform"))
+                .as("a button in the page's own theme").isEqualTo("uppercase");
+        assertThat(harbor.evaluate("el => getComputedStyle(el).fontFamily")).asString().doesNotContain("monospace");
+        assertThat(harbor.locator("button").evaluate("el => getComputedStyle(el).textTransform")).isEqualTo("none");
+        assertThat(harbor.evaluate("el => getComputedStyle(el).boxShadow")).asString().doesNotContain("0px 0px 0px 2px");
+        assertThat(harbor.evaluate("el => getComputedStyle(el).borderTopLeftRadius")).isEqualTo("0px");
     }
 
     @ParameterizedTest(name = "{0}px wide")
@@ -366,7 +391,11 @@ class ShowcaseBrowserTest {
     }
 
     private String url(String query) {
-        return "http://localhost:" + port + "/showcase?" + query;
+        return origin() + "/showcase?" + query;
+    }
+
+    private String origin() {
+        return "http://localhost:" + port;
     }
 
     private static List<String> describe(List<Rule> violations) {

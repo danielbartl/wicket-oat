@@ -153,6 +153,19 @@ class OatThemeTest {
     }
 
     @Test
+    void givenAddingOatsResourcesTurnedOff_whenAPageWithATagPinnedToConsoleRenders_thenOnlyConsolesStylesheetIsAdded() {
+        // given: the application adds Oat's CSS itself, where it wants it
+        OatSettings.get(tester.getApplication()).setAddResources(false);
+
+        // when
+        tester.startPage(PinnedPage.class);
+
+        // then
+        assertThat(tester.getLastResponseAsString()).contains("themes/console")
+                .doesNotContain("oat.min.css").doesNotContain("themes.css").doesNotContain("wicket-oat.css");
+    }
+
+    @Test
     void givenAThemeOfItsOwnWithAStylesheet_whenChosenAndAPageRenders_thenItsStylesheetIsOnThePage() {
         // given
         OatTheme brand = new OatTheme("brand", "Brand", null, new CssResourceReference(OatThemeTest.class, "brand.css"));

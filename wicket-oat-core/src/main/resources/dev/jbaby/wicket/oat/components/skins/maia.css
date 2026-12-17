@@ -4,7 +4,8 @@
  * The values follow shadcn/ui's Maia style, through Shadleaf's and Shadwick's skins (Apache-2.0,
  * see NOTICE). The rules that read them are in skin.css, which comes before this file.
  */
-[data-skin="maia"] {
+[data-skin="maia"],
+[data-skin="maia"] [data-theme] {
     --skin-control-radius: 2rem;
     --skin-button-padding: .75rem;
     --skin-field-padding: .75rem;

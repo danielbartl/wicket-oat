@@ -5,7 +5,8 @@
  * The values follow shadcn/ui's Luma style, through Shadleaf's and Shadwick's skins (Apache-2.0,
  * see NOTICE). The rules that read them are in skin.css, which comes before this file.
  */
-[data-skin="luma"] {
+[data-skin="luma"],
+[data-skin="luma"] [data-theme] {
     --skin-control-radius: 2rem;
     --skin-field-radius: 1.5rem;
     --skin-button-padding: .75rem;

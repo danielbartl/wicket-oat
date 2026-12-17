@@ -5,7 +5,8 @@
  * The values follow shadcn/ui's Rhea style, through Shadleaf's and Shadwick's skins (Apache-2.0,
  * see NOTICE). The rules that read them are in skin.css, which comes before this file.
  */
-[data-skin="rhea"] {
+[data-skin="rhea"],
+[data-skin="rhea"] [data-theme] {
     --skin-control-height: 2rem;
     --skin-control-radius: 1rem;
     --skin-button-padding: .75rem;

@@ -5,9 +5,12 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -24,9 +27,11 @@ class OatCssTest {
             "--(background|foreground|card|primary|secondary|muted|faint|accent|danger|success|warning|border|input|ring)(-foreground)?"
                     + "|--shadow-[a-z]+");
 
-    private static final String DEFAULT_THEME = "[data-theme=\"default\"] {";
+    private static final String DEFAULT_THEME = ":where([data-theme]) {";
 
     private static final List<String> THEMES = List.of("harbor", "paper", "console");
+
+    private static final List<String> SKINS = List.of("vega", "lyra", "nova", "maia", "mira", "luma", "rhea", "sera", "sketch");
 
     @Test
     void givenOatsDefaultThemeTokens_whenTheDefaultThemeIsRead_thenItRedeclaresEachOfThem() throws IOException {
@@ -58,6 +63,53 @@ class OatCssTest {
         // then: the radius of large parts, from which the others follow
         assertThat(defaultTheme).containsEntry("--font-sans", oats.get("--font-sans"))
                 .containsEntry("--oat-radius", oats.get("--radius-large"));
+    }
+
+    @Test
+    void givenTheBuiltInThemes_whenTheDefaultThemeIsRead_thenItGivesEveryVariableTheySetOatsValue() throws IOException {
+        // given: what the themes set, which a part pinned to one of them must not take from the page's
+        Set<String> setByThemes = new TreeSet<>();
+        for (String theme : THEMES) {
+            setByThemes.addAll(declarations(read("themes/" + theme + ".css")).keySet());
+        }
+
+        // when
+        Map<String, String> defaultTheme = defaultTheme();
+
+        // then: Oat's values, and wicket-oat.css's own tint
+        assertThat(setByThemes).contains("--font-sans", "--danger", "--oat-status-tint");
+        assertThat(defaultTheme.keySet()).containsAll(setByThemes);
+        assertThat(defaultTheme).containsEntry("--oat-status-tint", "initial");
+    }
+
+    @Test
+    void givenConsolesOwnRules_whenRead_thenEachStopsAtAPartPinnedToAnotherTheme() throws IOException {
+        // given
+        String css = read("themes/console.css").replaceAll("(?s)/\\*.*?\\*/", "");
+
+        // when
+        List<String> rules = Pattern.compile("([^{}]+)\\{").matcher(css).results()
+                .map(match -> match.group(1).trim())
+                .filter(selector -> !selector.equals("[data-theme=\"console\"]"))
+                .toList();
+
+        // then
+        assertThat(rules).hasSize(4).allSatisfy(selector -> assertThat(selector).endsWith(
+                ":where(:not([data-theme]:not([data-theme=\"console\"]), [data-theme]:not([data-theme=\"console\"]) *))"));
+    }
+
+    @Test
+    void givenTheBuiltInSkins_whenTheirStylesheetsAreRead_thenEachSetsItsVariablesAgainOnPartsPinnedToATheme() throws IOException {
+        for (String skin : SKINS) {
+            // given
+            String css = read("skins/" + skin + ".css");
+
+            // when
+            boolean onPinnedParts = css.contains("[data-skin=\"" + skin + "\"],\n[data-skin=\"" + skin + "\"] [data-theme] {");
+
+            // then: a part pinned to a theme keeps the page's skin, its corners and its font
+            assertThat(onPinnedParts).as(skin).isTrue();
+        }
     }
 
     @Test
@@ -99,7 +151,7 @@ class OatCssTest {
 
             // when
             List<String> selectors = Pattern.compile("([^{}]+)\\{").matcher(css).results()
-                    .flatMap(match -> Stream.of(match.group(1).split(",(?![^()]*\\))")))
+                    .flatMap(match -> selectorsIn(match.group(1)))
                     .map(String::trim)
                     .toList();
 
@@ -124,7 +176,7 @@ class OatCssTest {
 
     @Test
     void givenTheBuiltInSkins_whenTheirStylesheetsAreRead_thenEveryRuleIsScopedToItsOwnSkin() throws IOException {
-        for (String skin : List.of("vega", "lyra", "nova", "maia", "mira", "luma", "rhea", "sera", "sketch")) {
+        for (String skin : SKINS) {
             // given
             String css = read("skins/" + skin + ".css").replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("(?s)@font-face\\s*\\{.*?}", "");
 
@@ -132,7 +184,7 @@ class OatCssTest {
             List<String> selectors = Pattern.compile("([^{};]+)\\{").matcher(css).results()
                     .map(match -> match.group(1).trim())
                     .filter(selector -> !selector.startsWith("@layer"))
-                    .flatMap(selector -> Stream.of(selector.split(",(?![^()]*\\))")))
+                    .flatMap(OatCssTest::selectorsIn)
                     .map(String::trim)
                     .toList();
 
@@ -151,7 +203,7 @@ class OatCssTest {
         List<String> selectors = Pattern.compile("([^{};]+)\\{").matcher(css).results()
                 .map(match -> match.group(1).trim())
                 .filter(selector -> !selector.startsWith("@layer"))
-                .flatMap(selector -> Stream.of(selector.split(",(?![^()]*\\))")))
+                .flatMap(OatCssTest::selectorsIn)
                 .map(String::trim)
                 .toList();
 
@@ -188,6 +240,26 @@ class OatCssTest {
 
     private static String layerNames(String layerStatement) {
         return layerStatement.replaceAll("^@layer |[;{]$| ", "");
+    }
+
+    /** The selectors of a list, split at its commas but not at those inside :is(), :where() or :not(). */
+    private static Stream<String> selectorsIn(String list) {
+        List<String> selectors = new ArrayList<>();
+        int depth = 0;
+        int start = 0;
+        for (int i = 0; i < list.length(); i++) {
+            char c = list.charAt(i);
+            if (c == '(') {
+                depth++;
+            } else if (c == ')') {
+                depth--;
+            } else if (c == ',' && depth == 0) {
+                selectors.add(list.substring(start, i));
+                start = i + 1;
+            }
+        }
+        selectors.add(list.substring(start));
+        return selectors.stream();
     }
 
     private static Map<String, String> declarations(String block) {

@@ -21,12 +21,16 @@
 }
 
 /**
- * The Default theme: Oat's own colours. Oat defines them only on :root, so a component
- * pinned to Default (Oat.Behaviors.theme(OatTheme.DEFAULT)) inside a page using another
- * theme would inherit that theme's. Re-declare Oat's defaults (keep them in sync with
- * oat.min.css when updating Oat). The corners come from --oat-radius (wicket-oat.css).
+ * The Default theme: Oat's own colours, font and corners, declared on every element with a
+ * theme. Oat defines them only on :root, so a component pinned to Default
+ * (Oat.Behaviors.theme(OatTheme.DEFAULT)) inside a page using another theme would inherit
+ * that theme's. For a part pinned to another theme they are the starting point, so that
+ * whatever its theme leaves out is Oat's, not the page theme's. In :where(), which counts
+ * for nothing, so every theme's own [data-theme="..."] block wins wherever it is loaded.
+ * Keep them in sync with oat.min.css when updating Oat. The corners come from --oat-radius
+ * (wicket-oat.css); initial puts --oat-status-tint back to the tint wicket-oat.css uses.
  **/
-[data-theme="default"] {
+:where([data-theme]) {
     --background: light-dark(#fff, #09090b);
     --foreground: light-dark(#262626, #e5e5e5);
     --card: light-dark(#fff, #18181b);
@@ -54,17 +58,22 @@
     --shadow-large: 0 2px 4px -1px rgb(0 0 0 / .1), 0 10px 20px -8px rgb(0 0 0 / .22);
     --font-sans: system-ui, sans-serif;
     --oat-radius: .5rem;
+    --oat-status-tint: initial;
 }
 
 /*
- * Text in a component pinned to a theme or a mode follows its colours, not the page's
- * (body sets the page's). In Oat's lowest layer, so components that set their own color
+ * Text in a component pinned to a theme or a mode follows its colours and font, not the
+ * page's (body sets the page's). In Oat's lowest layer, so components that set their own color
  * (cards, buttons) still win.
  */
 @layer theme {
     [data-theme]:not(html),
     [data-mode]:not(html) {
         color: var(--foreground);
+    }
+
+    [data-theme]:not(html) {
+        font-family: var(--font-sans);
     }
 }
 

@@ -5,7 +5,8 @@
  * The values follow shadcn/ui's Sera style, through Shadleaf's and Shadwick's skins (Apache-2.0,
  * see NOTICE). The rules that read them are in skin.css, which comes before this file.
  */
-[data-skin="sera"] {
+[data-skin="sera"],
+[data-skin="sera"] [data-theme] {
     --radius-small: 0;
     --radius-medium: 0;
     --radius-large: 0;

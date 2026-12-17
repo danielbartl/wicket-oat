@@ -5,6 +5,10 @@
  * file before the skin's own; with the OAT skin neither is on the page, so Oat looks as
  * it always has.
  *
+ * A skin sets its variables again on each part pinned to a theme ([data-skin="<name>"]
+ * [data-theme]), which starts from Oat's own values (themes.css), so such a part keeps the
+ * page's skin: its corners, its font.
+ *
  * The rules are in Oat's components layer, after Oat's own, so they win over Oat's base
  * rules for the same elements, while Oat's more specific ones (button sizes, tabs, a
  * badge's button) and Wicket Oat's own, which are not in a layer, still win over them.

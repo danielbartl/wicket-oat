@@ -41,7 +41,7 @@ OatTheme theme = OatTheme.current();  // the stored choice if registered, else t
 ## Applying them
 - `OatAppLayout` applies all three to `<html>` automatically.
 - With your own base page: `add(new OatHtml("html"))` on `<html wicket:id="html">`. It sets `data-skin`, `data-theme`, `data-mode`, `data-density` and `lang`, adds the stylesheets, and is transparent, so the page's components can sit anywhere inside it.
-- `Oat.Behaviors.theme(OatTheme.HARBOR)` pins one component to a theme, `Oat.Behaviors.mode(OatMode.LIGHT)` to a mode, whatever the user chose. A skin is for the whole page.
+- `Oat.Behaviors.theme(OatTheme.HARBOR)` pins one component to a theme, `Oat.Behaviors.mode(OatMode.LIGHT)` to a mode, whatever the user chose. Such a part starts from Oat's own values, so it takes nothing from the page's theme, and keeps the page's skin. A skin is for the whole page.
 
 ## Density
 Independent of skin and theme: `OatSettings.setDensity(OatDensity.COMPACT)` tightens spacing and body text app-wide (`DEFAULT` otherwise). `OatAppLayout` sets it as `data-density` on `<html>`. `Oat.Behaviors.density(OatDensity.COMPACT)` makes one component compact, e.g. a large table; `Oat.Behaviors.density(OatDensity.DEFAULT)` keeps one part at Oat's own spacing in a compact app.

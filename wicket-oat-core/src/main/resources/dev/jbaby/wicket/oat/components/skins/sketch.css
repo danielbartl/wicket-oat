@@ -34,7 +34,8 @@
  * The shapes: elliptical corners of uneven sizes, which the browser scales down to fit the
  * box, so one shape wobbles differently on a wide button, a tall card and a square.
  */
-[data-skin="sketch"] {
+[data-skin="sketch"],
+[data-skin="sketch"] [data-theme] {
     --font-sans: "Balsamiq Sans", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive;
     --sketch-shape: 255px 15px 225px 15px / 15px 225px 15px 255px;
     --sketch-shape-alt: 15px 255px 15px 225px / 225px 15px 255px 15px;

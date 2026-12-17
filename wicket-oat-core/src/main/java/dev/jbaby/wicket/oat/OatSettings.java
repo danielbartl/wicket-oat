@@ -150,7 +150,9 @@ public class OatSettings implements Serializable {
 
     /**
      * Whether Oat's CSS and JS are added to every page (the default). Turn it off to add
-     * them yourself with {@link WicketOats#renderResources} only where Oat is used.
+     * them yourself with {@link WicketOats#renderResources} only where Oat is used. A
+     * theme's or a skin's stylesheet is then added on its own, and Oat's CSS must come
+     * before it in the page's head.
      */
     public OatSettings setAddResources(boolean addResources) {
         this.addResources = addResources;

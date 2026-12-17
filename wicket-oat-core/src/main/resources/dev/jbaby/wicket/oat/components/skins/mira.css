@@ -4,7 +4,8 @@
  * The values follow shadcn/ui's Mira style, through Shadleaf's and Shadwick's skins (Apache-2.0,
  * see NOTICE). The rules that read them are in skin.css, which comes before this file.
  */
-[data-skin="mira"] {
+[data-skin="mira"],
+[data-skin="mira"] [data-theme] {
     --skin-control-height: 1.75rem;
     --skin-control-text: var(--text-8);
     --skin-field-text: var(--text-7);

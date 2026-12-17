@@ -1,8 +1,8 @@
 # Wicket Oat
 
-> A themeable UI component library for Apache Wicket 10 (Java 17+), built on the Oat CSS library. Components are plain Wicket components: Java objects bound to models, each attached to a tag in the page's HTML by `wicket:id`, rendered on the server. Not React, not Thymeleaf, not Bootstrap.
+> A themeable UI component library for Apache Wicket 11 (Java 21+), built on the Oat CSS library. Components are plain Wicket components: Java objects bound to models, each attached to a tag in the page's HTML by `wicket:id`, rendered on the server. Not React, not Thymeleaf, not Bootstrap.
 
-These docs describe Wicket Oat 0.7.0 (`dev.jbaby:wicket-oat-core:0.7.0`), for Apache Wicket 10. The links point at the files of that release's tag.
+These docs describe Wicket Oat 0.8.0 (`dev.jbaby:wicket-oat-core:0.8.0`), for Apache Wicket 11. The links point at the files of that release's tag.
 
 ## Rules agents most often get wrong
 
@@ -20,7 +20,7 @@ These docs describe Wicket Oat 0.7.0 (`dev.jbaby:wicket-oat-core:0.7.0`), for Ap
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/README.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/README.md
 
 # Wicket Oat
 
@@ -32,15 +32,15 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 
 <table>
   <tr>
-    <td width="77%"><a href="docs/screenshots/customer.png"><img src="docs/screenshots/customer.png" alt="A customer page in the Business theme: a page header with a breadcrumb and a split button, key figures, the customer's details and a timeline of recent activity"></a><br><sub>A detail page: header, key figures, details and a timeline (Business theme)</sub></td>
+    <td width="77%"><a href="docs/screenshots/customer.png"><img src="docs/screenshots/customer.png" alt="A customer page with the Vega skin and the Harbor theme: a page header with a breadcrumb and a split button, key figures, the customer's details and a timeline of recent activity"></a><br><sub>A detail page: header, key figures, details and a timeline (Vega skin, Harbor theme)</sub></td>
     <td width="23%"><a href="docs/screenshots/phone.png"><img src="docs/screenshots/phone.png" alt="A phone app listing who is out today and who is away soon, with a bottom tab bar"></a><br><sub>A phone app with a bottom tab bar</sub></td>
   </tr>
 </table>
 <table>
   <tr>
     <td width="33%"><a href="docs/screenshots/reports.png"><img src="docs/screenshots/reports.png" alt="A reports page with stat cards and sparklines, a bar chart and a line chart"></a><br><sub>Charts and key figures, rendered on the server</sub></td>
-    <td width="33%"><a href="docs/screenshots/products-dark.png"><img src="docs/screenshots/products-dark.png" alt="A products table in the Business Dark theme with search, New, Columns and Export CSV, sortable columns, expandable rows and paging"></a><br><sub>A CRUD data table (Business Dark theme)</sub></td>
-    <td width="33%"><a href="docs/screenshots/inbox-midnight.png"><img src="docs/screenshots/inbox-midnight.png" alt="An inbox in the Midnight theme with a menu bar, a list of messages and the open message beside it"></a><br><sub>A menu bar and a split layout (Midnight theme)</sub></td>
+    <td width="33%"><a href="docs/screenshots/products-dark.png"><img src="docs/screenshots/products-dark.png" alt="A products table with the Nova skin in dark mode, with search, New, Columns and Export CSV, sortable columns, expandable rows and paging"></a><br><sub>A CRUD data table (Nova skin, dark mode)</sub></td>
+    <td width="33%"><a href="docs/screenshots/inbox-console.png"><img src="docs/screenshots/inbox-console.png" alt="An inbox with the Lyra skin and the Console theme in dark mode, with a menu bar, a list of messages and the open message beside it"></a><br><sub>A menu bar and a split layout (Lyra skin, Console theme, dark)</sub></td>
   </tr>
 </table>
 
@@ -50,8 +50,8 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 
 - **Wicket-Style API:** Plain Wicket components, created with `new` and bound to models. Components driven by a callback also have lambda factories, like Wicket's own `AjaxLink.onClick(...)`: `OatButton.onClick("save", "Save", target -> ...)`.
 - **Modern Design:** Beautifully designed components like Buttons, Cards, Modals, and more.
-- **Themeable:** Built-in support for multiple themes (Light, Dark, Midnight, Nord, etc.) that can be switched dynamically.
-- **Wicket 10+:** Fully compatible with Apache Wicket 10, on Java 17 or newer.
+- **Skins, themes and modes:** Ten skins (Oat's own look and nine after shadcn/ui's styles), four themes and light, dark or the system's mode, each chosen apart from the others and switched per user.
+- **Wicket 11:** Built for Apache Wicket 11, on Java 21 or newer.
 - **Spring Boot Integration:** Seamless integration with Spring Boot applications.
 - **Comprehensive Component Set:** Includes everything from basic buttons to complex data tables.
 - **Accessibility Checks:** In development mode, a button without an accessible name (such as an icon-only button without an `aria-label`) fails to render, with a message saying how to fix it, so tests and local runs catch it before your users do.
@@ -69,7 +69,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>dev.jbaby</groupId>
     <artifactId>wicket-oat-core</artifactId>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
 </dependency>
 ```
 
@@ -316,8 +316,7 @@ over the page (toasts, the cookie banner, a context menu). The main area and
 table row isn't split across two sheets. Put what the paper needs, such as a title or
 a date, in the page itself rather than in the top bar.
 
-Paper is white, so the dark themes print in the light palette (see
-[Custom themes](#theming) for a dark theme of your own). Hide your own screen-only
+Paper is white, so pages print in light mode, whatever the user chose. Hide your own screen-only
 parts, such as a row of buttons above an invoice, with the `oat-screen-only` class:
 
 ```html
@@ -1093,6 +1092,9 @@ WicketOats.install(this).setAddResources(false);
 WicketOats.renderResources(response);
 ```
 
+A theme's or a skin's stylesheet is then added on its own, and Oat's CSS has to come
+before it in the page's head.
+
 ## Forms
 
 Oat form fields (`OatTextField`, `OatDropdownChoice`, `OatSwitch`, ...) wrap a
@@ -1243,44 +1245,81 @@ and `oat-divider` draws a line across with a word in the middle:
 Anything beyond that belongs in your own stylesheet, using Oat's CSS variables
 (`var(--space-4)`, `var(--primary)`, ...) so it follows the current theme.
 
-## Theming
+## Appearance
 
-Wicket Oat ships 19 themes, and `OatAppLayout` applies the current user's theme
-as the `data-theme` attribute on `<html>`. The choice is kept in a cookie
-(cached in the session), so it survives the session and works with any session
-class:
+Three choices make up how a page looks, each made apart from the others, and every
+combination works:
+
+- the **skin**, the shapes: corners, control heights, type sizes, borders, shadows,
+  the focus ring and label style. `OatSkin.OAT`, Oat UI's own look, is the default;
+  nine more follow shadcn/ui's styles: `VEGA` (its classic look), `LYRA` (boxy and
+  sharp), `NOVA` (compact), `MAIA` (soft and rounded), `MIRA` (dense), `LUMA` (round
+  and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals,
+  underlined fields) and `SKETCH` (hand-drawn, for mockups, with the Balsamiq Sans font).
+- the **theme**, the colours and the font: `OatTheme.DEFAULT` (Oat's own neutral
+  colours), `HARBOR` (navy and slate, rounder corners), `PAPER` (warm paper and a serif
+  font) and `CONSOLE` (a monospace font, a green accent, capital labels).
+- the **mode**: `OatMode.LIGHT`, `DARK`, or `SYSTEM`, the default, which follows the
+  operating system's setting, also when it changes, without a script.
+
+`OatAppLayout` applies the current user's choices as `data-skin`, `data-theme` and
+`data-mode` on `<html>`, and adds the skin's and the theme's stylesheets to the page;
+with Oat's own look and colours there are none to add. The choices are kept in cookies
+(`oat-skin`, `oat-theme` and `oat-mode`, cached in the session), so they survive the
+session and work with any session class:
 
 ```java
-// In WebApplication.init(): defaults, and custom themes defined in your CSS
+// In WebApplication.init(): defaults, and a custom theme
 WicketOats.install(this)
-        .setDefaultTheme(OatTheme.LIGHT)                 // or null to follow the browser
-        .addTheme(new OatTheme("brand", "Brand", "🏷️"));
+        .setDefaultSkin(OatSkin.VEGA)
+        .setDefaultTheme(OatTheme.HARBOR)
+        .setDefaultMode(OatMode.SYSTEM)
+        .addTheme(new OatTheme("brand", "Brand", "🏷️",
+                new CssResourceReference(App.class, "brand.css")));
 
 // Anywhere during a request
-OatTheme.setCurrent(OatTheme.NORD);
+OatSkin.setCurrent(OatSkin.SERA);
+OatTheme.setCurrent(OatTheme.PAPER);
+OatMode.setCurrent(OatMode.DARK);
 OatTheme theme = OatTheme.current();
 
-// A picker for all registered themes, and a component pinned to one theme
-add(new OatThemeSwitcher("themes"));
-card.add(Oat.Behaviors.theme(OatTheme.LIGHT));
+// Pickers for each choice, and parts pinned to a theme or a mode
+add(new OatSkinSwitcher("skins"), new OatThemeSwitcher("themes"), new OatModeSwitcher("modes"));
+card.add(Oat.Behaviors.theme(OatTheme.HARBOR));
+preview.add(Oat.Behaviors.mode(OatMode.LIGHT));
 ```
 
-A custom theme is a `[data-theme="brand"] { --background: ...; --primary: ...; }`
-block overriding Oat's CSS variables. The built-in dark themes print in Oat's light
-palette, because paper is white; give a dark theme of your own the same treatment
-with an `@media print { [data-theme="brand"] { color-scheme: light; --background: #fff; --foreground: #262626; ... } }`
-rule (`themes.css` has the full palette to copy). To keep the choice somewhere else - only in
-the session, or in a user profile - pass an `OatThemeStore` to
-`setThemeStore(...)` (`SessionThemeStore` is built in).
+A custom theme sets Oat's colour variables for its `data-theme` value, each with its
+light and its dark colour in `light-dark()`, so it follows the mode:
 
-The built-in themes meet WCAG AA's 4.5:1 contrast. For a dark theme of your own whose cards
+```css
+[data-theme="brand"] {
+    --background: light-dark(#ffffff, #0b1d2e);
+    --foreground: light-dark(#0b2a42, #d6e9f8);
+    --primary: light-dark(#0e7490, #2fb3c9);
+    --primary-foreground: light-dark(#ffffff, #0b1d2e);
+    --oat-radius: .75rem;   /* optional: the corners of cards, from which the others follow */
+    --font-sans: "Inter", system-ui, sans-serif;   /* optional */
+}
+```
+
+Register it with its stylesheet, as above, and Oat adds it to the pages that use it, or
+without one (`new OatTheme("brand", "Brand")`) when the rules are in a stylesheet your
+pages have anyway. What a theme leaves out is Oat's, also in a part pinned to it on a
+page in another theme, and the page's skin shapes that part too. Printed pages are light
+in every theme and mode, because paper is white. To keep the choices somewhere else - only in the session, or in a user profile -
+pass an `OatPreferenceStore` to `setSkinStore(...)`, `setThemeStore(...)` or
+`setModeStore(...)` (`SessionPreferenceStore` is built in).
+
+The built-in skins and themes meet WCAG AA in light and dark mode: the browser checks run
+axe-core over every component with each of them. For a theme of your own whose dark cards
 aren't near-black, the success, warning and danger badges and alerts may need a lighter
 tint of their color behind their text: set it with `--oat-status-tint: 15%;` (Oat's default
 is 30% for badges and 20% for alerts).
 
 Without `OatAppLayout`, e.g. in a base page of your own, put an `OatHtml` on the
-`<html>` tag. It sets the theme, the density and the page's language, as the
-layouts do:
+`<html>` tag. It sets the skin, the theme, the mode, the density and the page's language,
+as the layouts do:
 
 ```java
 public abstract class BasePage extends WebPage {
@@ -1290,22 +1329,14 @@ public abstract class BasePage extends WebPage {
 }
 ```
 
-### Built-in Themes:
-`DARK`, `LIGHT`, `MIDNIGHT`, `NORD`, `EVERFOREST`, `TOKYO_NIGHT`, `ROSE_PINE_DAWN`, `ROYAL`, `CLAY`, `CATPPUCCIN_MOCHA`, `CATPPUCCIN_LATTE`, `MATERIAL`, `DAISY`, `ULTRAVIOLET`, `HALLOWEEN`, `XMAS`, `WIREFRAME`, `BUSINESS`, `BUSINESS_DARK`.
-
-`BUSINESS` and `BUSINESS_DARK` are a sober light/dark pair for line-of-business
-apps: neutral surfaces, a corporate-blue primary, status colors that meet WCAG AA
-contrast, tighter corner radii, and tabular figures in tables.
-
 ### Density
 
-Independent of the theme, `OatDensity.COMPACT` tightens Oat's spacing scale and
+Independent of the skin and the theme, `OatDensity.COMPACT` tightens Oat's spacing scale and
 uses smaller body text, for data-heavy apps with many forms and tables.
 `OatAppLayout` applies it as `data-density` on `<html>`:
 
 ```java
 WicketOats.install(this)
-        .setDefaultTheme(OatTheme.BUSINESS)
         .setDensity(OatDensity.COMPACT);
 
 // Or only for one component, e.g. a large table on an otherwise default page
@@ -1315,7 +1346,7 @@ form.add(Oat.Behaviors.density(OatDensity.DEFAULT));
 ```
 
 Without `OatAppLayout`, the `OatHtml` on your `<html>` tag applies it (see
-[Theming](#theming)).
+[Appearance](#appearance)).
 
 ## Running the Examples
 
@@ -1336,7 +1367,7 @@ The project includes an examples module `wicket-oat-examples`, which also runs a
 4. Access the demo at `http://localhost:8080/`.
 
 `http://localhost:8080/showcase` shows every component on one page, as the website does,
-and `?theme=nord` in any theme. The browser checks run over it (see
+and `?skin=lyra&theme=console&mode=dark` in any skin, theme and mode. The browser checks run over it (see
 [CONTRIBUTING.md](CONTRIBUTING.md#the-showcase-and-the-browser-checks)).
 
 ### Deploying the Examples
@@ -1385,8 +1416,8 @@ library to [Context7](https://context7.com).
 
 ## Requirements
 
-- Java 17 or higher
-- Apache Wicket 10.11.0+
+- Java 21 or higher
+- Apache Wicket 11.1.0+
 - Maven
 
 ## License
@@ -1395,14 +1426,16 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 It bundles [Oat UI](https://github.com/knadh/oat) by Kailash Nadh, also MIT
 licensed - see [LICENSE-oat.txt](wicket-oat-core/src/main/resources/META-INF/LICENSE-oat.txt).
+The skins and themes follow shadcn/ui's styles through Shadleaf and Shadwick, and the
+Sketch skin bundles the Balsamiq Sans font (SIL Open Font License) - see [NOTICE](NOTICE).
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/SKILL.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/SKILL.md
 
 ---
 name: wicket-oat
-description: Support for the Wicket Oat UI library — a themeable Java/Apache Wicket component library (buttons, forms, cards, dialogs, drawers, tabs, toasts, badges, filter chips, a user menu, dark/light themes, etc.). Use whenever writing or modifying Apache Wicket pages/components in this project: adding UI elements, building forms, styling an existing Wicket component, showing toasts or alerts, or switching/defining themes — even if the user doesn't mention "Oat" by name. Covers the components (constructors, and lambda factories like OatButton.onClick for callback-driven ones) and Oat.Behaviors (Oat styling for any Wicket component), plus the full built-in theme list and how to switch or define custom themes.
+description: Support for the Wicket Oat UI library — a themeable Java/Apache Wicket component library (buttons, forms, cards, dialogs, drawers, tabs, toasts, badges, filter chips, a user menu, skins, themes and light/dark mode, etc.). Use whenever writing or modifying Apache Wicket pages/components in this project: adding UI elements, building forms, styling an existing Wicket component, showing toasts or alerts, or switching skins/themes/modes or defining themes — even if the user doesn't mention "Oat" by name. Covers the components (constructors, and lambda factories like OatButton.onClick for callback-driven ones) and Oat.Behaviors (Oat styling for any Wicket component), plus the built-in skins and themes and how to switch them or define custom themes.
 ---
 
 # Wicket Oat Support
@@ -1456,7 +1489,7 @@ No other sizes exist (no `gap-3`, `mt-5`, `px-4`, ...). For anything else, write
 
 - [COMPONENTS.md](references/components.md): Full list of available components and form fields.
 - [BEHAVIORS.md](references/behaviors.md): Detailed guide on styling via composition.
-- [THEMING.md](references/theming.md): How to switch and define themes.
+- [THEMING.md](references/theming.md): Skins, themes and modes: how to switch them and define themes.
 
 ## Common Tasks
 
@@ -1482,7 +1515,7 @@ Oat.toast(target, "Message", OatVariant.SUCCESS, "Title");
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/references/components.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/references/components.md
 
 # Wicket Oat Components
 
@@ -1527,10 +1560,10 @@ Colors are a single `dev.jbaby.wicket.oat.OatVariant` enum everywhere (alerts, b
 - `new OatSplitLayout(id, id -> first, id -> second)`: `OatSplitLayout`, two panes, each scrolling on its own. The first is resizable with the browser's own corner handle (CSS `resize`, no JS). `setSplit(20..80 in steps of 10)` sets its starting share; `setOrientation(VERTICAL)` stacks them (28rem high by default). Below 768px they are stacked and not resizable. The factories must use the ids they are given (`first`, `second`).
 - `new OatMasterDetail<>(id, selectionModel)`: `OatMasterDetail<T>`, a list beside the selected item's details. `setMaster(id -> component)` (any component; it calls `select(target, item)` and can use `isSelected(item)`), `setDetail((id, itemModel) -> component)`; an empty state (`OatMasterDetail.empty`) while none is selected. Below 768px one shows at a time, with a Back button (`OatMasterDetail.back`, `showList(target)`); switching keeps the list's scroll position.
 - `new OatConfirmDialog(id)`: `OatConfirmDialog`, an `OatDialog` that asks before an action runs. Add one per page and call `confirm.ask(target, header, message, t -> action)` from any Ajax handler (`String` or `IModel<String>` texts; `message` may be `null`); the action runs on Confirm, at most once, and Cancel/Escape closes without running it. One dialog serves any number of buttons. The confirm button is `DANGER` by default; `setConfirmLabel`, `setCancelLabel`, `setConfirmVariant`, `setHeader` and `setBusyIndicator` return `OatConfirmDialog`, so they chain with `ask`.
-- `OatAppLayout`: (Base Page) Provides sidebar and topnav, and applies the current theme. Subclasses pass `PageParameters` (or a model) to `super(...)`; override `sidebarMenuItemsModel()` to return `MenuItem`s - `MenuItem.of(label, PageClass)` or `MenuItem.of(label, PageClass, pageParameters)`, with a `String` or `IModel<String>` (e.g. `ResourceModel`) label. `MenuItem.group(label, items...)` makes a collapsible section of links (open while one of its pages is shown; groups can't be nested), and `item.withBadge(IModel<?> | String)` adds a badge after a link's label, read on every render and hidden while `null`, empty or zero (e.g. `withBadge(() -> orders.countOpen())`). The sidebar has a markup id, so `target.add(getSidebar())` re-renders it, e.g. to update badges. Items for pages the user isn't authorized to instantiate are left out (and a group left empty), and an item is active when the page class (and its parameters, if any) match. It sets `lang` on `<html>` from the page's locale and starts with a "Skip to content" link (`OatAppLayout.skipToContent`) to `<main id="oat-main">`, shown only while focused. The title, name and menu-button label default to the `OatAppLayout.title` / `OatAppLayout.name` / `OatAppLayout.toggleMenu` resources; override `appTitleModel()`/`appNameModel()`, `newTopNavExtra(id)`, `newSidebarFooter(id)` and `newMenuLink(id, item)` (e.g. an `AjaxLink` instead of the default `BookmarkablePageLink`) to customize. In print only the page shows: the top bar, sidebar, skip link, toasts and cookie banner are left out, the main area prints in full, and the dark themes print light; mark your own screen-only parts with `class="oat-screen-only"`.
+- `OatAppLayout`: (Base Page) Provides sidebar and topnav, and applies the current skin, theme and mode. Subclasses pass `PageParameters` (or a model) to `super(...)`; override `sidebarMenuItemsModel()` to return `MenuItem`s - `MenuItem.of(label, PageClass)` or `MenuItem.of(label, PageClass, pageParameters)`, with a `String` or `IModel<String>` (e.g. `ResourceModel`) label. `MenuItem.group(label, items...)` makes a collapsible section of links (open while one of its pages is shown; groups can't be nested), and `item.withBadge(IModel<?> | String)` adds a badge after a link's label, read on every render and hidden while `null`, empty or zero (e.g. `withBadge(() -> orders.countOpen())`). The sidebar has a markup id, so `target.add(getSidebar())` re-renders it, e.g. to update badges. Items for pages the user isn't authorized to instantiate are left out (and a group left empty), and an item is active when the page class (and its parameters, if any) match. It sets `lang` on `<html>` from the page's locale and starts with a "Skip to content" link (`OatAppLayout.skipToContent`) to `<main id="oat-main">`, shown only while focused. The title, name and menu-button label default to the `OatAppLayout.title` / `OatAppLayout.name` / `OatAppLayout.toggleMenu` resources; override `appTitleModel()`/`appNameModel()`, `newTopNavExtra(id)`, `newSidebarFooter(id)` and `newMenuLink(id, item)` (e.g. an `AjaxLink` instead of the default `BookmarkablePageLink`) to customize. In print only the page shows: the top bar, sidebar, skip link, toasts and cookie banner are left out, the main area prints in full, and pages print in light mode; mark your own screen-only parts with `class="oat-screen-only"`.
 - `new OatBottomNav(id, List<BottomNavItem>)` / `new OatBottomNav(id, IModel<List<BottomNavItem>>)`: a tab bar fixed to the bottom of a phone's screen, on a `<nav>` (named "Main" by `OatBottomNav.label`; `setLabel(...)` or an `aria-label` in the markup to change it). Three to five tabs, each an icon above a short label: `BottomNavItem.of(label, PageClass[, params])` with `withIcon(Icon.sprite("symbol-id") | Icon.svg("<svg>...</svg>") | Icon.named("calendar"))` - a symbol of the page's own SVG sprite (`<svg><use href="#id"/></svg>`), trusted inline SVG (not escaped: never user input), or an `OatIcon` name; draw sprites and SVGs with `currentColor`. `withBadge(() -> count)` shows a count on the icon, hidden while `null` or 0. `asPrimary()` makes one item the bar's main action, a round Oat `a.button` (`button oat-fab`) showing only its icon (the label becomes `aria-label`; it needs an icon) and never colored as the current tab. The current tab gets `aria-current="page"` (same page class, and parameters if the item has any); `withActive(page -> ...)` replaces that rule, e.g. `page -> page instanceof TeamPage || page instanceof MemberPage`. Tabs for pages the user isn't authorized to instantiate are left out. Hidden above 768px unless `setAlwaysVisible(true)`. Override `newLink(id, item)` to return another `AbstractLink` (e.g. an `AjaxLink`). Its rules are in `wicket-oat.css`; content under it needs `padding-block-end: calc(var(--oat-bottom-nav-height) + env(safe-area-inset-bottom, 0px))`, and the viewport meta tag needs `viewport-fit=cover` for the iPhone's safe area.
 - `new OatUserMenu(id, nameModel)`: `OatUserMenu`, the signed-in user's menu for `OatAppLayout#newTopNavExtra`: picture (`setPicture(urlModel)`) or initials and name on a button named "Account: <name>" (picture only on phones), opening their name, `setDetail(model)` (e.g. email), `addLink(label, PageClass[, params]).setIcon("settings")` links (the current page's marked `aria-current`) and "Sign out". The name model returns `null` while nobody is signed in; then it shows a "Sign in" link to `setSignInPage(PageClass)` (hidden on that page), or nothing. "Sign out" (a POST from a stateless form, which also works after the session expired; refused with 403 when the browser's `Sec-Fetch-Site` says another site's page sent it) calls `signOut()` (default: `getSession().invalidate()`, which takes effect at the end of the request) and `onSignedOut()` (default: home page; go to a page with `setResponsePage(PageClass)`); override them, e.g. for Spring Security. Override `isSignedIn()` for a signed-in user without a name. The models are read once per request. Keeps pages stateless; has a markup id for `target.add(userMenu)` after an Ajax sign-in. Texts: `OatUserMenu.account`/`signIn`/`signOut`.
-- `OatMobileLayout`: (Base Page) a phone-first page: the content in `<main class="oat-mobile-main">`, as wide as the bar's tabs (`--oat-bottom-nav-max-width`, 28rem) with room below, and an `OatBottomNav` after it. Override the abstract `bottomNavItemsModel()`; `newBottomNav(id, items)` to customize the bar (e.g. `setAlwaysVisible(true)`); the `bottomNav` field has a markup id for `target.add(getBottomNav())`. Applies the theme, density and `lang` like `OatAppLayout`, and its viewport meta tag has `viewport-fit=cover`.
+- `OatMobileLayout`: (Base Page) a phone-first page: the content in `<main class="oat-mobile-main">`, as wide as the bar's tabs (`--oat-bottom-nav-max-width`, 28rem) with room below, and an `OatBottomNav` after it. Override the abstract `bottomNavItemsModel()`; `newBottomNav(id, items)` to customize the bar (e.g. `setAlwaysVisible(true)`); the `bottomNav` field has a markup id for `target.add(getBottomNav())`. Applies the skin, theme, mode, density and `lang` like `OatAppLayout`, and its viewport meta tag has `viewport-fit=cover`.
 
 ## Form Components
 - `new OatMultiSelectField<>(id, label, IModel<List<T>>)`: `OatMultiSelectField<T>`, an `OatCustomField` with chips (remove buttons named `OatMultiSelectField.remove`) and a search box (Wicket's `AutoCompleteTextField`): `setChoices(text -> list)`, `setDisplay(fn)`, `setMaxChoices(n)`. Choosing adds the value and clears the box; chosen ones aren't suggested again. Required means at least one. Chips added or removed are like typed input: they reach the model on submit, and `form.clearInput()` drops them (`OatDialog` does that on open and cancel), so one dialog can be reused per record. Works inside an `OatDialog`/`OatPopover`, like `OatAutoCompleteField`: `wicket-oat.js` shows Wicket's suggestion list above them (Escape closes the list, then the dialog).
@@ -1633,7 +1666,7 @@ add(OatButton.onClick("myBtn", "Save", target -> {
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/references/behaviors.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/references/behaviors.md
 
 # Wicket Oat Behaviors
 
@@ -1657,7 +1690,9 @@ Use `Oat.Behaviors` for the "Power Path" to style existing Wicket components via
 - `tooltip(text)`: Adds a styled tooltip (the `title` attribute). On an element with text it is the accessible description, read after the text; only on one without any text (an icon-only button) is it the accessible name. Text in `aria-hidden` counts as text, so an icon-font or "×" button still needs its own `aria-label`.
 - `spinner(size?)`: Adds a spinner overlay/logic.
 - `skeleton(shape?)`: Adds a skeleton loading effect.
-- `theme()`: Allows programmatic theme application to a component.
+- `theme()` / `theme(OatTheme)`: the current user's theme, or pins a component to a theme (`data-theme`, with its stylesheet).
+- `mode()` / `mode(OatMode)`: the current user's mode, or pins a component to light or dark (`data-mode`).
+- `skin()`: the current user's skin (`data-skin`, with its stylesheets); for the `<html>` tag.
 - `density()` / `density(OatDensity)`: Applies the configured or a given density (`data-density`), e.g. a compact table, or `DEFAULT` spacing for one part of a compact app.
 - `clientSideClick(javascript)`: Efficiently runs JS on click while maintaining CSP.
 - `feedbackToasts(filter?)`: Add to a page (or base page) to show `info()`/`success()`/`warn()`/`error()` feedback messages - including session messages - as Oat toasts, on full renders and during Ajax requests without touching the `AjaxRequestTarget`. By default leaves out errors Oat form fields already show inline, and the messages of a container that an `OatFeedbackPanel` with a fence shows.
@@ -1673,57 +1708,72 @@ add(new AjaxLink<Void>("id") {
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.7.0/wicket-oat/references/theming.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/references/theming.md
 
-# Wicket Oat Theming
+# Wicket Oat Appearance: skins, themes and modes
 
-Theming is controlled by the `data-theme` attribute, which `OatAppLayout` sets on `<html>` from the current user's theme. There is no special session class: the choice is kept by an `OatThemeStore` - by default `CookieThemeStore` (an `oat-theme` cookie kept for a year, cached in the session).
+Three choices, each made apart from the others; every combination works:
 
-## Built-in Themes
-`OatTheme` constants: `LIGHT`, `DARK`, `MIDNIGHT`, `NORD`, `EVERFOREST`, `TOKYO_NIGHT`, `ROSE_PINE_DAWN`, `ROYAL`, `CLAY`, `CATPPUCCIN_MOCHA`, `CATPPUCCIN_LATTE`, `MATERIAL`, `DAISY`, `ULTRAVIOLET`, `HALLOWEEN`, `XMAS`, `WIREFRAME`, `BUSINESS`, `BUSINESS_DARK` (a sober light/dark pair for business apps). `OatTheme` is a record (`value`, `label`, `icon`); `OatTheme.builtIns()` lists them.
+- **Skin** (`OatSkin`, `data-skin`): the shapes - corners, control heights, type sizes, borders, shadows, focus ring, label style.
+- **Theme** (`OatTheme`, `data-theme`): the colours and the font, each colour with a light and a dark value.
+- **Mode** (`OatMode`, `data-mode`): `LIGHT`, `DARK`, or `SYSTEM` (the default, follows the operating system, no script).
+
+`OatAppLayout` (and `OatHtml` on your own base page) sets all three on `<html>` from the current user's choices and adds the skin's and the theme's stylesheets. There is no special session class: each choice is kept by an `OatPreferenceStore` - by default a `CookiePreferenceStore` (cookies `oat-skin`, `oat-theme`, `oat-mode`, kept for a year, cached in the session).
+
+## Built-in skins
+`OatSkin` constants: `OAT` (Oat UI's own look, the default; no stylesheet), and after shadcn/ui's styles `VEGA` (classic), `LYRA` (boxy and sharp, small type), `NOVA` (compact), `MAIA` (soft, pill buttons), `MIRA` (dense), `LUMA` (round and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals, underlined fields), `SKETCH` (hand-drawn, Balsamiq Sans font). `OatSkin` is a record (`value`, `label`, `stylesheet`); `OatSkin.builtIns()` lists them.
+
+## Built-in themes
+`OatTheme` constants: `DEFAULT` (Oat's own neutral colours, the default), `HARBOR` (navy and slate, rounder corners), `PAPER` (warm paper, serif font; suits `SERA`), `CONSOLE` (monospace, green accent, capital labels). `OatTheme` is a record (`value`, `label`, `icon`, `stylesheet`); `OatTheme.builtIns()` lists them. There are no `LIGHT`/`DARK` themes: light and dark is the mode.
 
 ## Configuring
 `WicketOats.install(app)` returns the application's `OatSettings`:
 
 ```java
 WicketOats.install(this)
-        .setDefaultTheme(OatTheme.LIGHT)                 // DARK by default; null follows the browser
-        .addTheme(new OatTheme("custom-blue", "Custom Blue", "🔵"))
-        .setThemeStore(new SessionThemeStore());         // optional: session only, no cookie
+        .setDefaultSkin(OatSkin.VEGA)          // OAT by default
+        .setDefaultTheme(OatTheme.HARBOR)      // DEFAULT by default
+        .setDefaultMode(OatMode.SYSTEM)        // SYSTEM by default
+        .addTheme(new OatTheme("brand", "Brand", "🏷️", new CssResourceReference(App.class, "brand.css")))
+        .setThemeStore(new SessionPreferenceStore("oat-theme"));   // optional: session only, no cookie
 ```
 
-`setThemes(List.of(...))` limits which themes users can pick. `OatSettings.get()` returns the settings during a request.
+`setSkins(List.of(...))` and `setThemes(List.of(...))` limit what users can pick; `addSkin`/`addTheme` add your own; `setSkinStore`/`setThemeStore`/`setModeStore` take any `OatPreferenceStore` (`load()`/`save(String)`), e.g. one backed by a user profile. `OatSettings.get()` returns the settings during a request.
 
-## Changing Themes
+## Changing them
 ```java
-OatTheme.setCurrent(OatTheme.NORD);   // for the current user; null goes back to the default
-OatTheme theme = OatTheme.current();  // the stored choice if registered, else the default (may be null)
+OatSkin.setCurrent(OatSkin.SERA);     // for the current user; null goes back to the default
+OatTheme.setCurrent(OatTheme.PAPER);
+OatMode.setCurrent(OatMode.DARK);
+OatTheme theme = OatTheme.current();  // the stored choice if registered, else the default (never null)
 ```
 
-`new OatThemeSwitcher("id")` renders a link per registered theme (icon, or label if none), marking the current one with `aria-current="true"`.
+`new OatSkinSwitcher("id")`, `new OatThemeSwitcher("id")` and `new OatModeSwitcher("id")` render stateless links, one per choice (theme and mode show their icon, skins their name), marking the current one with `aria-current="true"`.
 
-## Applying a Theme
-- `OatAppLayout` applies the current theme to `<html>` automatically.
-- With your own base page: `add(new OatHtml("html"))` on `<html wicket:id="html">`. It sets `data-theme`, `data-density` and `lang`, like the layouts, and is transparent, so the page's components can sit anywhere inside it.
-- `Oat.Behaviors.theme(OatTheme.LIGHT)` pins one component to a theme, whatever the user chose.
+## Applying them
+- `OatAppLayout` applies all three to `<html>` automatically.
+- With your own base page: `add(new OatHtml("html"))` on `<html wicket:id="html">`. It sets `data-skin`, `data-theme`, `data-mode`, `data-density` and `lang`, adds the stylesheets, and is transparent, so the page's components can sit anywhere inside it.
+- `Oat.Behaviors.theme(OatTheme.HARBOR)` pins one component to a theme, `Oat.Behaviors.mode(OatMode.LIGHT)` to a mode, whatever the user chose. Such a part starts from Oat's own values, so it takes nothing from the page's theme, and keeps the page's skin. A skin is for the whole page.
 
 ## Density
-Independent of the theme: `OatSettings.setDensity(OatDensity.COMPACT)` tightens spacing and body text app-wide (`DEFAULT` otherwise). `OatAppLayout` sets it as `data-density` on `<html>`; with your own base page the `OatHtml` on `<html>` sets it. `Oat.Behaviors.density(OatDensity.COMPACT)` makes one component compact, e.g. a large table; `Oat.Behaviors.density(OatDensity.DEFAULT)` keeps one part at Oat's own spacing in a compact app.
+Independent of skin and theme: `OatSettings.setDensity(OatDensity.COMPACT)` tightens spacing and body text app-wide (`DEFAULT` otherwise). `OatAppLayout` sets it as `data-density` on `<html>`. `Oat.Behaviors.density(OatDensity.COMPACT)` makes one component compact, e.g. a large table; `Oat.Behaviors.density(OatDensity.DEFAULT)` keeps one part at Oat's own spacing in a compact app.
 
-## Custom Themes
-Define the CSS variables, then register the theme so it can be chosen:
+## Custom themes
+Set Oat's colour variables for the theme's `data-theme` value, each as `light-dark(<light>, <dark>)` so it follows the mode, then register the theme:
 
 ```css
-[data-theme="custom-blue"] {
-    color-scheme: dark;
-    --background: #001f3f;
-    --foreground: #ffffff;
-    --card: #00264d;
-    --primary: #0074d9;
-    --border: #003366;
+[data-theme="brand"] {
+    --background: light-dark(#ffffff, #0b1d2e);
+    --foreground: light-dark(#0b2a42, #d6e9f8);
+    --card: light-dark(#ffffff, #10283f);
+    --primary: light-dark(#0e7490, #2fb3c9);
+    --primary-foreground: light-dark(#ffffff, #0b1d2e);
+    --border: light-dark(#c4dbeb, #1c3d5c);
+    --oat-radius: .75rem;                         /* optional: large corners; the others follow */
+    --font-sans: "Inter", system-ui, sans-serif;  /* optional */
 }
 ```
 
-A dark custom theme (`color-scheme: dark`) should also get an `@media print { [data-theme="custom-blue"] { color-scheme: light; --background: #fff; --foreground: #262626; ... } }` rule: paper is white and browsers leave out backgrounds, so the built-in dark themes print in Oat's light palette (copy it from the print rule at the end of `themes.css`).
+Register it with its stylesheet (`new OatTheme("brand", "Brand", "🏷️", new CssResourceReference(App.class, "brand.css"))`) so Oat adds it to the pages that use it, or without one (`new OatTheme("brand", "Brand")`) when the rules are in a stylesheet every page has. Printed pages are always light. For dark cards that aren't near-black, `--oat-status-tint: 15%;` keeps tinted badges and alerts at 4.5:1.
 
-Theme values must be lowercase letters, digits and dashes. Only registered themes are accepted from the cookie; an unknown value falls back to the default.
+Skin and theme values must be lowercase letters, digits and dashes. Only registered skins and themes are accepted from the cookie; an unknown value (e.g. a 0.7.x theme such as `nord`) falls back to the default.

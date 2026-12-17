@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://wicket-oat.dev/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://wicket-oat.dev/components.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://wicket-oat.dev/tutorial.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://wicket-oat.dev/guide.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

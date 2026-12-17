@@ -1,0 +1,25 @@
+/*
+ * Skin: luma, round and raised: pill buttons, borderless filled fields and very round cards
+ * with a deeper shadow.
+ *
+ * The values follow shadcn/ui's Luma style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="luma"],
+[data-skin="luma"] [data-theme] {
+    --skin-control-radius: 2rem;
+    --skin-field-radius: 1.5rem;
+    --skin-button-padding: .75rem;
+    --skin-field-padding: .75rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 50%, transparent);
+    --skin-field-border: transparent;
+    --skin-ring-strength: 30%;
+    --skin-card-radius: 2rem;
+    --skin-card-border: color-mix(in oklab, var(--foreground) 5%, transparent);
+    --skin-card-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+    --skin-badge-radius: 1.5rem;
+    --skin-check-radius: 5px;
+    --skin-alert-radius: 1rem;
+    --skin-tabs-radius: var(--radius-full);
+    --skin-tab-radius: var(--radius-full);
+}

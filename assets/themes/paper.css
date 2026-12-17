@@ -1,0 +1,32 @@
+/*
+  Paper: warm paper, ink-brown text and a serif font from the visitor's system (no font
+  download, so the Content-Security-Policy needs no change). It suits the Sera skin's square,
+  spacious shapes, and works with every skin; Sketch keeps its own font.
+
+  Ported from Shadwick's example theme (shadcn/ui's tokens) to Oat's: each colour is
+  light-dark(<light>, <dark>), so it follows the mode (OatMode). The chart colours stay
+  Oat's colourblind-safe ones, and the status colours Oat's, unless set here.
+*/
+[data-theme="paper"] {
+    --font-sans: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --oat-radius: 0.25rem;
+    --background: light-dark(oklch(0.975 0.012 85), oklch(0.2 0.014 60));
+    --foreground: light-dark(oklch(0.25 0.03 50), oklch(0.93 0.02 85));
+    --card: light-dark(oklch(0.99 0.008 85), oklch(0.235 0.016 60));
+    --card-foreground: light-dark(oklch(0.25 0.03 50), oklch(0.93 0.02 85));
+    --primary: light-dark(oklch(0.37 0.06 45), oklch(0.86 0.05 80));
+    --primary-foreground: light-dark(oklch(0.975 0.012 85), oklch(0.25 0.03 50));
+    --secondary: light-dark(oklch(0.93 0.02 80), oklch(0.3 0.02 60));
+    --secondary-foreground: light-dark(oklch(0.3 0.04 50), oklch(0.93 0.02 85));
+    --muted: light-dark(oklch(0.94 0.017 80), oklch(0.29 0.017 60));
+    --muted-foreground: light-dark(oklch(0.47 0.035 55), oklch(0.75 0.03 75));
+    --accent: light-dark(oklch(0.92 0.028 75), oklch(0.33 0.024 60));
+    --danger: light-dark(oklch(0.52 0.17 30), oklch(0.72 0.15 30));
+    --border: light-dark(oklch(0.87 0.024 75), oklch(0.93 0.02 85 / 13%));
+    --input: light-dark(oklch(0.84 0.026 75), oklch(0.93 0.02 85 / 17%));
+    --ring: light-dark(oklch(0.55 0.06 50), oklch(0.62 0.05 70));
+    /* A lighter tint under tinted badges and alerts in dark mode, so their text keeps 4.5:1 on these cards */
+    --oat-status-tint: 15%;
+    --faint: color-mix(in oklch, var(--muted) 50%, var(--background));
+    --faint-foreground: color-mix(in oklch, var(--muted-foreground) 70%, var(--background));
+}

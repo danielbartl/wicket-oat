@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="maia" data-theme="harbor" data-mode="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,30 +20,67 @@
       integrity="sha384-W8Z3f/RFchsEaPcbktneR+q+yniOOmbyw/5T4SLu439RBvA92XMmMoZWdjkpDQhH" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/themes.css">
 <link rel="stylesheet" href="assets/wicket-oat.css">
+<!-- The library's themes and skins, as OatThemeBehavior and OatSkinBehavior add them: all of them, so any look can be picked -->
+<link rel="stylesheet" href="assets/themes/harbor.css">
+<link rel="stylesheet" href="assets/themes/paper.css">
+<link rel="stylesheet" href="assets/themes/console.css">
+<link rel="stylesheet" href="assets/skins/skin.css">
+<link rel="stylesheet" href="assets/skins/vega.css">
+<link rel="stylesheet" href="assets/skins/lyra.css">
+<link rel="stylesheet" href="assets/skins/nova.css">
+<link rel="stylesheet" href="assets/skins/maia.css">
+<link rel="stylesheet" href="assets/skins/mira.css">
+<link rel="stylesheet" href="assets/skins/luma.css">
+<link rel="stylesheet" href="assets/skins/rhea.css">
+<link rel="stylesheet" href="assets/skins/sera.css">
+<link rel="stylesheet" href="assets/skins/sketch.css">
 <link rel="stylesheet" href="assets/style.css">
 
 <script>
+// The site's look: a skin, a theme and a mode on <html>, as OatHtml sets them in an app.
+// Maia on Harbor, following the system, until the visitor picks another, kept in localStorage.
 (function () {
-  var STORAGE_KEY = 'wicket-oat-site-theme';
+  var KEY = 'wicket-oat-site-look';
   var root = document.documentElement;
-
-  function apply(theme) {
-    if (theme) { root.setAttribute('data-theme', theme); }
-    else { root.removeAttribute('data-theme'); }
-  }
+  var CHOICES = {
+    skin: ['oat', 'vega', 'lyra', 'nova', 'maia', 'mira', 'luma', 'rhea', 'sera', 'sketch'],
+    theme: ['default', 'harbor', 'paper', 'console'],
+    mode: ['light', 'dark', 'system']
+  };
+  var DEFAULTS = { skin: 'maia', theme: 'harbor', mode: 'system' };
 
   function stored() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
   }
 
-  window.__wicketOatSetTheme = function (theme) {
-    apply(theme);
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
-    if (window.__wicketOatUpdateToggle) window.__wicketOatUpdateToggle();
-  };
+  function valid(look) {
+    var result = {};
+    Object.keys(DEFAULTS).forEach(function (part) {
+      result[part] = look && CHOICES[part].indexOf(look[part]) >= 0 ? look[part] : DEFAULTS[part];
+    });
+    return result;
+  }
 
-  var initial = stored();
-  if (initial) apply(initial);
+  function apply(look) {
+    Object.keys(look).forEach(function (part) { root.setAttribute('data-' + part, look[part]); });
+  }
+
+  var current = valid(stored());
+  apply(current);
+  try { localStorage.removeItem('wicket-oat-site-theme'); } catch (e) {}
+
+  window.__wicketOatLook = {
+    choices: CHOICES,
+    defaults: DEFAULTS,
+    picked: function () { return stored() !== null; },
+    get: function () { return Object.assign({}, current); },
+    set: function (change) {
+      current = valid(Object.assign({}, current, change));
+      apply(current);
+      try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('wicket-oat-look', { detail: current }));
+    }
+  };
 })();
 </script>
 </head>
@@ -56,15 +93,15 @@
     </a>
     <nav id="site-nav-links" class="site-nav-links" hidden>
         <a href="index.html#features">Features</a>
+        <a href="index.html#appearance">Appearance</a>
         <a href="index.html#how-it-works">How it works</a>
-        <a href="index.html#components">Components</a>
-        <a href="index.html#theming">Theming</a>
-        <a href="index.html#ai-skill">AI Skill</a>
-        <a href="index.html#quick-start">Get Started</a>
+        <a href="components.html">Components</a>
+        <a href="index.html#quick-start">Get started</a>
         <a href="guide.html">Guide</a>
         <a href="tutorial.html" aria-current="page">Tutorial</a>
+        <a href="index.html#ai-skill">AI skill</a>
     </nav>
-    <button id="theme-toggle" class="ghost icon small" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">🌙</button>
+    <button id="mode-toggle" class="ghost icon small" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
     <a class="button outline small" href="https://github.com/danielbartl/wicket-oat" target="_blank" rel="noopener" aria-label="View on GitHub">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         GitHub
@@ -422,58 +459,6 @@ message=Message</code></pre>
 
 <script src="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.0/oat.min.js"
         integrity="sha384-VsJCNQuL4en6VCTEdp+V2Pn5YLddcJL5gHhToiWjiYB+Ozp8/YDchNaEzvQTvUHj" crossorigin="anonymous"></script>
-<script>
-(function () {
-  var root = document.documentElement;
-  var toggle = document.getElementById('theme-toggle');
-  var navToggle = document.getElementById('nav-toggle');
-  var navLinks = document.getElementById('site-nav-links');
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function () {
-      var isOpen = !navLinks.hidden;
-      navLinks.hidden = isOpen;
-      navToggle.setAttribute('aria-expanded', String(!isOpen));
-    });
-
-    navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.hidden = true;
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  function isDark() {
-    var current = root.getAttribute('data-theme');
-    if (current === 'light') return false;
-    if (current === 'dark') return true;
-    if (current) {
-      var scheme = getComputedStyle(root).colorScheme || '';
-      return scheme.indexOf('dark') !== -1 && scheme.indexOf('light') === -1;
-    }
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-
-  function updateToggle() {
-    if (toggle) toggle.textContent = isDark() ? '☀️' : '🌙';
-  }
-
-  window.__wicketOatUpdateToggle = updateToggle;
-  updateToggle();
-
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      window.__wicketOatSetTheme(isDark() ? 'light' : 'dark');
-    });
-  }
-
-  document.querySelectorAll('[data-set-theme]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      window.__wicketOatSetTheme(el.getAttribute('data-set-theme'));
-    });
-  });
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

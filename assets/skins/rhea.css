@@ -1,0 +1,25 @@
+/*
+ * Skin: rhea, rounded and light: 32px controls, borderless filled fields and round cards
+ * with a soft shadow.
+ *
+ * The values follow shadcn/ui's Rhea style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="rhea"],
+[data-skin="rhea"] [data-theme] {
+    --skin-control-height: 2rem;
+    --skin-control-radius: 1rem;
+    --skin-button-padding: .75rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 50%, transparent);
+    --skin-field-border: transparent;
+    --skin-ring-strength: 30%;
+    --skin-card-radius: 1.5rem;
+    --skin-card-padding: 1.25rem;
+    --skin-card-border: color-mix(in oklab, var(--foreground) 5%, transparent);
+    --skin-card-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+    --skin-badge-radius: 1rem;
+    --skin-check-radius: 5px;
+    --skin-alert-radius: 1rem;
+    --skin-tabs-radius: 1rem;
+    --skin-tab-radius: 1rem;
+}

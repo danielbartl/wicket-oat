@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="maia" data-theme="harbor" data-mode="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,30 +20,67 @@
       integrity="sha384-W8Z3f/RFchsEaPcbktneR+q+yniOOmbyw/5T4SLu439RBvA92XMmMoZWdjkpDQhH" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/themes.css">
 <link rel="stylesheet" href="assets/wicket-oat.css">
+<!-- The library's themes and skins, as OatThemeBehavior and OatSkinBehavior add them: all of them, so any look can be picked -->
+<link rel="stylesheet" href="assets/themes/harbor.css">
+<link rel="stylesheet" href="assets/themes/paper.css">
+<link rel="stylesheet" href="assets/themes/console.css">
+<link rel="stylesheet" href="assets/skins/skin.css">
+<link rel="stylesheet" href="assets/skins/vega.css">
+<link rel="stylesheet" href="assets/skins/lyra.css">
+<link rel="stylesheet" href="assets/skins/nova.css">
+<link rel="stylesheet" href="assets/skins/maia.css">
+<link rel="stylesheet" href="assets/skins/mira.css">
+<link rel="stylesheet" href="assets/skins/luma.css">
+<link rel="stylesheet" href="assets/skins/rhea.css">
+<link rel="stylesheet" href="assets/skins/sera.css">
+<link rel="stylesheet" href="assets/skins/sketch.css">
 <link rel="stylesheet" href="assets/style.css">
 
 <script>
+// The site's look: a skin, a theme and a mode on <html>, as OatHtml sets them in an app.
+// Maia on Harbor, following the system, until the visitor picks another, kept in localStorage.
 (function () {
-  var STORAGE_KEY = 'wicket-oat-site-theme';
+  var KEY = 'wicket-oat-site-look';
   var root = document.documentElement;
-
-  function apply(theme) {
-    if (theme) { root.setAttribute('data-theme', theme); }
-    else { root.removeAttribute('data-theme'); }
-  }
+  var CHOICES = {
+    skin: ['oat', 'vega', 'lyra', 'nova', 'maia', 'mira', 'luma', 'rhea', 'sera', 'sketch'],
+    theme: ['default', 'harbor', 'paper', 'console'],
+    mode: ['light', 'dark', 'system']
+  };
+  var DEFAULTS = { skin: 'maia', theme: 'harbor', mode: 'system' };
 
   function stored() {
-    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; }
   }
 
-  window.__wicketOatSetTheme = function (theme) {
-    apply(theme);
-    try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
-    if (window.__wicketOatUpdateToggle) window.__wicketOatUpdateToggle();
-  };
+  function valid(look) {
+    var result = {};
+    Object.keys(DEFAULTS).forEach(function (part) {
+      result[part] = look && CHOICES[part].indexOf(look[part]) >= 0 ? look[part] : DEFAULTS[part];
+    });
+    return result;
+  }
 
-  var initial = stored();
-  if (initial) apply(initial);
+  function apply(look) {
+    Object.keys(look).forEach(function (part) { root.setAttribute('data-' + part, look[part]); });
+  }
+
+  var current = valid(stored());
+  apply(current);
+  try { localStorage.removeItem('wicket-oat-site-theme'); } catch (e) {}
+
+  window.__wicketOatLook = {
+    choices: CHOICES,
+    defaults: DEFAULTS,
+    picked: function () { return stored() !== null; },
+    get: function () { return Object.assign({}, current); },
+    set: function (change) {
+      current = valid(Object.assign({}, current, change));
+      apply(current);
+      try { localStorage.setItem(KEY, JSON.stringify(current)); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('wicket-oat-look', { detail: current }));
+    }
+  };
 })();
 </script>
 </head>
@@ -56,15 +93,15 @@
     </a>
     <nav id="site-nav-links" class="site-nav-links" hidden>
         <a href="index.html#features">Features</a>
+        <a href="index.html#appearance">Appearance</a>
         <a href="index.html#how-it-works">How it works</a>
-        <a href="index.html#components">Components</a>
-        <a href="index.html#theming">Theming</a>
-        <a href="index.html#ai-skill">AI Skill</a>
-        <a href="index.html#quick-start">Get Started</a>
+        <a href="components.html">Components</a>
+        <a href="index.html#quick-start">Get started</a>
         <a href="guide.html" aria-current="page">Guide</a>
         <a href="tutorial.html">Tutorial</a>
+        <a href="index.html#ai-skill">AI skill</a>
     </nav>
-    <button id="theme-toggle" class="ghost icon small" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">🌙</button>
+    <button id="mode-toggle" class="ghost icon small" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
     <a class="button outline small" href="https://github.com/danielbartl/wicket-oat" target="_blank" rel="noopener" aria-label="View on GitHub">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         GitHub
@@ -120,8 +157,8 @@
 </li>
 <li><a href="#layout">Layout</a>
 </li>
-<li><a href="#theming">Theming</a>
-<ol><li><a href="#themes">Themes</a></li><li><a href="#density">Density</a></li></ol>
+<li><a href="#theming">Appearance</a>
+<ol><li><a href="#themes">Skins, themes and modes</a></li><li><a href="#density">Density</a></li></ol>
 </li>
 <li><a href="#translations">Translations</a>
 </li>
@@ -135,7 +172,7 @@
 <li><a href="#ai-skill">Coding agents</a>
 <ol><li><a href="#agent-rules">Other agents</a></li></ol>
 </li>
-<li><a href="#whats-new">What's new in 0.7.0</a>
+<li><a href="#whats-new">What's new in 0.8.0</a>
 </li>
 </ol>
         </details>
@@ -145,22 +182,22 @@
 <h2 id="getting-started">Getting started <a class="guide-anchor" href="#getting-started" aria-label="Link to this section">#</a></h2>
 <p>Wicket Oat is a UI component library for Apache Wicket, built on the <a href="https://oat.ink" target="_blank" rel="noopener">Oat UI</a> design system. It gives you styled, accessible, translated components that you use exactly like Wicket's own: plain Java classes, models, <code>.properties</code> files and Ajax, with no JavaScript framework and no CSS framework to learn.</p>
 <h3 id="requirements">Requirements <a class="guide-anchor" href="#requirements" aria-label="Link to this section">#</a></h3>
-<ul><li>Java 17 or newer</li><li>Apache Wicket 10.11 or newer (<code>wicket-core</code> and <code>wicket-extensions</code>)</li><li>Maven or Gradle</li></ul>
+<ul><li>Java 21 or newer</li><li>Apache Wicket 11.1 or newer (<code>wicket-core</code> and <code>wicket-extensions</code>)</li><li>Maven or Gradle</li></ul>
 <h3 id="dependency">Add the dependency <a class="guide-anchor" href="#dependency" aria-label="Link to this section">#</a></h3>
 <pre class="guide-code" data-lang="Maven"><code>&lt;dependency&gt;
     &lt;groupId&gt;dev.jbaby&lt;/groupId&gt;
     &lt;artifactId&gt;wicket-oat-core&lt;/artifactId&gt;
-    &lt;version&gt;0.7.0&lt;/version&gt;
+    &lt;version&gt;0.8.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
-<aside class="guide-note" role="note"><p>0.7.0 is a release about accessibility, with Oat UI 1.1. Upgrading from 0.6.x? See <a href="#whats-new">What's new in 0.7.0</a>.</p></aside>
+<aside class="guide-note" role="note"><p>0.8.0 brings skins, themes and modes, and Apache Wicket 11. Upgrading from 0.7.x? See <a href="#whats-new">What's new in 0.8.0</a>. For Wicket 10 and Java 17, stay on 0.7.0.</p></aside>
 <h3 id="install">Install it in your application <a class="guide-anchor" href="#install" aria-label="Link to this section">#</a></h3>
-<p>Call <code>WicketOats.install(this)</code> in your application's <code>init()</code>. It adds Oat's CSS and JavaScript to every page, registers the themes, hooks the busy indicator into Ajax requests, and adds the one CSP source Oat needs.</p>
+<p>Call <code>WicketOats.install(this)</code> in your application's <code>init()</code>. It adds Oat's CSS and JavaScript to every page, registers the skins and themes, hooks the busy indicator into Ajax requests, and adds the one CSP source Oat needs.</p>
 <pre class="guide-code" data-lang="Java"><code>public class MyApplication extends WebApplication {
     @Override
     protected void init() {
         super.init();
         WicketOats.install(this)
-                .setDefaultTheme(OatTheme.BUSINESS)    // optional; null follows the browser
+                .setDefaultTheme(OatTheme.HARBOR)      // optional: the look new users get
                 .setDensity(OatDensity.COMPACT);       // optional; tighter spacing
     }
 }</code></pre>
@@ -253,7 +290,7 @@ form.add(new OatEmailField("email"));</code></pre>
 <section class="guide-section" aria-labelledby="app-shell">
 <h2 id="app-shell">App shell <a class="guide-anchor" href="#app-shell" aria-label="Link to this section">#</a></h2>
 <h3 id="app-layout">The layout <a class="guide-anchor" href="#app-layout" aria-label="Link to this section">#</a></h3>
-<p><code>OatAppLayout</code> is an abstract <code>WebPage</code> with a top bar, a collapsible sidebar (a menu button on phones) and your page in the main area. It applies the current theme and density to <code>&lt;html&gt;</code>. Override these to fill it:</p>
+<p><code>OatAppLayout</code> is an abstract <code>WebPage</code> with a top bar, a collapsible sidebar (a menu button on phones) and your page in the main area. It applies the current skin, theme, mode and density to <code>&lt;html&gt;</code>. Override these to fill it:</p>
 <div class="table"><table class="guide-table"><thead><tr><th scope="col">Method</th><th scope="col">What it gives</th></tr></thead><tbody><tr><td><code>sidebarMenuItemsModel()</code></td><td>The sidebar's <code>MenuItem</code>s</td></tr><tr><td><code>appTitleModel()</code> / <code>appNameModel()</code></td><td>The browser title and the name in the top bar (or <code>OatAppLayout.title</code> / <code>.name</code> in your <code>.properties</code>)</td></tr><tr><td><code>newTopNavExtra(id)</code></td><td>Anything on the right of the top bar, such as a user menu</td></tr><tr><td><code>newSidebarFooter(id)</code></td><td>A footer under the sidebar, such as a theme switcher</td></tr><tr><td><code>newMenuLink(id, item)</code></td><td>A menu entry's link: a <code>BookmarkablePageLink</code> by default, or e.g. an <code>AjaxLink</code></td></tr></tbody></table></div>
 <p>The constructors take nothing, <code>PageParameters</code> or a model, like any page.</p>
 <p><code>&lt;html&gt;</code> gets the page's <code>lang</code> from its locale, so screen readers pronounce the content in the right language, and the page starts with a "Skip to content" link, shown only while it has keyboard focus, that moves focus past the navigation to <code>&lt;main id="oat-main"&gt;</code>. A base page of your own that doesn't extend <code>OatAppLayout</code> gets the theme, density and language from an <code>OatHtml</code> on its <code>&lt;html wicket:id="html"&gt;</code>:</p>
@@ -770,24 +807,36 @@ OatIcon.register("brand", "&lt;path d=\"...\"/&gt;");              // your own, 
 &lt;div class="oat-divider"&gt;or&lt;/div&gt;</code></pre>
 </section>
 <section class="guide-section" aria-labelledby="theming">
-<h2 id="theming">Theming <a class="guide-anchor" href="#theming" aria-label="Link to this section">#</a></h2>
-<h3 id="themes">Themes <a class="guide-anchor" href="#themes" aria-label="Link to this section">#</a></h3>
-<p>Wicket Oat ships 19 themes: <code>LIGHT</code>, <code>DARK</code>, <code>MIDNIGHT</code>, <code>NORD</code>, <code>EVERFOREST</code>, <code>TOKYO_NIGHT</code>, <code>ROSE_PINE_DAWN</code>, <code>ROYAL</code>, <code>CLAY</code>, <code>CATPPUCCIN_MOCHA</code>, <code>CATPPUCCIN_LATTE</code>, <code>MATERIAL</code>, <code>DAISY</code>, <code>ULTRAVIOLET</code>, <code>HALLOWEEN</code>, <code>XMAS</code>, <code>WIREFRAME</code>, and <code>BUSINESS</code> / <code>BUSINESS_DARK</code>, a sober pair for line-of-business apps. <code>OatAppLayout</code> applies the user's theme as <code>data-theme</code> on <code>&lt;html&gt;</code>; the choice is kept in a cookie, so it outlives the session.</p>
+<h2 id="theming">Appearance <a class="guide-anchor" href="#theming" aria-label="Link to this section">#</a></h2>
+<p>Three choices set how an app looks, apart from each other, so every combination works: the <strong>skin</strong> sets the shapes (corners, control heights, type sizes, borders, shadows and the focus ring), the <strong>theme</strong> the colours and the font, and the <strong>mode</strong> light, dark or the system's. <code>OatAppLayout</code> puts them on <code>&lt;html&gt;</code> as <code>data-skin</code>, <code>data-theme</code> and <code>data-mode</code>, kept per user in the cookies <code>oat-skin</code>, <code>oat-theme</code> and <code>oat-mode</code>. An app that chooses nothing gets Oat's own look in the system's mode. The picker at the top of the <a href="index.html">home page</a> shows them in any combination.</p>
+<h3 id="themes">Skins, themes and modes <a class="guide-anchor" href="#themes" aria-label="Link to this section">#</a></h3>
+<div class="table"><table class="guide-table"><thead><tr><th scope="col">Choice</th><th scope="col">Built in</th></tr></thead><tbody><tr><td><code>OatSkin</code></td><td><code>OAT</code> (Oat UI's own look, the default), and <code>VEGA</code>, <code>LYRA</code>, <code>NOVA</code>, <code>MAIA</code>, <code>MIRA</code>, <code>LUMA</code>, <code>RHEA</code>, <code>SERA</code> and <code>SKETCH</code> after shadcn/ui's styles</td></tr><tr><td><code>OatTheme</code></td><td><code>DEFAULT</code> (Oat's own colours), <code>HARBOR</code>, <code>PAPER</code> and <code>CONSOLE</code></td></tr><tr><td><code>OatMode</code></td><td><code>LIGHT</code>, <code>DARK</code> and <code>SYSTEM</code> (the default)</td></tr></tbody></table></div>
 <pre class="guide-code" data-lang="Java"><code>WicketOats.install(this)
-        .setDefaultTheme(OatTheme.LIGHT)                    // null follows the browser
-        .addTheme(new OatTheme("brand", "Brand", "🏷️"));   // defined in your CSS
+        .setDefaultSkin(OatSkin.MAIA)                      // what a new user gets
+        .setDefaultTheme(OatTheme.HARBOR)
+        .setDefaultMode(OatMode.SYSTEM)
+        .addTheme(new OatTheme("brand", "Brand", "🏷️",
+                new CssResourceReference(MyApplication.class, "brand.css")));
 
-OatTheme.setCurrent(OatTheme.NORD);                         // during any request
-add(new OatThemeSwitcher("themes"));                        // a picker for all themes, with stateless links
-card.add(Oat.Behaviors.theme(OatTheme.LIGHT));              // one component pinned to a theme</code></pre>
-<p>A custom theme is a CSS block that overrides Oat's variables:</p>
+OatSkin.setCurrent(OatSkin.LYRA);                          // during any request
+OatTheme.setCurrent(OatTheme.CONSOLE);
+OatMode.setCurrent(OatMode.DARK);
+
+add(new OatSkinSwitcher("skins"),                          // pickers, with stateless links
+        new OatThemeSwitcher("themes"),
+        new OatModeSwitcher("modes"));
+card.add(Oat.Behaviors.theme(OatTheme.PAPER));             // one part pinned to a theme
+preview.add(Oat.Behaviors.mode(OatMode.LIGHT));            // or to a mode</code></pre>
+<p>A custom theme sets Oat's variables for its <code>data-theme</code>, each colour with its light and its dark value in <code>light-dark()</code>, so it follows the mode. Registered with its stylesheet, as above, it is added to the pages that use it; what it leaves out stays Oat's:</p>
 <pre class="guide-code" data-lang="CSS"><code>[data-theme="brand"] {
-    color-scheme: light;
-    --background: #fbfaf7;
-    --primary: #0b6e4f;
-    --primary-foreground: #ffffff;
+    --background: light-dark(#ffffff, #0b1d2e);
+    --foreground: light-dark(#0b2a42, #d6e9f8);
+    --primary: light-dark(#0e7490, #2fb3c9);
+    --primary-foreground: light-dark(#ffffff, #0b1d2e);
+    --oat-radius: .75rem;                       /* optional: the corners of cards; the rest follow */
+    --font-sans: "Inter", system-ui, sans-serif; /* optional */
 }</code></pre>
-<p>To keep the choice elsewhere, such as in a user profile, pass an <code>OatThemeStore</code> to <code>setThemeStore(...)</code> (<code>SessionThemeStore</code> is built in). Without <code>OatAppLayout</code>, put an <a href="#app-layout"><code>OatHtml</code></a> on your <code>&lt;html wicket:id="html"&gt;</code> tag: <code>add(new OatHtml("html"))</code>.</p>
+<p>The built-in skins and themes meet WCAG AA in light and dark mode, and printed pages are light in every theme and mode. A part pinned to a theme keeps the page's skin. To keep the choices elsewhere, such as in a user profile, pass an <code>OatPreferenceStore</code> to <code>setSkinStore(...)</code>, <code>setThemeStore(...)</code> or <code>setModeStore(...)</code> (<code>SessionPreferenceStore</code> is built in). Without <code>OatAppLayout</code>, put an <a href="#app-layout"><code>OatHtml</code></a> on your <code>&lt;html wicket:id="html"&gt;</code> tag: <code>add(new OatHtml("html"))</code>.</p>
 <h3 id="density">Density <a class="guide-anchor" href="#density" aria-label="Link to this section">#</a></h3>
 <p><code>OatDensity.COMPACT</code> tightens the spacing and uses smaller body text, for data-heavy apps:</p>
 <pre class="guide-code" data-lang="Java"><code>WicketOats.install(this).setDensity(OatDensity.COMPACT);   // the whole app
@@ -897,11 +946,11 @@ tester.executeBehavior(first.getBehaviors(AjaxFormComponentUpdatingBehavior.clas
 <p>The docs for agents follow the <a href="https://llmstxt.org" target="_blank" rel="noopener">llms.txt</a> convention: <a href="llms.txt"><code>llms.txt</code></a> has the same rules and links to the user guide and the references as Markdown, from the current release's tag, and <a href="llms-full.txt"><code>llms-full.txt</code></a> has all of them in one file. Without a rules file, a prompt like this gets an agent started: <em>"Read https://wicket-oat.dev/llms.txt, then add a delete confirmation to the invoices table."</em></p>
 </section>
 <section class="guide-section" aria-labelledby="whats-new">
-<h2 id="whats-new">What's new in 0.7.0 <a class="guide-anchor" href="#whats-new" aria-label="Link to this section">#</a></h2>
-<p>0.7.0 is a release about accessibility, checked in a real browser now, and brings Oat UI 1.1:</p>
-<ul><li><strong>Contrast:</strong> every built-in theme meets WCAG AA's 4.5:1 contrast. Fourteen themes changed colors for it, keeping their hues; tinted badges and alerts, field prefixes and suffixes, and badges in selected rows were fixed in every theme. See <a href="#accessibility">Accessibility</a>.</li><li><strong>Button names</strong> are checked in development mode: a button without one fails to render.</li><li><strong>Printing:</strong> a printed page shows the page alone, without the top bar, sidebar, tab bar, toasts or cookie banner, and dark themes print in the light palette. Give anything else to leave out the <code>oat-screen-only</code> class.</li><li><strong>Oat UI 1.1:</strong> dropdowns open with Oat's zoom again and line up with their button, and a tooltip on an element with text becomes its description rather than its name.</li><li><strong>Fixes</strong> the browser checks found: avatars in a group overlap, button groups and paging navigators keep their lists, small buttons are at least 24 pixels, a tag's "×" shows its focus, autocomplete fields start <code>aria-expanded="false"</code>, the user menu's button is named by what it shows, and column charts keep their value labels apart.</li></ul>
-<h3 id="upgrading">Upgrading from 0.6.x <a class="guide-anchor" href="#upgrading" aria-label="Link to this section">#</a></h3>
-<ul><li><strong>Button names:</strong> in development mode and in <code>WicketTester</code> tests, a button without an accessible name fails to render. Give an icon-only button an <code>aria-label</code>, or its <code>OatIcon</code> a label; <code>OatSettings.setAccessibilityChecks(false)</code> turns the check off.</li><li><strong>Tooltips</strong> on an element with text are read as its description. A button named only by a tooltip loses its name if it has any text, even text hidden from screen readers such as an icon font's ligature: give it an <code>aria-label</code>.</li><li><strong>Themes:</strong> fourteen built-in themes look a little different, most visibly the primary color of Daisy, Royal, Ultraviolet and Xmas. A theme of your own is unchanged, and can set the new <code>--oat-status-tint</code>.</li><li><strong>Dropdowns:</strong> a click outside an open dropdown leaves the focus where the user clicked.</li></ul>
+<h2 id="whats-new">What's new in 0.8.0 <a class="guide-anchor" href="#whats-new" aria-label="Link to this section">#</a></h2>
+<p>0.8.0 brings a new way to choose how an app looks, and moves to Apache Wicket 11:</p>
+<ul><li><strong>Skins, themes and modes</strong> replace the 19 themes: ten skins for the shapes, four themes for the colours and the font, and light, dark or the system's mode, each kept in a cookie. Every combination meets WCAG AA in both modes. See <a href="#theming">Appearance</a>.</li><li><strong>Wicket 11 and Java 21:</strong> built and tested on Wicket 11.1.0. Components render as they did on Wicket 10.</li><li><strong>Printing:</strong> printed pages are light in every theme and mode.</li></ul>
+<h3 id="upgrading">Upgrading from 0.7.x <a class="guide-anchor" href="#upgrading" aria-label="Link to this section">#</a></h3>
+<ul><li><strong>Wicket 11 and Java 21:</strong> 0.8.0 needs Wicket 11.1.0 or newer and a Servlet 6.1 container, such as Tomcat 11 or Jetty 12.1 (Spring Boot 4 brings one). For Wicket 10 and Java 17, stay on 0.7.0.</li><li><strong>Fields:</strong> Wicket 11 writes <code>required</code>, <code>pattern</code> and the label as <code>placeholder</code> on text inputs. Wicket Oat's fields leave them out, as before; plain Wicket fields styled with <code>Oat.Behaviors</code> keep them, so the browser checks a required one before the form is sent.</li><li><strong>Themes:</strong> the 19 themes are gone. Light and dark are a mode now: <code>setDefaultTheme(OatTheme.LIGHT)</code> becomes <code>setDefaultMode(OatMode.LIGHT)</code>, <code>Oat.Behaviors.theme(OatTheme.DARK)</code> becomes <code>Oat.Behaviors.mode(OatMode.DARK)</code>, and following the browser is the default mode, <code>SYSTEM</code>. To keep an old palette, copy its block from 0.7.0's <code>themes.css</code> into your CSS and register it with <code>addTheme</code>. A stored theme that no longer exists falls back to the default.</li><li><strong>Custom themes</strong> that set <code>color-scheme</code> look as before in either mode; better, write their colours as <code>light-dark()</code> pairs so they follow the mode.</li><li><strong>Stores:</strong> <code>OatThemeStore</code>, <code>SessionThemeStore</code> and <code>CookieThemeStore</code> are now <code>OatPreferenceStore</code>, <code>SessionPreferenceStore</code> and <code>CookiePreferenceStore</code>, one each for the skin, the theme and the mode.</li><li><strong>Switcher:</strong> <code>OatThemeSwitcher</code>'s links are under <code>choices</code> instead of <code>themes</code> (<code>switcher:choices:0:link</code> in a test), and its CSS class is <code>oat-switcher</code>.</li></ul>
 <p>The <a href="https://github.com/danielbartl/wicket-oat/blob/master/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> lists every change.</p>
 </section>
         <p class="guide-end">Something missing or unclear? <a href="https://github.com/danielbartl/wicket-oat/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
@@ -921,59 +970,7 @@ tester.executeBehavior(first.getBehaviors(AjaxFormComponentUpdatingBehavior.clas
 
 <script src="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.0/oat.min.js"
         integrity="sha384-VsJCNQuL4en6VCTEdp+V2Pn5YLddcJL5gHhToiWjiYB+Ozp8/YDchNaEzvQTvUHj" crossorigin="anonymous"></script>
-<script>
-(function () {
-  var root = document.documentElement;
-  var toggle = document.getElementById('theme-toggle');
-  var navToggle = document.getElementById('nav-toggle');
-  var navLinks = document.getElementById('site-nav-links');
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', function () {
-      var isOpen = !navLinks.hidden;
-      navLinks.hidden = isOpen;
-      navToggle.setAttribute('aria-expanded', String(!isOpen));
-    });
-
-    navLinks.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.hidden = true;
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  function isDark() {
-    var current = root.getAttribute('data-theme');
-    if (current === 'light') return false;
-    if (current === 'dark') return true;
-    if (current) {
-      var scheme = getComputedStyle(root).colorScheme || '';
-      return scheme.indexOf('dark') !== -1 && scheme.indexOf('light') === -1;
-    }
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-
-  function updateToggle() {
-    if (toggle) toggle.textContent = isDark() ? '☀️' : '🌙';
-  }
-
-  window.__wicketOatUpdateToggle = updateToggle;
-  updateToggle();
-
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      window.__wicketOatSetTheme(isDark() ? 'light' : 'dark');
-    });
-  }
-
-  document.querySelectorAll('[data-set-theme]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      window.__wicketOatSetTheme(el.getAttribute('data-set-theme'));
-    });
-  });
-})();
-</script>
+<script src="assets/site.js"></script>
 
 <script>
 (function () {

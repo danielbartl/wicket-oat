@@ -1,0 +1,25 @@
+/*
+ * Skin: mira, dense: 28px controls, small type and tight cards, for screens full of data.
+ *
+ * The values follow shadcn/ui's Mira style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="mira"],
+[data-skin="mira"] [data-theme] {
+    --skin-control-height: 1.75rem;
+    --skin-control-text: var(--text-8);
+    --skin-field-text: var(--text-7);
+    --skin-button-padding: .5rem;
+    --skin-field-padding: .5rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 20%, transparent);
+    --skin-ring-width: 2px;
+    --skin-ring-strength: 30%;
+    --skin-label-text: var(--text-8);
+    --skin-card-radius: var(--radius-large);
+    --skin-card-padding: 1rem;
+    --skin-card-text: var(--text-8);
+    --skin-card-shadow: none;
+    --skin-badge-text: .625rem;
+    --skin-alert-text: var(--text-8);
+    --skin-tab-text: var(--text-8);
+}

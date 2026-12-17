@@ -1,0 +1,30 @@
+/*
+ * Skin: lyra, boxy and sharp: square corners, small type, 32px controls and a 1px focus
+ * ring. shadcn suggests a monospace font with it, such as the Console theme's.
+ *
+ * The values follow shadcn/ui's Lyra style, through Shadleaf's and Shadwick's skins (Apache-2.0,
+ * see NOTICE). The rules that read them are in skin.css, which comes before this file.
+ */
+[data-skin="lyra"],
+[data-skin="lyra"] [data-theme] {
+    --radius-small: 0;
+    --radius-medium: 0;
+    --radius-large: 0;
+    --skin-control-height: 2rem;
+    --skin-control-text: var(--text-8);
+    --skin-control-radius: 0;
+    --skin-ring-width: 1px;
+    --skin-label-text: var(--text-8);
+    --skin-label-weight: var(--font-normal);
+    --skin-card-radius: 0;
+    --skin-card-padding: 1rem;
+    --skin-card-text: var(--text-8);
+    --skin-card-shadow: none;
+    --skin-badge-radius: 0;
+    --skin-check-radius: 0;
+    --skin-alert-radius: 0;
+    --skin-alert-text: var(--text-8);
+    --skin-tabs-radius: 0;
+    --skin-tab-radius: 0;
+    --skin-tab-text: var(--text-8);
+}

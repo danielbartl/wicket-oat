@@ -44,6 +44,7 @@ a.unstyled, .site-nav a {
 }
 
 .site-nav .brand {
+    white-space: nowrap;
     display: flex;
     align-items: center;
     gap: var(--space-2);
@@ -128,67 +129,6 @@ a.unstyled, .site-nav a {
 
 .section-header p {
     color: var(--muted-foreground);
-}
-
-/* ---------- Hero ---------- */
-
-.hero {
-    padding-block: var(--space-18) var(--space-16);
-    text-align: center;
-}
-
-.hero .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: var(--text-7);
-    font-weight: var(--font-semibold);
-    color: var(--primary);
-}
-
-.hero h1 {
-    font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
-    margin-block: var(--space-4);
-}
-
-.hero .tagline {
-    max-width: 640px;
-    margin-inline: auto;
-    font-size: var(--text-4);
-    color: var(--muted-foreground);
-}
-
-.hero .badges {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-2);
-    margin-block: var(--space-6);
-}
-
-.hero .cta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-3);
-    margin-block-start: var(--space-6);
-}
-
-/* ---------- Feature grid ---------- */
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: var(--space-5);
-}
-
-.feature-grid .card h3 {
-    margin-block-start: 0;
-    font-size: var(--text-4);
-}
-
-.feature-grid .card p {
-    color: var(--muted-foreground);
-    margin-block-end: 0;
 }
 
 /* ---------- Quick start ---------- */
@@ -298,30 +238,6 @@ a.unstyled, .site-nav a {
     max-width: 420px;
 }
 
-/* ---------- Theming ---------- */
-
-.theme-switcher {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-}
-
-.theme-swatch {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-medium);
-}
-
-.theme-swatch .dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: var(--radius-full);
-    background-color: var(--primary);
-    box-shadow: 0 0 0 2px var(--background);
-}
-
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -358,11 +274,6 @@ a.unstyled, .site-nav a {
 .showcase-card .showcase-footer .new-badge {
     float: inline-end;
     margin-inline-start: var(--space-2);
-}
-
-.release-note {
-    margin-block: var(--space-4) 0;
-    font-size: var(--text-7);
 }
 
 .showcase-card.wide {
@@ -964,10 +875,8 @@ a.unstyled, .site-nav a {
     border: 2px solid var(--border);
 }
 
-.walk-swatch[data-swatch="light"] { background: #ffffff; }
-.walk-swatch[data-swatch="nord"] { background: #5e81ac; }
-.walk-swatch[data-swatch="catppuccin-mocha"] { background: #cba6f7; }
-.walk-swatch[data-swatch="rose-pine-dawn"] { background: #d7827e; }
+/* Each swatch carries its look's theme, so it shows that theme's primary colour */
+.walk-swatch { background: var(--primary); }
 
 .walk-swatch.is-current {
     border-color: var(--foreground);
@@ -1149,4 +1058,638 @@ a.unstyled, .site-nav a {
     .walk-ajax {
         display: none;
     }
+}
+
+/* ---------- Hero: the headline and the studio ---------- */
+
+/* Oat pads <main>; the hero's background starts right under the bar instead */
+main:has(> .hero:first-child) {
+    padding-block-start: 0;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--space-10) var(--space-14);
+    background:
+        radial-gradient(60rem 32rem at 90% 0%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
+        radial-gradient(40rem 26rem at 0% 100%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 70%);
+}
+
+/* A faint dot grid that fades out downwards */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.hero .container {
+    max-width: 1280px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-12);
+    align-items: center;
+}
+
+.hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--text-8);
+    font-weight: var(--font-semibold);
+    color: var(--primary);
+    margin: 0;
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-block: var(--space-4) var(--space-5);
+    text-wrap: balance;
+}
+
+.hero-accent {
+    color: var(--primary);
+}
+
+.hero .tagline {
+    font-size: var(--text-5);
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+}
+
+.hero .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-6);
+}
+
+.hero .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.hero .announce {
+    margin-block: var(--space-5) 0;
+    font-size: var(--text-7);
+    color: var(--muted-foreground);
+}
+
+/* The window around the sample app, which carries a look of its own while it tours */
+.studio-window {
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius-large) + 4px);
+    box-shadow:
+        0 1px 2px rgb(0 0 0 / .06),
+        0 32px 64px -24px color-mix(in oklab, var(--primary) 40%, rgb(0 0 0 / .35));
+    overflow: hidden;
+}
+
+.studio-chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.studio-chrome span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.studio-chrome span:nth-child(2) { background: #febc2e; }
+.studio-chrome span:nth-child(3) { background: #28c840; }
+
+.studio-chrome em {
+    flex: 1;
+    margin-inline-end: 36px;
+    text-align: center;
+    font-style: normal;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.studio-app {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    grid-template-areas: "top top" "side main";
+    font-size: 0.875rem;
+}
+
+.studio-top {
+    grid-area: top;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.studio-brand {
+    flex: none;
+    width: 7.5rem;
+}
+
+.studio-top input {
+    margin: 0;
+    max-width: 16rem;
+    min-height: 0;
+    padding-block: var(--space-1);
+    font-size: 0.8125rem;
+}
+
+.studio-top figure {
+    margin: 0 0 0 auto;
+}
+
+.studio-side {
+    grid-area: side;
+    padding: var(--space-3) var(--space-2);
+    border-inline-end: 1px solid var(--border);
+    background-color: var(--faint);
+}
+
+.studio-side nav {
+    display: grid;
+    gap: 2px;
+}
+
+.studio-side a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-medium);
+    color: var(--muted-foreground);
+}
+
+.studio-side a[aria-current] {
+    background-color: var(--accent);
+    color: var(--foreground);
+    font-weight: var(--font-medium);
+}
+
+.studio-main {
+    grid-area: main;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    min-width: 0;
+}
+
+.studio-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.studio-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.studio-head p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+}
+
+.studio-main [role=alert] {
+    margin: 0;
+    padding-block: var(--space-2);
+    font-size: 0.8125rem;
+}
+
+.studio-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.studio-main .card {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+}
+
+.studio-stats .card {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+}
+
+.studio-stats small {
+    color: var(--muted-foreground);
+}
+
+.studio-stats strong {
+    font-size: 1.375rem;
+    line-height: 1.2;
+}
+
+.studio-stats .badge {
+    justify-self: start;
+}
+
+.studio-stats progress {
+    margin: var(--space-1) 0 0;
+}
+
+.studio-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-3);
+    align-items: start;
+}
+
+.studio-cols .card header h3 {
+    margin: 0 0 var(--space-2);
+    font-size: 0.875rem;
+}
+
+.studio-cols table {
+    margin: 0;
+}
+
+.studio-cols td {
+    padding-block: var(--space-2);
+}
+
+.studio-cols label {
+    font-size: 0.8125rem;
+    margin-block-end: var(--space-2);
+}
+
+.studio-cols input[type=text] {
+    min-height: 0;
+    padding-block: var(--space-1);
+    font-size: 0.8125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .studio-window,
+    .studio-window * {
+        transition: background-color .4s, color .4s, border-color .4s, border-radius .4s, box-shadow .4s;
+    }
+}
+
+/* The pickers under the window */
+.studio-controls {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    background-color: color-mix(in oklab, var(--card) 85%, transparent);
+    backdrop-filter: blur(8px);
+}
+
+.studio-title {
+    margin: 0 0 var(--space-1);
+    font-weight: var(--font-semibold);
+}
+
+.studio-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.studio-label {
+    font-size: var(--text-7);
+    font-weight: var(--font-medium);
+}
+
+.studio-label small {
+    display: block;
+    font-size: var(--text-8);
+    font-weight: var(--font-normal);
+    color: var(--muted-foreground);
+}
+
+.studio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.studio-options button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 1.875rem;
+    padding: 0 var(--space-2);
+    font-size: var(--text-8);
+    background-color: transparent;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+.studio-options button:hover {
+    background-color: var(--accent);
+}
+
+.studio-options button[aria-pressed="true"] {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-color: var(--primary);
+}
+
+/* Oat's buttons are display: inline-flex, which would show a hidden one */
+.studio-status [hidden] {
+    display: none;
+}
+
+/* The selected theme's dot sits on its own colour: ring it */
+.studio-options [aria-pressed="true"] .studio-dot {
+    color: inherit;
+    box-shadow: 0 0 0 2px;
+}
+
+.studio-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+.studio-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 2rem;
+    margin: 0;
+    font-size: var(--text-8);
+    color: var(--muted-foreground);
+}
+
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .studio-app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "top" "main";
+    }
+
+    .studio-side,
+    .studio-top input,
+    .studio-head .outline,
+    .studio-cols .card:last-child {
+        display: none;
+    }
+
+    .studio-stats,
+    .studio-cols {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .studio-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-1);
+    }
+}
+
+/* ---------- New in this release ---------- */
+
+.section-tight {
+    padding-block: var(--space-4) var(--space-12);
+}
+
+.release {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+    padding: var(--space-8);
+}
+
+.release h2 {
+    margin-block: var(--space-3);
+    font-size: var(--text-3);
+}
+
+.release p {
+    color: var(--muted-foreground);
+}
+
+.release-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.release-list li {
+    position: relative;
+    padding-inline-start: var(--space-6);
+}
+
+.release-list li::before {
+    content: "✓";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--success);
+    font-weight: var(--font-bold);
+}
+
+@media (max-width: 860px) {
+    .release {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-6);
+    }
+}
+
+/* ---------- Feature grid ---------- */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.feature-grid .card {
+    margin: 0;
+}
+
+.feature-grid .feature-wide {
+    grid-column: span 2;
+}
+
+.feature-icon {
+    display: block;
+    box-sizing: border-box;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.5rem;
+    margin-block-end: var(--space-3);
+    border-radius: var(--radius-medium);
+    background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+.feature-grid .card h3 {
+    margin-block: 0 var(--space-2);
+    font-size: var(--text-5);
+}
+
+.feature-grid .card p {
+    color: var(--muted-foreground);
+    margin-block-end: 0;
+}
+
+@media (max-width: 960px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-grid .feature-wide {
+        grid-column: auto;
+    }
+}
+
+/* ---------- Appearance: skin, theme and mode ---------- */
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.choice {
+    margin: 0;
+}
+
+.choice h3 {
+    margin: 0;
+}
+
+.choice h3 small {
+    font-size: var(--text-7);
+    font-weight: var(--font-normal);
+    color: var(--muted-foreground);
+}
+
+.choice > p {
+    color: var(--muted-foreground);
+    font-size: var(--text-7);
+}
+
+.choice-samples {
+    display: grid;
+    gap: var(--space-2);
+}
+
+/* Each sample carries its own skin, theme or mode */
+.choice-sample {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+}
+
+.choice-name {
+    flex: 1;
+    font-size: var(--text-7);
+    font-weight: var(--font-semibold);
+}
+
+.choice-sample input {
+    flex: 1.4;
+    min-width: 0;
+    margin: 0;
+}
+
+.appearance-code {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-5);
+    margin-block-start: var(--space-8);
+}
+
+.appearance-code pre {
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .choice-grid,
+    .appearance-code {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* A note under a section's cards */
+.release-note {
+    margin-block: var(--space-6) 0;
+    font-size: var(--text-7);
+    color: var(--muted-foreground);
+}
+
+/* ---------- Components ---------- */
+
+.more-link {
+    margin-block-start: var(--space-8);
+    text-align: center;
+}
+
+.page-top {
+    padding-block-start: var(--space-12);
+}
+
+.page-top .section-header h1 {
+    margin-block-start: var(--space-2);
+    font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+}
+
+/* ---------- Contrast ---------- */
+
+/* Inline code inside muted text keeps the body colour on its grey chip */
+:not(pre) > code {
+    color: var(--foreground);
+}
+
+/* Oat underlines links in paragraphs only; a link in a list item needs it as much */
+:is(.walk, .guide-content) li a:not([class]) {
+    text-decoration: underline;
+}
+
+/* A class name in a guide table's first column stays on one line */
+.guide-table td:first-child code {
+    white-space: nowrap;
 }

@@ -4,8 +4,12 @@ import dev.jbaby.wicket.oat.app.*;
 import dev.jbaby.wicket.oat.app.showcase.ShowcasePage;
 import org.apache.wicket.Page;
 import org.apache.wicket.csp.CSPDirective;
+import org.apache.wicket.markup.head.MetaDataHeaderItem;
 import org.apache.wicket.protocol.http.WebApplication;
 import org.apache.wicket.protocol.http.WicketFilter;
+import org.apache.wicket.request.cycle.RequestCycle;
+import org.apache.wicket.request.resource.PackageResourceReference;
+import org.apache.wicket.request.resource.ResourceReference;
 import org.apache.wicket.spring.injection.annot.SpringComponentInjector;
 import org.apache.wicket.util.lang.Bytes;
 import org.springframework.boot.SpringApplication;
@@ -93,6 +97,12 @@ public class WicketOatApplication {
 
                 // A public demo: cap uploads (Wicket's default is unlimited)
                 getApplicationSettings().setDefaultMaximumUploadSize(Bytes.megabytes(5));
+
+                // The Wicket Oat logo as every page's icon
+                ResourceReference favicon = new PackageResourceReference(WicketOatApplication.class, "favicon.svg");
+                getHeaderContributorListeners().add(response -> response.render(
+                        MetaDataHeaderItem.forLinkTag("icon", RequestCycle.get().urlFor(favicon, null).toString())
+                                .addTagAttribute("type", "image/svg+xml")));
             }
         };
     }

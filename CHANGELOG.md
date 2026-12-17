@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.9.0 (unreleased)
+
 ## 0.8.0 (2026-12-17)
 
 A release for Apache Wicket 11, and a new way to choose how an app looks. Wicket Oat is

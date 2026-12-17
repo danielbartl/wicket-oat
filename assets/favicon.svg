@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#574747"/>
-  <path d="M16 25V9" stroke="#fafafa" stroke-width="2" stroke-linecap="round"/>
-  <ellipse cx="12.5" cy="11.5" rx="3.2" ry="2.1" transform="rotate(-35 12.5 11.5)" fill="#fafafa"/>
-  <ellipse cx="19.5" cy="11.5" rx="3.2" ry="2.1" transform="rotate(35 19.5 11.5)" fill="#fafafa"/>
-  <ellipse cx="12.5" cy="16.5" rx="3.2" ry="2.1" transform="rotate(-35 12.5 16.5)" fill="#fafafa"/>
-  <ellipse cx="19.5" cy="16.5" rx="3.2" ry="2.1" transform="rotate(35 19.5 16.5)" fill="#fafafa"/>
-  <circle cx="16" cy="8" r="1.6" fill="#fafafa"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Wicket Oat</title>
+  <rect width="64" height="64" rx="14" fill="#18417c"/>
+  <path d="M11.5 16.5C9.14 24.4 15.31 42.36 21.78 46.42C24.39 39.23 18.22 21.28 11.5 16.5Z" fill="#f2cc7a"/>
+  <path d="M23.28 46.44C29.26 44.22 34.02 31.69 31.22 25.56C25.05 28.28 20.29 40.81 23.28 46.44Z" fill="#f9eed1"/>
+  <path d="M32.78 25.56C29.98 31.69 34.74 44.22 40.72 46.44C43.71 40.81 38.95 28.28 32.78 25.56Z" fill="#f2cc7a"/>
+  <path d="M42.22 46.42C48.69 42.36 54.86 24.4 52.5 16.5C45.78 21.28 39.61 39.23 42.22 46.42Z" fill="#f9eed1"/>
 </svg>

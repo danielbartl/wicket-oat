@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.0 (unreleased)
+## 0.8.0 (2026-12-17)
 
 A release for Apache Wicket 11, and a new way to choose how an app looks. Wicket Oat is
 built and tested on Wicket 11.1.0 now, and so needs Java 21, as Wicket 11 does. Its

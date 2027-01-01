@@ -1,11 +1,16 @@
 name: Release
 
+# Started by a pushed v* tag, or with "Run workflow" on master, which then sets the tag
+# itself once the files are at Maven Central.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency: release
 
 jobs:
   release:
@@ -23,13 +28,28 @@ jobs:
           server-username: MAVEN_CENTRAL_USERNAME
           server-password: MAVEN_CENTRAL_PASSWORD
 
-      - name: Check the tag matches the project version
+      - name: Check the version to release
         run: |
           version=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "Tag $GITHUB_REF_NAME does not match project version $version"
-            exit 1
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+              echo "Tag $GITHUB_REF_NAME does not match project version $version"
+              exit 1
+            fi
+          else
+            if [ "$GITHUB_REF" != refs/heads/master ]; then
+              echo "Releases start from master, not from $GITHUB_REF_NAME"
+              exit 1
+            fi
+            case "$version" in
+              *-SNAPSHOT) echo "$version is a development version: set the release version first"; exit 1 ;;
+            esac
+            if [ -n "$(git ls-remote --tags origin "refs/tags/v$version")" ]; then
+              echo "v$version is released already"
+              exit 1
+            fi
           fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Publish to Maven Central
         run: ./mvnw -B -P release deploy -pl wicket-oat-core -am -Dgpg.signer=bc
@@ -39,7 +59,15 @@ jobs:
           MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
 
+      - name: Tag the released commit
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$VERSION" -m "Wicket Oat $VERSION"
+          git push origin "v$VERSION"
+
       - name: Create GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "v$VERSION" --title "v$VERSION" --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}

@@ -20,7 +20,9 @@ import java.util.regex.Pattern;
  * follow shadcn/ui's styles: {@link #VEGA} its classic look, {@link #LYRA} boxy and sharp,
  * {@link #NOVA} compact, {@link #MAIA} soft and rounded, {@link #MIRA} dense, {@link #LUMA}
  * round and raised, {@link #RHEA} rounded and light, {@link #SERA} editorial and
- * {@link #SKETCH} hand-drawn.
+ * {@link #SKETCH} hand-drawn. {@link #SIVA} has thick outlines and hard shadows, after the
+ * HelpDesk application of Siva Prasad Reddy K.; with the default theme it brings colours of
+ * its own.
  * <p>
  * The current user's skin is read with {@link #current()} and changed with
  * {@link #setCurrent(OatSkin)}; it is kept by {@link OatSettings#getSkinStore()}. A skin
@@ -61,8 +63,13 @@ public record OatSkin(String value, String label, ResourceReference stylesheet) 
     public static final OatSkin SERA = builtIn("sera", "Sera");
     /** Hand-drawn, for mockups: pencil lines, uneven corners and a handwritten font. */
     public static final OatSkin SKETCH = builtIn("sketch", "Sketch");
+    /**
+     * Thick outlines, hard shadows and yellow highlights. With {@link OatTheme#DEFAULT} it
+     * brings its own colours, such as its blue sidebar, and font; any other theme keeps its own.
+     */
+    public static final OatSkin SIVA = builtIn("siva", "Siva");
 
-    private static final List<OatSkin> BUILT_INS = List.of(OAT, VEGA, LYRA, NOVA, MAIA, MIRA, LUMA, RHEA, SERA, SKETCH);
+    private static final List<OatSkin> BUILT_INS = List.of(OAT, VEGA, LYRA, NOVA, MAIA, MIRA, LUMA, RHEA, SERA, SKETCH, SIVA);
 
     public OatSkin {
         if (value == null || !VALUE.matcher(value).matches()) {

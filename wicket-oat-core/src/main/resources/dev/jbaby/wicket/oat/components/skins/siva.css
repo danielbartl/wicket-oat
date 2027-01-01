@@ -1,0 +1,178 @@
+/*
+ * Skin: siva, the look of Siva Prasad Reddy K.'s HelpDesk
+ * (https://github.com/sivaprasadreddy/helpdesk, MIT, see NOTICE): thick ink outlines, hard
+ * shadows, heavy headings, yellow highlights and a blue sidebar. The sizes are Vega's.
+ *
+ * The one skin that brings colours and a font of its own. They stand in for the Default
+ * theme's, Oat's plain ones: every other theme keeps its own, in siva's shapes.
+ *
+ * Follows Shadwick's Siva skin (Apache-2.0, see NOTICE). The rules that read the --skin-*
+ * values are in skin.css, which comes before this file.
+ */
+
+/*
+ * Bricolage Grotesque, Copyright 2022 The Bricolage Grotesque Project Authors
+ * (https://github.com/ateliertriay/bricolage), under the SIL Open Font License 1.1
+ * (fonts/bricolage-grotesque/OFL.txt). A variable font, Latin only: other scripts fall back
+ * to the next font in the stack. Served from the application, so the
+ * Content-Security-Policy needs no change.
+ */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/bricolage-grotesque/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2");
+}
+
+/* The shapes. What is current or a header is highlighted in the theme's accent. */
+[data-skin="siva"],
+[data-skin="siva"] [data-theme] {
+    --siva-ink: light-dark(var(--foreground), #000);
+    --siva-highlight: var(--accent);
+    --siva-on-highlight: var(--foreground);
+
+    --skin-button-weight: var(--font-bold);
+    --skin-button-border-width: 2px;
+    --skin-field-background: var(--card);
+    --skin-field-border-width: 2px;
+    --skin-check-border-width: 1.5px;
+    --skin-card-border: var(--border);
+    --skin-card-border-width: 2px;
+    --skin-card-shadow: 4px 4px 0 var(--siva-ink);
+    --skin-alert-border-width: 2px;
+}
+
+/* The colours and the font, in place of the Default theme's; also in what opens from the sidebar */
+[data-skin="siva"]:is([data-theme="default"], :not([data-theme])),
+[data-skin="siva"] [data-theme="default"],
+[data-skin="siva"]:is([data-theme="default"], :not([data-theme])) aside[data-sidebar] :is([popover], dialog) {
+    --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+    --siva-highlight: #ffe066;
+    --siva-on-highlight: #1b1340;
+    --background: light-dark(#fffdf5, #15112e);
+    --foreground: light-dark(#1b1340, #fff7e0);
+    --card: light-dark(#fff, #1e1942);
+    --card-foreground: light-dark(#1b1340, #fff7e0);
+    --primary: light-dark(#c2185b, #ff5fa2);
+    --primary-foreground: light-dark(#fff, #15112e);
+    --secondary: #c8f560;
+    --secondary-foreground: #1b1340;
+    --muted: light-dark(#fff3cc, #262054);
+    --muted-foreground: light-dark(#544873, #cbc3ea);
+    --faint: light-dark(#fff9e6, #221c4b);
+    --faint-foreground: light-dark(#6b5f89, #aea5d3);
+    --accent: light-dark(#ffe066, #40381f);
+    --danger: light-dark(#d42a18, #ff6a55);
+    --danger-foreground: light-dark(#fff, #15112e);
+    --border: light-dark(#1b1340, #cbc3ea);
+    --input: light-dark(#1b1340, #cbc3ea);
+    --ring: light-dark(#081994, #ffe066);
+    /* A lighter tint under tinted badges and alerts in dark mode, so their text keeps 4.5:1, also on a selected row */
+    --oat-status-tint: 15%;
+}
+
+/* The blue sidebar: what stands on it takes its colours */
+[data-skin="siva"]:is([data-theme="default"], :not([data-theme])) aside[data-sidebar] {
+    --background: light-dark(#081994, #2338e0);
+    --foreground: #fff;
+    --muted-foreground: #dfe3ff;
+    --accent: #ffe066;
+    --border: rgb(255 255 255 / .3);
+    --ring: #ffe066;
+    color: var(--foreground);
+}
+
+/* A count over a button's corner is opaque, or the button's outline would show through */
+[data-skin="siva"] .badge.oat-indicator-item:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"]) {
+    background-color: color-mix(in srgb, var(--_variant-color) 12%, var(--card));
+}
+
+@layer components {
+    /* Titles are tight and heavy */
+    :where([data-skin="siva"]) :is(h1, h2, h3, h4, h5, h6) {
+        font-weight: 800;
+        letter-spacing: -.02em;
+    }
+
+    /* A button has an ink outline and a hard shadow, which it is pressed into while it is held down */
+    :where([data-skin="siva"]) :is(button, [type=submit], [type=reset], [type=button], a.button):where(:not(.ghost, .oat-junction, .badge > button, [data-sidebar-toggle], [role=tab], [role=menuitem], [role=option], [role=switch])) {
+        border-color: var(--border);
+        box-shadow: 2px 2px 0 var(--siva-ink);
+    }
+
+    :where([data-skin="siva"]) :is(button, [type=submit], [type=reset], [type=button], a.button):where(:not(.ghost, .oat-junction, .badge > button, [data-sidebar-toggle], [role=tab], [role=menuitem], [role=option], [role=switch])):active {
+        box-shadow: none;
+        transform: translate(2px, 2px);
+    }
+
+    :where([data-skin="siva"]) :is(button, a.button).outline:where(:not([data-variant])) {
+        background-color: var(--card);
+    }
+
+    :where([data-skin="siva"]) :is(button, a.button).outline:where(:not([data-variant])):hover {
+        background-color: var(--accent);
+    }
+
+    /* What opens over the page */
+    :where([data-skin="siva"]) dialog {
+        box-shadow: 6px 6px 0 var(--siva-ink);
+    }
+
+    :where([data-skin="siva"]) ot-dropdown [popover]:not(.ot-tooltip) {
+        border: 2px solid var(--border);
+        box-shadow: 4px 4px 0 var(--siva-ink);
+    }
+
+    :where([data-skin="siva"]) .toast {
+        border-width: 2px;
+        border-inline-start-width: .5rem;
+        box-shadow: 4px 4px 0 var(--siva-ink);
+    }
+
+    :where([data-skin="siva"]) .badge {
+        border: 1.5px solid var(--border);
+        font-weight: var(--font-bold);
+    }
+
+    /* A table's header is highlighted, between two ink lines */
+    :where([data-skin="siva"]) thead {
+        border-block: 2px solid var(--border);
+    }
+
+    :where([data-skin="siva"]) thead :is(th, td) {
+        background-color: var(--siva-highlight);
+        color: var(--siva-on-highlight);
+        font-weight: var(--font-bold);
+    }
+
+    :where([data-skin="siva"]) [role=tablist] {
+        border: 2px solid var(--border);
+    }
+
+    :where([data-skin="siva"]) [role=tab] {
+        font-weight: var(--font-bold);
+    }
+
+    :where([data-skin="siva"]) [role=tab][aria-selected=true] {
+        background-color: var(--siva-highlight);
+        color: var(--siva-on-highlight);
+        box-shadow: none;
+    }
+
+    :where([data-skin="siva"]) :is(progress, meter) {
+        border: 1.5px solid var(--border);
+    }
+
+    /* The page one is on stands out in the sidebar like a sticker */
+    :where([data-skin="siva"]) aside[data-sidebar] nav :is(a, summary, button):is(:hover, [aria-current]),
+    :where([data-skin="siva"]) aside[data-sidebar] .ghost:hover {
+        background-color: var(--siva-highlight);
+        color: var(--siva-on-highlight);
+    }
+
+    :where([data-skin="siva"]) aside[data-sidebar] nav a[aria-current] {
+        font-weight: var(--font-bold);
+        box-shadow: 2px 2px 0 var(--siva-ink);
+    }
+}

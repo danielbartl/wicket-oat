@@ -47,7 +47,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>dev.jbaby</groupId>
     <artifactId>wicket-oat-core</artifactId>
-    <version>0.8.0</version>
+    <version>0.9.0</version>
 </dependency>
 ```
 

@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.9.0 (unreleased)
+## 0.9.0 (2027-01-01)
+
+A new skin, and the fixes of Oat UI 1.1.1. Nothing to change in your application.
 
 ### Changes
 
@@ -14,6 +16,7 @@
   the arrow keys move through a menu, and in tabs Home and End go to the first and the
   last one, and the arrow keys follow the reading direction in right-to-left languages.
 - Resetting a form brings back the tags an `OatTagInput` was loaded with.
+- The README and the demo application show the new Wicket Oat logo.
 
 ## 0.8.0 (2026-12-17)
 

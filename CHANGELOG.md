@@ -10,6 +10,10 @@
   they stand in for the Default theme's, and every other theme keeps its own. It bundles
   the Bricolage Grotesque font (SIL Open Font License), served by the app. An
   `OatSkinSwitcher` offers it after Sketch.
+- Oat UI 1.1.1 (was 1.1.0). Its CSS is unchanged. Its script skips disabled entries when
+  the arrow keys move through a menu, and in tabs Home and End go to the first and the
+  last one, and the arrow keys follow the reading direction in right-to-left languages.
+- Resetting a form brings back the tags an `OatTagInput` was loaded with.
 
 ## 0.8.0 (2026-12-17)
 

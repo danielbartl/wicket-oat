@@ -1,5 +1,7 @@
 # Changelog
 
+## 0.10.0 (unreleased)
+
 ## 0.9.0 (2027-01-01)
 
 A new skin, and the fixes of Oat UI 1.1.1. Nothing to change in your application.

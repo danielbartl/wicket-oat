@@ -104,7 +104,7 @@ See the "Running the Examples" section of the [README](README.md#running-the-exa
 ## Releasing
 
 Releases go to Maven Central (namespace `dev.jbaby`) from the `Release`
-workflow, which runs when a `v*` tag is pushed. It needs these repository
+workflow, which runs when a `v*` tag is pushed or when you start it by hand. It needs these repository
 secrets:
 
 - `MAVEN_CENTRAL_USERNAME` / `MAVEN_CENTRAL_PASSWORD`: a user token generated
@@ -119,9 +119,12 @@ To release:
 1. Set the release version (`./mvnw versions:set -DnewVersion=X.Y.Z -DgenerateBackupPoms=false`),
    update the version in the README, the examples' Getting Started page
    (`GettingStartedPage.html`) and `CHANGELOG.md`, and commit.
-2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`. The workflow checks
-   that the tag matches the project version, publishes `wicket-oat-parent` and
-   `wicket-oat-core`, and creates the GitHub release.
+2. Push the commit to `master`, then click **Run workflow** on the
+   [Release workflow's page](https://github.com/danielbartl/wicket-oat/actions/workflows/release.yml).
+   It uploads `wicket-oat-parent` and `wicket-oat-core` in the version `master` has,
+   tags that commit and creates the GitHub release. Or tag and push yourself:
+   `git tag -a vX.Y.Z -m "Wicket Oat X.Y.Z" && git push origin vX.Y.Z`. The workflow then
+   checks that the tag matches the project version and does the rest.
 3. The deployment waits on [central.sonatype.com](https://central.sonatype.com/publishing/deployments)
    until you click **Publish**.
 4. Set the next development version (e.g. `X.Y+1.0-SNAPSHOT`) and commit.

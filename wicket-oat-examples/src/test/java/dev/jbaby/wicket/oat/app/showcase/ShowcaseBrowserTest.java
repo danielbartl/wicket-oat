@@ -44,7 +44,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * every built-in skin and every built-in theme in light and dark mode, and with each overlay,
  * row editor, toast and suggestion list open; a visible focus on every control, in every
  * skin, light, dark and with Windows' forced colors; and no errors
- * in the console, such as a style or script the strict Content Security Policy blocked. Run with {@code ./mvnw test -pl wicket-oat-examples -Pbrowser}.
+ * in the console, such as a style or script the strict Content Security Policy blocked. Also
+ * what Oat's own script does with Wicket Oat's markup: dialogs, tabs and tag inputs. Run with {@code ./mvnw test -pl wicket-oat-examples -Pbrowser}.
  * Playwright downloads its Chromium the first time; {@code BROWSER_EXECUTABLE} points it at
  * another one instead.
  */
@@ -316,6 +317,73 @@ class ShowcaseBrowserTest {
         assertThat(wcagViolationsOn(page)).as("axe-core's WCAG violations with " + scenario + "'s list open in " + theme).isEmpty();
     }
 
+    @Test
+    void givenAnOpenDialogOnATouchScreen_whenTheUserTapsBesideIt_thenItCloses() {
+        // given
+        Page page = aPage(new Browser.NewContextOptions().setHasTouch(true));
+        page.navigate(url("scenario=dialog"));
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Open dialog")).tap();
+        Locator dialog = page.locator("dialog[open]");
+        dialog.waitFor();
+        finishAnimations(page);
+
+        // when
+        page.touchscreen().tap(5, 5);
+
+        // then
+        dialog.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+    }
+
+    @Test
+    void givenTabs_whenEndAndThenHomeIsPressed_thenTheLastAndThenTheFirstTabIsSelected() {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        page.navigate(url("scenario=tabs"));
+        Locator selected = page.locator("[role=tab][aria-selected=true]");
+        page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("Account")).focus();
+
+        // when
+        page.keyboard().press("End");
+        String afterEnd = selected.textContent().trim();
+        page.keyboard().press("Home");
+        String afterHome = selected.textContent().trim();
+
+        // then
+        assertThat(List.of(afterEnd, afterHome)).containsExactly("Password", "Account");
+    }
+
+    @Test
+    void givenATagInput_whenATagIsAdded_thenTheFormSendsItsTagsOnce() {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        page.navigate(origin() + "/form");
+        Locator text = page.getByLabel("Oat Tags");
+
+        // when
+        text.fill("kiwi");
+        text.press("Enter");
+
+        // then
+        assertThat(tagsTheFormSends(page)).isEqualTo("oatTags:input=apple,mango,kiwi");
+    }
+
+    @Test
+    void givenATagAdded_whenTheFormIsReset_thenTheTagsShownAndSentAreTheOnesItWasLoadedWith() {
+        // given
+        Page page = aPage(new Browser.NewContextOptions());
+        page.navigate(origin() + "/form");
+        Locator text = page.getByLabel("Oat Tags");
+        text.fill("kiwi");
+        text.press("Enter");
+
+        // when
+        page.evaluate("() => document.querySelector('ot-taginput').closest('form').reset()");
+
+        // then
+        assertThat(page.evaluate("() => document.querySelector('ot-taginput').value.join()")).isEqualTo("apple,mango");
+        assertThat(tagsTheFormSends(page)).isEqualTo("oatTags:input=apple,mango");
+    }
+
     // Each skin with Oat's own colours, and each theme with Oat's own shapes, light and dark
     static Stream<String> looks() {
         return Stream.concat(
@@ -388,6 +456,13 @@ class ShowcaseBrowserTest {
                 () => Promise.all(document.getAnimations()
                         .filter(animation => animation.effect?.getComputedTiming().endTime !== Infinity)
                         .map(animation => animation.finished.catch(() => null)))""");
+    }
+
+    // Everything in the form's data that holds a tag, as name=value
+    private static String tagsTheFormSends(Page page) {
+        return (String) page.evaluate("""
+                () => [...new FormData(document.querySelector('ot-taginput').closest('form'))]
+                        .filter(([, value]) => /apple|mango|kiwi/.test(value)).map(entry => entry.join('=')).join('&')""");
     }
 
     private String url(String query) {

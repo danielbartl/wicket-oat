@@ -14,7 +14,8 @@ import org.apache.wicket.markup.html.form.FormComponent;
  * field's comma-separated value seeds the component via its {@code .value}
  * property setter, and whenever the tags or the text being typed change, the
  * component's current tags are written back into the hidden field, with the text
- * not yet made a tag as one more.
+ * not yet made a tag as one more. Resetting the form brings back the tags it was
+ * loaded with, in both.
  */
 public class TagInputBehavior extends Behavior {
 
@@ -37,9 +38,13 @@ public class TagInputBehavior extends Behavior {
         // The component's "input" event comes when a tag is added or removed, the text box's
         // as the user types. Oat stops the text box's from bubbling, so listen in the capture
         // phase; then text not yet made a tag, e.g. before a click on Save, is sent too.
+        // On a reset, Oat goes back to the value attribute's tags, without an event.
         String script = String.format(
                 "(function(){var el=document.getElementById('%s'),hidden=document.getElementById('%s');" +
-                        "if(!el||!hidden)return;" +
+                        "if(!el||!hidden)return;var form=hidden.form,initial=hidden.value;" +
+                        "el.setAttribute('value',initial);" +
+                        "if(form){form.addEventListener('reset',function reset(){" +
+                        "if(el.isConnected){hidden.value=initial;}else{form.removeEventListener('reset',reset);}});}" +
                         "if(hidden.value){el.value=hidden.value.split(',').map(function(s){return s.trim();}).filter(Boolean);}" +
                         "el.addEventListener('input',function(){var tags=Array.isArray(el.value)?el.value.slice():[]," +
                         "text=el.querySelector('input');if(text&&text.value.trim()){tags.push(text.value);}" +

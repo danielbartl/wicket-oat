@@ -28,7 +28,7 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 
 - **Wicket-Style API:** Plain Wicket components, created with `new` and bound to models. Components driven by a callback also have lambda factories, like Wicket's own `AjaxLink.onClick(...)`: `OatButton.onClick("save", "Save", target -> ...)`.
 - **Modern Design:** Beautifully designed components like Buttons, Cards, Modals, and more.
-- **Skins, themes and modes:** Ten skins (Oat's own look and nine after shadcn/ui's styles), four themes and light, dark or the system's mode, each chosen apart from the others and switched per user.
+- **Skins, themes and modes:** Eleven skins (Oat's own look, nine after shadcn/ui's styles and Siva, after a HelpDesk application), four themes and light, dark or the system's mode, each chosen apart from the others and switched per user.
 - **Wicket 11:** Built for Apache Wicket 11, on Java 21 or newer.
 - **Spring Boot Integration:** Seamless integration with Spring Boot applications.
 - **Comprehensive Component Set:** Includes everything from basic buttons to complex data tables.
@@ -1234,6 +1234,9 @@ combination works:
   sharp), `NOVA` (compact), `MAIA` (soft and rounded), `MIRA` (dense), `LUMA` (round
   and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals,
   underlined fields) and `SKETCH` (hand-drawn, for mockups, with the Balsamiq Sans font).
+  `SIVA` has thick outlines, hard shadows and yellow highlights, after a HelpDesk
+  application; with the Default theme it also brings colours and a font of its own
+  (Bricolage Grotesque), and any other theme keeps its own.
 - the **theme**, the colours and the font: `OatTheme.DEFAULT` (Oat's own neutral
   colours), `HARBOR` (navy and slate, rounder corners), `PAPER` (warm paper and a serif
   font) and `CONSOLE` (a monospace font, a green accent, capital labels).
@@ -1405,4 +1408,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 It bundles [Oat UI](https://github.com/knadh/oat) by Kailash Nadh, also MIT
 licensed - see [LICENSE-oat.txt](wicket-oat-core/src/main/resources/META-INF/LICENSE-oat.txt).
 The skins and themes follow shadcn/ui's styles through Shadleaf and Shadwick, and the
-Sketch skin bundles the Balsamiq Sans font (SIL Open Font License) - see [NOTICE](NOTICE).
+Sketch skin bundles the Balsamiq Sans font (SIL Open Font License). The Siva skin follows
+Siva Prasad Reddy K.'s [HelpDesk](https://github.com/sivaprasadreddy/helpdesk) (MIT) and
+bundles the Bricolage Grotesque font (SIL Open Font License) - see [NOTICE](NOTICE).

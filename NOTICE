@@ -36,7 +36,19 @@ It includes CSS, fonts and design values from third-party projects:
   The full license ships beside them at
   dev/jbaby/wicket/oat/components/fonts/balsamiq-sans/OFL.txt.
 
-The MIT License (shadcn/ui, Basecoat):
+- HelpDesk (https://github.com/sivaprasadreddy/helpdesk), Copyright (c) 2026 K. Siva Prasad Reddy.
+  Licensed under the MIT License.
+  The Siva skin's colours, outlines, hard shadows and type come from its Siva
+  theme, through Shadwick's Siva skin.
+
+- Bricolage Grotesque (https://github.com/ateliertriay/bricolage).
+  Copyright 2022 The Bricolage Grotesque Project Authors.
+  Licensed under the SIL Open Font License, Version 1.1.
+  The Siva skin includes the unmodified variable Latin WOFF2 file, as packaged
+  by Fontsource. The full license ships beside it at
+  dev/jbaby/wicket/oat/components/fonts/bricolage-grotesque/OFL.txt.
+
+The MIT License (shadcn/ui, Basecoat, HelpDesk):
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal

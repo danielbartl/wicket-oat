@@ -2,6 +2,15 @@
 
 ## 0.9.0 (unreleased)
 
+### Changes
+
+- A new skin, `OatSkin.SIVA`: thick ink outlines, hard shadows, heavy headings and yellow
+  highlights, after the HelpDesk application of Siva Prasad Reddy K., as in Shadwick 0.4.1.
+  It is the one skin that brings colours and a font of its own, such as its blue sidebar:
+  they stand in for the Default theme's, and every other theme keeps its own. It bundles
+  the Bricolage Grotesque font (SIL Open Font License), served by the app. An
+  `OatSkinSwitcher` offers it after Sketch.
+
 ## 0.8.0 (2026-12-17)
 
 A release for Apache Wicket 11, and a new way to choose how an app looks. Wicket Oat is

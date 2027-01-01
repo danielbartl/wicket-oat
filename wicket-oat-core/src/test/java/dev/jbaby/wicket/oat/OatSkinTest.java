@@ -81,7 +81,7 @@ class OatSkinTest {
         List<String> skins = settings.getSkins().stream().map(OatSkin::value).toList();
 
         // then
-        assertThat(skins).containsExactly("oat", "vega", "lyra", "nova", "maia", "mira", "luma", "rhea", "sera", "sketch");
+        assertThat(skins).containsExactly("oat", "vega", "lyra", "nova", "maia", "mira", "luma", "rhea", "sera", "sketch", "siva");
         assertThat(settings.findSkin("sera")).isEqualTo(OatSkin.SERA);
         assertThat(OatSkin.builtIns()).allSatisfy(skin -> assertThat(skin.stylesheet() == null).isEqualTo(skin == OatSkin.OAT));
     }
@@ -107,7 +107,7 @@ class OatSkinTest {
         // then
         List<TagTester> links = TagTester.createTagsByAttribute(tester.getLastResponseAsString(), "wicket:id", "link", false);
         assertThat(links).extracting(link -> link.getAttribute("aria-label"))
-                .containsExactly("Oat", "Vega", "Lyra", "Nova", "Maia", "Mira", "Luma", "Rhea", "Sera", "Sketch");
+                .containsExactly("Oat", "Vega", "Lyra", "Nova", "Maia", "Mira", "Luma", "Rhea", "Sera", "Sketch", "Siva");
         assertThat(links.getFirst().getAttribute("aria-current")).isEqualTo("true");
         assertThat(links.get(1).getAttribute("aria-current")).isNull();
     }

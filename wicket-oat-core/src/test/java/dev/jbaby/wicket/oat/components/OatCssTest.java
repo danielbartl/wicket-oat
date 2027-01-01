@@ -31,7 +31,7 @@ class OatCssTest {
 
     private static final List<String> THEMES = List.of("harbor", "paper", "console");
 
-    private static final List<String> SKINS = List.of("vega", "lyra", "nova", "maia", "mira", "luma", "rhea", "sera", "sketch");
+    private static final List<String> SKINS = List.of("vega", "lyra", "nova", "maia", "mira", "luma", "rhea", "sera", "sketch", "siva");
 
     @Test
     void givenOatsDefaultThemeTokens_whenTheDefaultThemeIsRead_thenItRedeclaresEachOfThem() throws IOException {
@@ -110,6 +110,21 @@ class OatCssTest {
             // then: a part pinned to a theme keeps the page's skin, its corners and its font
             assertThat(onPinnedParts).as(skin).isTrue();
         }
+    }
+
+    @Test
+    void givenSivasColours_whenItsStylesheetIsRead_thenOnlyTheDefaultThemeTakesThem() throws IOException {
+        // given
+        String css = read("skins/siva.css").replaceAll("(?s)/\\*.*?\\*/", "");
+
+        // when: the rules that set a colour a theme sets, too
+        List<String> selectors = Pattern.compile("([^{}]+)\\{([^{}]*)\\}").matcher(css).results()
+                .filter(rule -> declarations(rule.group(2)).keySet().stream().anyMatch(token -> THEME_TOKEN.matcher(token).matches()))
+                .flatMap(rule -> Stream.of(rule.group(1).trim().split(",\n")))
+                .toList();
+
+        // then
+        assertThat(selectors).isNotEmpty().allSatisfy(selector -> assertThat(selector).contains("[data-theme=\"default\"]"));
     }
 
     @Test

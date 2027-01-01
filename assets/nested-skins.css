@@ -1,0 +1,240 @@
+/*
+ * For this site only: a part that shows another skin than the page, as the sample app and the
+ * samples under "Appearance" do. In an app the skin is always on <html>, and the library's
+ * stylesheets expect that: the page's skin would leave its shapes on such a part.
+ * First every shape goes back to skin.css's own value, then the part's skin sets its own, as in
+ * skins/<name>.css: keep the two in step.
+ */
+[data-skin][data-skin][data-skin]:not(html) {
+    --skin-alert-border-width: initial;
+    --skin-alert-radius: initial;
+    --skin-alert-text: initial;
+    --skin-badge-radius: initial;
+    --skin-badge-text: initial;
+    --skin-badge-tracking: initial;
+    --skin-badge-transform: initial;
+    --skin-button-border-width: initial;
+    --skin-button-padding: initial;
+    --skin-button-radius: initial;
+    --skin-button-shadow: initial;
+    --skin-button-tracking: initial;
+    --skin-button-transform: initial;
+    --skin-button-weight: initial;
+    --skin-card-border: initial;
+    --skin-card-border-width: initial;
+    --skin-card-padding: initial;
+    --skin-card-radius: initial;
+    --skin-card-shadow: initial;
+    --skin-card-text: initial;
+    --skin-check-border: initial;
+    --skin-check-border-width: initial;
+    --skin-check-radius: initial;
+    --skin-control-height: initial;
+    --skin-control-radius: initial;
+    --skin-control-text: initial;
+    --skin-dialog-radius: initial;
+    --skin-field-background: initial;
+    --skin-field-border: initial;
+    --skin-field-border-width: initial;
+    --skin-field-focus: initial;
+    --skin-field-padding: initial;
+    --skin-field-radius: initial;
+    --skin-field-shadow: initial;
+    --skin-field-text: initial;
+    --skin-label-text: initial;
+    --skin-label-tracking: initial;
+    --skin-label-transform: initial;
+    --skin-label-weight: initial;
+    --skin-ring-strength: initial;
+    --skin-ring-width: initial;
+    --skin-switch-radius: initial;
+    --skin-tab-radius: initial;
+    --skin-tab-text: initial;
+    --skin-tabs-radius: initial;
+}
+
+[data-skin][data-skin][data-skin="vega"]:not(html) {
+    --skin-field-shadow: 0 1px 2px rgb(0 0 0 / .05);
+}
+
+[data-skin][data-skin][data-skin="lyra"]:not(html) {
+    --radius-small: 0;
+    --radius-medium: 0;
+    --radius-large: 0;
+    --skin-control-height: 2rem;
+    --skin-control-text: var(--text-8);
+    --skin-control-radius: 0;
+    --skin-ring-width: 1px;
+    --skin-label-text: var(--text-8);
+    --skin-label-weight: var(--font-normal);
+    --skin-card-radius: 0;
+    --skin-card-padding: 1rem;
+    --skin-card-text: var(--text-8);
+    --skin-card-shadow: none;
+    --skin-badge-radius: 0;
+    --skin-check-radius: 0;
+    --skin-alert-radius: 0;
+    --skin-alert-text: var(--text-8);
+    --skin-tabs-radius: 0;
+    --skin-tab-radius: 0;
+    --skin-tab-text: var(--text-8);
+}
+
+[data-skin][data-skin][data-skin="nova"]:not(html) {
+    --skin-control-height: 2rem;
+    --skin-control-radius: var(--radius-large);
+    --skin-card-padding: 1rem;
+    --skin-card-shadow: none;
+}
+
+[data-skin][data-skin][data-skin="maia"]:not(html) {
+    --skin-control-radius: 2rem;
+    --skin-button-padding: .75rem;
+    --skin-field-padding: .75rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 30%, transparent);
+    --skin-card-radius: 1rem;
+    --skin-card-shadow: none;
+    --skin-check-radius: 6px;
+    --skin-tabs-radius: 2rem;
+    --skin-tab-radius: calc(var(--radius-large) + 4px);
+}
+
+[data-skin][data-skin][data-skin="mira"]:not(html) {
+    --skin-control-height: 1.75rem;
+    --skin-control-text: var(--text-8);
+    --skin-field-text: var(--text-7);
+    --skin-button-padding: .5rem;
+    --skin-field-padding: .5rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 20%, transparent);
+    --skin-ring-width: 2px;
+    --skin-ring-strength: 30%;
+    --skin-label-text: var(--text-8);
+    --skin-card-radius: var(--radius-large);
+    --skin-card-padding: 1rem;
+    --skin-card-text: var(--text-8);
+    --skin-card-shadow: none;
+    --skin-badge-text: .625rem;
+    --skin-alert-text: var(--text-8);
+    --skin-tab-text: var(--text-8);
+}
+
+[data-skin][data-skin][data-skin="luma"]:not(html) {
+    --skin-control-radius: 2rem;
+    --skin-field-radius: 1.5rem;
+    --skin-button-padding: .75rem;
+    --skin-field-padding: .75rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 50%, transparent);
+    --skin-field-border: transparent;
+    --skin-ring-strength: 30%;
+    --skin-card-radius: 2rem;
+    --skin-card-border: color-mix(in oklab, var(--foreground) 5%, transparent);
+    --skin-card-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+    --skin-badge-radius: 1.5rem;
+    --skin-check-radius: 5px;
+    --skin-alert-radius: 1rem;
+    --skin-tabs-radius: var(--radius-full);
+    --skin-tab-radius: var(--radius-full);
+}
+
+[data-skin][data-skin][data-skin="rhea"]:not(html) {
+    --skin-control-height: 2rem;
+    --skin-control-radius: 1rem;
+    --skin-button-padding: .75rem;
+    --skin-field-background: color-mix(in oklab, var(--input) 50%, transparent);
+    --skin-field-border: transparent;
+    --skin-ring-strength: 30%;
+    --skin-card-radius: 1.5rem;
+    --skin-card-padding: 1.25rem;
+    --skin-card-border: color-mix(in oklab, var(--foreground) 5%, transparent);
+    --skin-card-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+    --skin-badge-radius: 1rem;
+    --skin-check-radius: 5px;
+    --skin-alert-radius: 1rem;
+    --skin-tabs-radius: 1rem;
+    --skin-tab-radius: 1rem;
+}
+
+[data-skin][data-skin][data-skin="sera"]:not(html) {
+    --radius-small: 0;
+    --radius-medium: 0;
+    --radius-large: 0;
+    --skin-control-height: 2.5rem;
+    --skin-control-text: var(--text-8);
+    --skin-field-text: var(--text-6);
+    --skin-control-radius: 0;
+    --skin-button-padding: 1.5rem;
+    --skin-button-weight: var(--font-semibold);
+    --skin-button-transform: uppercase;
+    --skin-button-tracking: .1em;
+    --skin-field-padding: 0;
+    --skin-field-border-width: 0 0 1px 0;
+    --skin-field-focus: 0 1px 0 var(--ring);
+    --skin-ring-width: 2px;
+    --skin-ring-strength: 30%;
+    --skin-label-text: var(--text-8);
+    --skin-label-weight: var(--font-semibold);
+    --skin-label-transform: uppercase;
+    --skin-label-tracking: .025em;
+    --skin-card-radius: 0;
+    --skin-card-padding: 2rem;
+    --skin-card-border: color-mix(in oklab, var(--foreground) 5%, transparent);
+    --skin-card-shadow: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+    --skin-badge-radius: 0;
+    --skin-badge-text: .625rem;
+    --skin-badge-transform: uppercase;
+    --skin-badge-tracking: .1em;
+    --skin-check-radius: 0;
+    --skin-switch-radius: 0;
+    --skin-alert-radius: 0;
+    --skin-tabs-radius: 0;
+    --skin-tab-radius: 0;
+    --skin-tab-text: var(--text-8);
+}
+
+[data-skin][data-skin][data-skin="sketch"]:not(html) {
+    --font-sans: "Balsamiq Sans", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive;
+    --sketch-shape: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    --sketch-shape-alt: 15px 255px 15px 225px / 225px 15px 255px 15px;
+    --sketch-shape-small: 10px 3px 9px 3px / 3px 9px 3px 10px;
+    --sketch-shape-pill: 999px 850px 999px 900px / 850px 999px 900px 999px;
+    --sketch-pencil: color-mix(in oklab, var(--foreground) 80%, transparent);
+    --sketch-shadow: 2px 3px 0 color-mix(in oklab, var(--foreground) 18%, transparent);
+
+    --skin-control-radius: var(--sketch-shape);
+    --skin-button-padding: .75rem;
+    --skin-button-weight: var(--font-normal);
+    --skin-button-border-width: 2px;
+    --skin-field-border: var(--sketch-pencil);
+    --skin-field-border-width: 2px;
+    --skin-label-weight: var(--font-normal);
+    --skin-card-radius: var(--sketch-shape);
+    --skin-card-border: var(--sketch-pencil);
+    --skin-card-border-width: 2px;
+    --skin-card-shadow: var(--sketch-shadow);
+    --skin-dialog-radius: var(--sketch-shape-alt);
+    --skin-badge-radius: var(--sketch-shape-pill);
+    --skin-check-radius: var(--sketch-shape-small);
+    --skin-check-border: var(--sketch-pencil);
+    --skin-check-border-width: 2px;
+    --skin-switch-radius: var(--sketch-shape-pill);
+    --skin-alert-radius: var(--sketch-shape-alt);
+    --skin-alert-border-width: 2px;
+    --skin-tabs-radius: var(--sketch-shape);
+    --skin-tab-radius: var(--sketch-shape-small);
+}
+
+[data-skin][data-skin][data-skin="siva"]:not(html) {
+    --siva-ink: light-dark(var(--foreground), #000);
+    --siva-highlight: var(--accent);
+    --siva-on-highlight: var(--foreground);
+
+    --skin-button-weight: var(--font-bold);
+    --skin-button-border-width: 2px;
+    --skin-field-background: var(--card);
+    --skin-field-border-width: 2px;
+    --skin-check-border-width: 1.5px;
+    --skin-card-border: var(--border);
+    --skin-card-border-width: 2px;
+    --skin-card-shadow: 4px 4px 0 var(--siva-ink);
+    --skin-alert-border-width: 2px;
+}

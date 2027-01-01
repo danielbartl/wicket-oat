@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Wicket Oat User Guide">
 <meta name="twitter:description" content="The complete guide to Wicket Oat: installing it, its concepts, forms, data tables, CRUD, trees, page building blocks, charts, theming, translations, security, accessibility and testing.">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.0/oat.min.css"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.1/oat.min.css"
       integrity="sha384-W8Z3f/RFchsEaPcbktneR+q+yniOOmbyw/5T4SLu439RBvA92XMmMoZWdjkpDQhH" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/themes.css">
 <link rel="stylesheet" href="assets/wicket-oat.css">
@@ -39,6 +39,7 @@
 <link rel="stylesheet" href="assets/skins/rhea.css">
 <link rel="stylesheet" href="assets/skins/sera.css">
 <link rel="stylesheet" href="assets/skins/sketch.css">
+<link rel="stylesheet" href="assets/skins/siva.css">
 <link rel="stylesheet" href="assets/style.css">
 
 <script>
@@ -48,7 +49,7 @@
   var KEY = 'wicket-oat-site-look';
   var root = document.documentElement;
   var CHOICES = {
-    skin: ['oat', 'vega', 'lyra', 'nova', 'maia', 'mira', 'luma', 'rhea', 'sera', 'sketch'],
+    skin: ['oat', 'vega', 'lyra', 'nova', 'maia', 'mira', 'luma', 'rhea', 'sera', 'sketch', 'siva'],
     theme: ['default', 'harbor', 'paper', 'console'],
     mode: ['light', 'dark', 'system']
   };
@@ -177,7 +178,7 @@
 <li><a href="#ai-skill">Coding agents</a>
 <ol><li><a href="#agent-rules">Other agents</a></li></ol>
 </li>
-<li><a href="#whats-new">What's new in 0.8.0</a>
+<li><a href="#whats-new">What's new in 0.9.0</a>
 </li>
 </ol>
         </details>
@@ -192,9 +193,9 @@
 <pre class="guide-code" data-lang="Maven"><code>&lt;dependency&gt;
     &lt;groupId&gt;dev.jbaby&lt;/groupId&gt;
     &lt;artifactId&gt;wicket-oat-core&lt;/artifactId&gt;
-    &lt;version&gt;0.8.0&lt;/version&gt;
+    &lt;version&gt;0.9.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
-<aside class="guide-note" role="note"><p>0.8.0 brings skins, themes and modes, and Apache Wicket 11. Upgrading from 0.7.x? See <a href="#whats-new">What's new in 0.8.0</a>. For Wicket 10 and Java 17, stay on 0.7.0.</p></aside>
+<aside class="guide-note" role="note"><p>0.9.0 adds the Siva skin; coming from 0.8.0, there is nothing else to change. Upgrading from 0.7.x? See <a href="#upgrading">Upgrading from 0.7.x</a>. For Wicket 10 and Java 17, stay on 0.7.0.</p></aside>
 <h3 id="install">Install it in your application <a class="guide-anchor" href="#install" aria-label="Link to this section">#</a></h3>
 <p>Call <code>WicketOats.install(this)</code> in your application's <code>init()</code>. It adds Oat's CSS and JavaScript to every page, registers the skins and themes, hooks the busy indicator into Ajax requests, and adds the one CSP source Oat needs.</p>
 <pre class="guide-code" data-lang="Java"><code>public class MyApplication extends WebApplication {
@@ -815,7 +816,7 @@ OatIcon.register("brand", "&lt;path d=\"...\"/&gt;");              // your own, 
 <h2 id="theming">Appearance <a class="guide-anchor" href="#theming" aria-label="Link to this section">#</a></h2>
 <p>Three choices set how an app looks, apart from each other, so every combination works: the <strong>skin</strong> sets the shapes (corners, control heights, type sizes, borders, shadows and the focus ring), the <strong>theme</strong> the colours and the font, and the <strong>mode</strong> light, dark or the system's. <code>OatAppLayout</code> puts them on <code>&lt;html&gt;</code> as <code>data-skin</code>, <code>data-theme</code> and <code>data-mode</code>, kept per user in the cookies <code>oat-skin</code>, <code>oat-theme</code> and <code>oat-mode</code>. An app that chooses nothing gets Oat's own look in the system's mode. The picker at the top of the <a href="index.html">home page</a> shows them in any combination.</p>
 <h3 id="themes">Skins, themes and modes <a class="guide-anchor" href="#themes" aria-label="Link to this section">#</a></h3>
-<div class="table"><table class="guide-table"><thead><tr><th scope="col">Choice</th><th scope="col">Built in</th></tr></thead><tbody><tr><td><code>OatSkin</code></td><td><code>OAT</code> (Oat UI's own look, the default), and <code>VEGA</code>, <code>LYRA</code>, <code>NOVA</code>, <code>MAIA</code>, <code>MIRA</code>, <code>LUMA</code>, <code>RHEA</code>, <code>SERA</code> and <code>SKETCH</code> after shadcn/ui's styles</td></tr><tr><td><code>OatTheme</code></td><td><code>DEFAULT</code> (Oat's own colours), <code>HARBOR</code>, <code>PAPER</code> and <code>CONSOLE</code></td></tr><tr><td><code>OatMode</code></td><td><code>LIGHT</code>, <code>DARK</code> and <code>SYSTEM</code> (the default)</td></tr></tbody></table></div>
+<div class="table"><table class="guide-table"><thead><tr><th scope="col">Choice</th><th scope="col">Built in</th></tr></thead><tbody><tr><td><code>OatSkin</code></td><td><code>OAT</code> (Oat UI's own look, the default), and <code>VEGA</code>, <code>LYRA</code>, <code>NOVA</code>, <code>MAIA</code>, <code>MIRA</code>, <code>LUMA</code>, <code>RHEA</code>, <code>SERA</code> and <code>SKETCH</code> after shadcn/ui's styles, and <code>SIVA</code>, after a HelpDesk application: with the Default theme it brings colours and a font of its own</td></tr><tr><td><code>OatTheme</code></td><td><code>DEFAULT</code> (Oat's own colours), <code>HARBOR</code>, <code>PAPER</code> and <code>CONSOLE</code></td></tr><tr><td><code>OatMode</code></td><td><code>LIGHT</code>, <code>DARK</code> and <code>SYSTEM</code> (the default)</td></tr></tbody></table></div>
 <pre class="guide-code" data-lang="Java"><code>WicketOats.install(this)
         .setDefaultSkin(OatSkin.MAIA)                      // what a new user gets
         .setDefaultTheme(OatTheme.HARBOR)
@@ -951,9 +952,12 @@ tester.executeBehavior(first.getBehaviors(AjaxFormComponentUpdatingBehavior.clas
 <p>The docs for agents follow the <a href="https://llmstxt.org" target="_blank" rel="noopener">llms.txt</a> convention: <a href="llms.txt"><code>llms.txt</code></a> has the same rules and links to the user guide and the references as Markdown, from the current release's tag, and <a href="llms-full.txt"><code>llms-full.txt</code></a> has all of them in one file. Without a rules file, a prompt like this gets an agent started: <em>"Read https://wicket-oat.dev/llms.txt, then add a delete confirmation to the invoices table."</em></p>
 </section>
 <section class="guide-section" aria-labelledby="whats-new">
-<h2 id="whats-new">What's new in 0.8.0 <a class="guide-anchor" href="#whats-new" aria-label="Link to this section">#</a></h2>
-<p>0.8.0 brings a new way to choose how an app looks, and moves to Apache Wicket 11:</p>
-<ul><li><strong>Skins, themes and modes</strong> replace the 19 themes: ten skins for the shapes, four themes for the colours and the font, and light, dark or the system's mode, each kept in a cookie. Every combination meets WCAG AA in both modes. See <a href="#theming">Appearance</a>.</li><li><strong>Wicket 11 and Java 21:</strong> built and tested on Wicket 11.1.0. Components render as they did on Wicket 10.</li><li><strong>Printing:</strong> printed pages are light in every theme and mode.</li></ul>
+<h2 id="whats-new">What's new in 0.9.0 <a class="guide-anchor" href="#whats-new" aria-label="Link to this section">#</a></h2>
+<p>0.9.0 brings a new skin and the fixes of Oat 1.1.1. Coming from 0.8.0, there is nothing to change in your application:</p>
+<ul><li><strong>The Siva skin:</strong> <code>OatSkin.SIVA</code> has thick outlines, hard shadows and yellow highlights, after the <a href="https://github.com/sivaprasadreddy/helpdesk" target="_blank" rel="noopener">HelpDesk</a> application of Siva Prasad Reddy K. With the Default theme it brings colours and a font of its own; every other theme keeps its own. An <code>OatSkinSwitcher</code> offers it after Sketch. See <a href="#theming">Appearance</a>.</li><li><strong>Keyboard:</strong> the arrow keys skip disabled menu entries, Home and End go to the first and the last tab, and the arrow keys follow the reading direction in right-to-left languages.</li><li><strong>Tags:</strong> resetting a form brings back the tags an <code>OatTagInput</code> was loaded with.</li></ul>
+<h3 id="whats-new-0-8">What came with 0.8.0 <a class="guide-anchor" href="#whats-new-0-8" aria-label="Link to this section">#</a></h3>
+<p>0.8.0 brought a new way to choose how an app looks, and moved to Apache Wicket 11:</p>
+<ul><li><strong>Skins, themes and modes</strong> replaced the 19 themes: ten skins for the shapes, four themes for the colours and the font, and light, dark or the system's mode, each kept in a cookie. Every combination meets WCAG AA in both modes. See <a href="#theming">Appearance</a>.</li><li><strong>Wicket 11 and Java 21:</strong> built and tested on Wicket 11.1.0. Components render as they did on Wicket 10.</li><li><strong>Printing:</strong> printed pages are light in every theme and mode.</li></ul>
 <h3 id="upgrading">Upgrading from 0.7.x <a class="guide-anchor" href="#upgrading" aria-label="Link to this section">#</a></h3>
 <ul><li><strong>Wicket 11 and Java 21:</strong> 0.8.0 needs Wicket 11.1.0 or newer and a Servlet 6.1 container, such as Tomcat 11 or Jetty 12.1 (Spring Boot 4 brings one). For Wicket 10 and Java 17, stay on 0.7.0.</li><li><strong>Fields:</strong> Wicket 11 writes <code>required</code>, <code>pattern</code> and the label as <code>placeholder</code> on text inputs. Wicket Oat's fields leave them out, as before; plain Wicket fields styled with <code>Oat.Behaviors</code> keep them, so the browser checks a required one before the form is sent.</li><li><strong>Themes:</strong> the 19 themes are gone. Light and dark are a mode now: <code>setDefaultTheme(OatTheme.LIGHT)</code> becomes <code>setDefaultMode(OatMode.LIGHT)</code>, <code>Oat.Behaviors.theme(OatTheme.DARK)</code> becomes <code>Oat.Behaviors.mode(OatMode.DARK)</code>, and following the browser is the default mode, <code>SYSTEM</code>. To keep an old palette, copy its block from 0.7.0's <code>themes.css</code> into your CSS and register it with <code>addTheme</code>. A stored theme that no longer exists falls back to the default.</li><li><strong>Custom themes</strong> that set <code>color-scheme</code> look as before in either mode; better, write their colours as <code>light-dark()</code> pairs so they follow the mode.</li><li><strong>Stores:</strong> <code>OatThemeStore</code>, <code>SessionThemeStore</code> and <code>CookieThemeStore</code> are now <code>OatPreferenceStore</code>, <code>SessionPreferenceStore</code> and <code>CookiePreferenceStore</code>, one each for the skin, the theme and the mode.</li><li><strong>Switcher:</strong> <code>OatThemeSwitcher</code>'s links are under <code>choices</code> instead of <code>themes</code> (<code>switcher:choices:0:link</code> in a test), and its CSS class is <code>oat-switcher</code>.</li></ul>
 <p>The <a href="https://github.com/danielbartl/wicket-oat/blob/master/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> lists every change.</p>
@@ -973,8 +977,8 @@ tester.executeBehavior(first.getBehaviors(AjaxFormComponentUpdatingBehavior.clas
     <p>Wicket Oat is an independent project and is not affiliated with the Apache Software Foundation.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.0/oat.min.js"
-        integrity="sha384-VsJCNQuL4en6VCTEdp+V2Pn5YLddcJL5gHhToiWjiYB+Ozp8/YDchNaEzvQTvUHj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.1/oat.min.js"
+        integrity="sha384-Xe2fp68Dfz7CV2BEyg9pWIldP55UAwLN7EiQWsdkReDav+4tVxnyOnmaDGQgUDze" crossorigin="anonymous"></script>
 <script src="assets/site.js"></script>
 
 <script>

@@ -18,6 +18,7 @@
     { skin: 'sera', theme: 'paper', mode: 'light' },
     { skin: 'luma', theme: 'harbor', mode: 'dark' },
     { skin: 'sketch', theme: 'default', mode: 'light' },
+    { skin: 'siva', theme: 'default', mode: 'light' },
     { skin: 'nova', theme: 'paper', mode: 'dark' },
     { skin: 'rhea', theme: 'console', mode: 'light' },
     { skin: 'mira', theme: 'default', mode: 'dark' },

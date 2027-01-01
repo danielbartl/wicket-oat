@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wicket Oat — UI Components for Apache Wicket</title>
-<meta name="description" content="Wicket Oat is a modern, accessible UI component library for Apache Wicket, built on Oat: ten skins, four themes, light and dark, rendered on the server.">
+<meta name="description" content="Wicket Oat is a modern, accessible UI component library for Apache Wicket, built on Oat: eleven skins, four themes, light and dark, rendered on the server.">
 <link rel="canonical" href="https://wicket-oat.dev/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wicket-oat.dev/">
 <meta property="og:title" content="Wicket Oat — UI Components for Apache Wicket">
-<meta property="og:description" content="Wicket Oat is a modern, accessible UI component library for Apache Wicket, built on Oat: ten skins, four themes, light and dark, rendered on the server.">
+<meta property="og:description" content="Wicket Oat is a modern, accessible UI component library for Apache Wicket, built on Oat: eleven skins, four themes, light and dark, rendered on the server.">
 <meta property="og:image" content="https://wicket-oat.dev/assets/og-image.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Wicket Oat: UI components for Apache Wicket">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wicket Oat — UI Components for Apache Wicket">
-<meta name="twitter:description" content="Wicket Oat is a modern, accessible UI component library for Apache Wicket, built on Oat: ten skins, four themes, light and dark, rendered on the server.">
+<meta name="twitter:description" content="Wicket Oat is a modern, accessible UI component library for Apache Wicket, built on Oat: eleven skins, four themes, light and dark, rendered on the server.">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.0/oat.min.css"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.1/oat.min.css"
       integrity="sha384-W8Z3f/RFchsEaPcbktneR+q+yniOOmbyw/5T4SLu439RBvA92XMmMoZWdjkpDQhH" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/themes.css">
 <link rel="stylesheet" href="assets/wicket-oat.css">
@@ -39,6 +39,8 @@
 <link rel="stylesheet" href="assets/skins/rhea.css">
 <link rel="stylesheet" href="assets/skins/sera.css">
 <link rel="stylesheet" href="assets/skins/sketch.css">
+<link rel="stylesheet" href="assets/skins/siva.css">
+<link rel="stylesheet" href="assets/nested-skins.css">
 <link rel="stylesheet" href="assets/style.css">
 
 <script>
@@ -48,7 +50,7 @@
   var KEY = 'wicket-oat-site-look';
   var root = document.documentElement;
   var CHOICES = {
-    skin: ['oat', 'vega', 'lyra', 'nova', 'maia', 'mira', 'luma', 'rhea', 'sera', 'sketch'],
+    skin: ['oat', 'vega', 'lyra', 'nova', 'maia', 'mira', 'luma', 'rhea', 'sera', 'sketch', 'siva'],
     theme: ['default', 'harbor', 'paper', 'console'],
     mode: ['light', 'dark', 'system']
   };
@@ -122,7 +124,7 @@
             <h1>Good-looking Wicket apps, <span class="hero-accent">rendered on the server</span></h1>
             <p class="tagline">Wicket Oat is a component library for Apache Wicket, built on
                 <a href="https://oat.ink" target="_blank" rel="noopener">Oat</a>'s small, semantic CSS:
-                real HTML that screen readers and keyboards understand, in ten skins, four themes,
+                real HTML that screen readers and keyboards understand, in eleven skins, four themes,
                 light and dark. No client framework, no utility classes: just Wicket.</p>
             <div class="cta">
                 <a class="button large" href="#quick-start">Get started</a>
@@ -134,8 +136,8 @@
                 <span class="badge" data-variant="secondary">Oat 1.1</span>
                 <span class="badge" data-variant="secondary">MIT</span>
             </div>
-            <p class="announce"><a href="#new"><span class="badge new-badge" data-variant="success">New in 0.8.0</span></a>
-                Skins, themes and modes, and Wicket 11. <a href="#new">What changed</a></p>
+            <p class="announce"><a href="#new"><span class="badge new-badge" data-variant="success">New in 0.9.0</span></a>
+                Siva, a bold new skin. <a href="#new">What changed</a></p>
         </div>
 
         <div class="studio">
@@ -223,6 +225,7 @@
                         <button type="button" data-look="rhea">Rhea</button>
                         <button type="button" data-look="sera">Sera</button>
                         <button type="button" data-look="sketch">Sketch</button>
+                        <button type="button" data-look="siva">Siva</button>
                     </div>
                 </div>
                 <div class="studio-row">
@@ -255,18 +258,19 @@
     <div class="container">
         <div class="release card">
             <div class="release-head">
-                <span class="badge new-badge" data-variant="success">New in 0.8.0</span>
-                <h2>Skins, themes and modes, on Wicket 11</h2>
-                <p>The 19 themes make way for three choices made apart from each other. Every
-                    combination meets WCAG AA in light and dark, and an app that chooses nothing
-                    looks exactly as before. Wicket Oat now builds on Apache Wicket 11 and Java 21.</p>
+                <span class="badge new-badge" data-variant="success">New in 0.9.0</span>
+                <h2>Siva, a skin with thick outlines and hard shadows</h2>
+                <p>It follows the <a href="https://github.com/sivaprasadreddy/helpdesk" target="_blank" rel="noopener">HelpDesk</a>
+                    application of Siva Prasad Reddy K. Coming from 0.8.0, there is nothing to
+                    change in your application: raise the version and pick
+                    <code>OatSkin.SIVA</code> if you like it.</p>
                 <a href="https://github.com/danielbartl/wicket-oat/blob/master/CHANGELOG.md" target="_blank" rel="noopener">Changelog and upgrade notes</a>
             </div>
             <ul class="release-list">
-                <li><strong>Ten skins</strong> set the shapes: Oat's own, and nine after shadcn/ui's styles, from boxy Lyra to hand-drawn Sketch.</li>
-                <li><strong>Four themes</strong> set the colours and the font: Default, Harbor, Paper and Console, or your own in a few lines of CSS.</li>
-                <li><strong>Light, dark or the system's</strong>, as a mode of its own, kept in a cookie like the other two.</li>
-                <li><strong>Wicket 11 and Java 21.</strong> Components render as they did on Wicket 10; stay on 0.7 for Wicket 10.</li>
+                <li><strong>Colours and a font of its own</strong> with the Default theme: a blue sidebar, yellow highlights and Bricolage Grotesque, served by your app. Every other theme keeps its own, in Siva's shapes.</li>
+                <li><strong>Eleven skins</strong> now: Oat's own, nine after shadcn/ui's styles, from boxy Lyra to hand-drawn Sketch, and Siva.</li>
+                <li><strong>Better keyboard use</strong>, with Oat 1.1.1: the arrow keys skip disabled menu entries, and Home and End go to the first and the last tab.</li>
+                <li><strong>Tags come back</strong> when a form is reset: an <code>OatTagInput</code> shows those it was loaded with.</li>
             </ul>
         </div>
     </div>
@@ -305,7 +309,7 @@
             <article class="card">
                 <svg class="feature-icon" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
                 <h3>Skins, themes, modes</h3>
-                <p>Ten skins, four themes, light and dark, kept per user in a cookie, plus your
+                <p>Eleven skins, four themes, light and dark, kept per user in a cookie, plus your
                     own theme in a few lines of CSS. <a href="#appearance">See them</a></p>
             </article>
             <article class="card">
@@ -362,6 +366,7 @@
                     <div class="choice-sample" data-skin="lyra"><span class="choice-name">Lyra</span><input type="text" value="Ada" aria-label="Name in Lyra"><button type="button" class="small">Save</button></div>
                     <div class="choice-sample" data-skin="luma"><span class="choice-name">Luma</span><input type="text" value="Ada" aria-label="Name in Luma"><button type="button" class="small">Save</button></div>
                     <div class="choice-sample" data-skin="sketch"><span class="choice-name">Sketch</span><input type="text" value="Ada" aria-label="Name in Sketch"><button type="button" class="small">Save</button></div>
+                    <div class="choice-sample" data-skin="siva" data-theme="default"><span class="choice-name">Siva</span><input type="text" value="Ada" aria-label="Name in Siva"><button type="button" class="small">Save</button></div>
                 </div>
             </article>
             <article class="card choice">
@@ -956,7 +961,7 @@ preview.add(Oat.Behaviors.mode(OatMode.DARK));</code></pre>
                     <pre><code>&lt;dependency&gt;
     &lt;groupId&gt;dev.jbaby&lt;/groupId&gt;
     &lt;artifactId&gt;wicket-oat-core&lt;/artifactId&gt;
-    &lt;version&gt;0.8.0&lt;/version&gt;
+    &lt;version&gt;0.9.0&lt;/version&gt;
 &lt;/dependency&gt;</code></pre>
                 </div>
             </div>
@@ -1048,8 +1053,8 @@ add(OatButton.onClick("save", "Save changes", target -&gt;
     <p>Wicket Oat is an independent project and is not affiliated with the Apache Software Foundation.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.0/oat.min.js"
-        integrity="sha384-VsJCNQuL4en6VCTEdp+V2Pn5YLddcJL5gHhToiWjiYB+Ozp8/YDchNaEzvQTvUHj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.1/oat.min.js"
+        integrity="sha384-Xe2fp68Dfz7CV2BEyg9pWIldP55UAwLN7EiQWsdkReDav+4tVxnyOnmaDGQgUDze" crossorigin="anonymous"></script>
 <script src="assets/site.js"></script>
 <script src="assets/studio.js"></script>
 <script>

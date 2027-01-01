@@ -2,7 +2,7 @@
 
 > A themeable UI component library for Apache Wicket 11 (Java 21+), built on the Oat CSS library. Components are plain Wicket components: Java objects bound to models, each attached to a tag in the page's HTML by `wicket:id`, rendered on the server. Not React, not Thymeleaf, not Bootstrap.
 
-These docs describe Wicket Oat 0.8.0 (`dev.jbaby:wicket-oat-core:0.8.0`), for Apache Wicket 11. The links point at the files of that release's tag.
+These docs describe Wicket Oat 0.9.0 (`dev.jbaby:wicket-oat-core:0.9.0`), for Apache Wicket 11. The links point at the files of that release's tag.
 
 ## Rules agents most often get wrong
 
@@ -20,7 +20,9 @@ These docs describe Wicket Oat 0.8.0 (`dev.jbaby:wicket-oat-core:0.8.0`), for Ap
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/README.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.9.0/README.md
+
+<img src="docs/logo.svg" alt="" width="72" height="72">
 
 # Wicket Oat
 
@@ -50,7 +52,7 @@ Wicket Oat is a modern, lightweight, and themeable UI component library for [Apa
 
 - **Wicket-Style API:** Plain Wicket components, created with `new` and bound to models. Components driven by a callback also have lambda factories, like Wicket's own `AjaxLink.onClick(...)`: `OatButton.onClick("save", "Save", target -> ...)`.
 - **Modern Design:** Beautifully designed components like Buttons, Cards, Modals, and more.
-- **Skins, themes and modes:** Ten skins (Oat's own look and nine after shadcn/ui's styles), four themes and light, dark or the system's mode, each chosen apart from the others and switched per user.
+- **Skins, themes and modes:** Eleven skins (Oat's own look, nine after shadcn/ui's styles and Siva, after a HelpDesk application), four themes and light, dark or the system's mode, each chosen apart from the others and switched per user.
 - **Wicket 11:** Built for Apache Wicket 11, on Java 21 or newer.
 - **Spring Boot Integration:** Seamless integration with Spring Boot applications.
 - **Comprehensive Component Set:** Includes everything from basic buttons to complex data tables.
@@ -69,7 +71,7 @@ Add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>dev.jbaby</groupId>
     <artifactId>wicket-oat-core</artifactId>
-    <version>0.8.0</version>
+    <version>0.9.0</version>
 </dependency>
 ```
 
@@ -1256,6 +1258,9 @@ combination works:
   sharp), `NOVA` (compact), `MAIA` (soft and rounded), `MIRA` (dense), `LUMA` (round
   and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals,
   underlined fields) and `SKETCH` (hand-drawn, for mockups, with the Balsamiq Sans font).
+  `SIVA` has thick outlines, hard shadows and yellow highlights, after a HelpDesk
+  application; with the Default theme it also brings colours and a font of its own
+  (Bricolage Grotesque), and any other theme keeps its own.
 - the **theme**, the colours and the font: `OatTheme.DEFAULT` (Oat's own neutral
   colours), `HARBOR` (navy and slate, rounder corners), `PAPER` (warm paper and a serif
   font) and `CONSOLE` (a monospace font, a green accent, capital labels).
@@ -1427,11 +1432,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 It bundles [Oat UI](https://github.com/knadh/oat) by Kailash Nadh, also MIT
 licensed - see [LICENSE-oat.txt](wicket-oat-core/src/main/resources/META-INF/LICENSE-oat.txt).
 The skins and themes follow shadcn/ui's styles through Shadleaf and Shadwick, and the
-Sketch skin bundles the Balsamiq Sans font (SIL Open Font License) - see [NOTICE](NOTICE).
+Sketch skin bundles the Balsamiq Sans font (SIL Open Font License). The Siva skin follows
+Siva Prasad Reddy K.'s [HelpDesk](https://github.com/sivaprasadreddy/helpdesk) (MIT) and
+bundles the Bricolage Grotesque font (SIL Open Font License) - see [NOTICE](NOTICE).
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/SKILL.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.9.0/wicket-oat/SKILL.md
 
 ---
 name: wicket-oat
@@ -1515,7 +1522,7 @@ Oat.toast(target, "Message", OatVariant.SUCCESS, "Title");
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/references/components.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.9.0/wicket-oat/references/components.md
 
 # Wicket Oat Components
 
@@ -1666,7 +1673,7 @@ add(OatButton.onClick("myBtn", "Save", target -> {
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/references/behaviors.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.9.0/wicket-oat/references/behaviors.md
 
 # Wicket Oat Behaviors
 
@@ -1708,7 +1715,7 @@ add(new AjaxLink<Void>("id") {
 
 ---
 
-Source: https://github.com/danielbartl/wicket-oat/blob/v0.8.0/wicket-oat/references/theming.md
+Source: https://github.com/danielbartl/wicket-oat/blob/v0.9.0/wicket-oat/references/theming.md
 
 # Wicket Oat Appearance: skins, themes and modes
 
@@ -1721,7 +1728,7 @@ Three choices, each made apart from the others; every combination works:
 `OatAppLayout` (and `OatHtml` on your own base page) sets all three on `<html>` from the current user's choices and adds the skin's and the theme's stylesheets. There is no special session class: each choice is kept by an `OatPreferenceStore` - by default a `CookiePreferenceStore` (cookies `oat-skin`, `oat-theme`, `oat-mode`, kept for a year, cached in the session).
 
 ## Built-in skins
-`OatSkin` constants: `OAT` (Oat UI's own look, the default; no stylesheet), and after shadcn/ui's styles `VEGA` (classic), `LYRA` (boxy and sharp, small type), `NOVA` (compact), `MAIA` (soft, pill buttons), `MIRA` (dense), `LUMA` (round and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals, underlined fields), `SKETCH` (hand-drawn, Balsamiq Sans font). `OatSkin` is a record (`value`, `label`, `stylesheet`); `OatSkin.builtIns()` lists them.
+`OatSkin` constants: `OAT` (Oat UI's own look, the default; no stylesheet), and after shadcn/ui's styles `VEGA` (classic), `LYRA` (boxy and sharp, small type), `NOVA` (compact), `MAIA` (soft, pill buttons), `MIRA` (dense), `LUMA` (round and raised), `RHEA` (rounded and light), `SERA` (editorial: square, spaced capitals, underlined fields), `SKETCH` (hand-drawn, Balsamiq Sans font). `SIVA` (since 0.9.0) has thick outlines, hard shadows and yellow highlights; with `OatTheme.DEFAULT` it also brings its own colours (a blue sidebar) and the Bricolage Grotesque font, other themes keep theirs. `OatSkin` is a record (`value`, `label`, `stylesheet`); `OatSkin.builtIns()` lists them.
 
 ## Built-in themes
 `OatTheme` constants: `DEFAULT` (Oat's own neutral colours, the default), `HARBOR` (navy and slate, rounder corners), `PAPER` (warm paper, serif font; suits `SERA`), `CONSOLE` (monospace, green accent, capital labels). `OatTheme` is a record (`value`, `label`, `icon`, `stylesheet`); `OatTheme.builtIns()` lists them. There are no `LIGHT`/`DARK` themes: light and dark is the mode.

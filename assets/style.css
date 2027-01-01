@@ -1246,6 +1246,14 @@ main:has(> .hero:first-child) {
     font-weight: var(--font-medium);
 }
 
+/* The sample's sidebar is not the library's: give it the colours Siva gives that one */
+[data-skin="siva"][data-theme="default"] .studio-side {
+    --muted-foreground: #dfe3ff;
+    --accent: #ffe066;
+    --foreground: #1b1340;
+    background-color: light-dark(#081994, #2338e0);
+}
+
 .studio-main {
     grid-area: main;
     display: grid;
